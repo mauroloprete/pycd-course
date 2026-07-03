@@ -4,3 +4,5 @@
 
 # Material interno de planificación (no publicar)
 *.pdf
+
+**/*.quarto_ipynb
