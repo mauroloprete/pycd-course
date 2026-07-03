@@ -1,0 +1,35 @@
+---
+title: "Semana 3: Manipulación de datos con Pandas"
+subtitle: "24 – 30 de agosto · Docente: Facundo Morini"
+---
+
+## Clases
+
+### Clase 5 (lunes 24 de agosto)
+
+Estructuras de datos y manipulación con Pandas:
+
+- Uso de `Series` y `DataFrame`.
+- Indexación y selección (`loc`, `iloc`, indexación booleana).
+
+### Clase 6 (miércoles 26 de agosto)
+
+- Operaciones de unión (*joins/merges*).
+- Concatenación de tablas.
+- Remodelado de tablas (*pivoting*): `melt`, `pivot`, `stack`/`unstack`.
+
+## Lecturas
+
+- McKinney, *Python for Data Analysis*: capítulos 5 (Pandas basics) y 8 (Data wrangling: join, combine, reshape).
+- VanderPlas, *Python Data Science Handbook*: capítulo 3 (Data manipulation with Pandas).
+
+## Evaluaciones
+
+::: {.callout-note}
+**Viernes 28 de agosto** — Se publica la **Tarea Domiciliaria 2** (temas: NumPy y manipulación avanzada con Pandas). Entrega al finalizar la semana 4.
+:::
+
+## Materiales
+
+- Diapositivas: *(disponibles próximamente)*
+- Notebook de la clase: *(disponible próximamente)*

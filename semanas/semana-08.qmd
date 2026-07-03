@@ -1,0 +1,36 @@
+---
+title: "Semana 8: Random Forests, evaluación de modelos y Streamlit"
+subtitle: "28 de septiembre – 4 de octubre · Docente: Mauro Loprete"
+---
+
+## Clases
+
+### Clase 15 (lunes 28 de septiembre)
+
+Continuación de Scikit-Learn:
+
+- Bosques aleatorios (*Random Forests*).
+- Evaluación de modelos: partición train/test, validación cruzada y métricas.
+
+### Clase 16 (miércoles 30 de septiembre)
+
+Aplicaciones interactivas y despliegue:
+
+- Creación de reportes dinámicos y paneles web interactivos con **Streamlit**.
+- **Cierre del curso.**
+
+## Lecturas
+
+- James et al., *An Introduction to Statistical Learning with Applications in Python* (ISLP): capítulos 5 (Resampling methods) y 8.2 (Bagging, random forests, boosting).
+- [Documentación de Streamlit](https://docs.streamlit.io/).
+
+## Evaluaciones
+
+::: {.callout-note}
+Recordá que el **Proyecto Integrador Final (25%)** consiste en el análisis de un conjunto de datos reales aplicando análisis exploratorio, modelado predictivo y el despliegue de una aplicación interactiva en Streamlit. Las pautas se publicaron en la semana 6.
+:::
+
+## Materiales
+
+- Diapositivas: *(disponibles próximamente)*
+- Notebook de la clase: *(disponible próximamente)*

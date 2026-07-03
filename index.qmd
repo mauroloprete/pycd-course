@@ -1,0 +1,75 @@
+---
+title: "Python Para Ciencia de Datos (PCD)"
+subtitle: "Licenciatura en Estadística — Universidad de la República (Udelar)"
+toc: true
+---
+
+## Sobre el curso
+
+Curso de la **Licenciatura en Estadística** de la Universidad de la República (Udelar), dictado por el Instituto de Estadística, Departamento de Métodos Cuantitativos, Facultad de Ciencias Económicas y de Administración (FCEA).
+
+El curso se dicta en **modalidad presencial** en el salón 25 de FCEA o en el salón 004/005 del Aulario del Área Social y Artística (ASA), durante **ocho semanas** (10 de agosto al 4 de octubre), con un total de **16 clases de laboratorio teórico-prácticas** de una hora y media cada una, a razón de dos clases semanales. El curso se valida para la Licenciatura en Estadística con **6 créditos** (90 horas de dedicación del estudiante).
+
+### Objetivo
+
+Ofrecer un espacio en modalidad de taller que permita a los estudiantes trasladar y adaptar los conocimientos de programación, análisis y ciencia de datos ya adquiridos en el entorno de **R** hacia el ecosistema de **Python**. A través de un enfoque comparativo y práctico, se busca que el estudiante comprenda las analogías directas entre las funciones y paquetes de ambos lenguajes. Al finalizar el taller, los participantes serán capaces de replicar lo aprendido en R en Python: desde la preparación y limpieza de la información hasta el modelado y la comunicación de resultados de forma interactiva y reproducible.
+
+### Prerrequisitos
+
+Dirigido a estudiantes de nivel medio o avanzado de grado de la **Licenciatura en Estadística** o **Licenciatura en Matemática**. Se requiere tener aprobada alguna de las siguientes unidades curriculares:
+
+- Ciencia de Datos con R (FCEA)
+- Modelos Lineales (FCEA)
+- Computación Intermedia (FCIEN)
+
+### Cupos
+
+El cupo es de **30 estudiantes**: 25 lugares reservados para la Licenciatura en Estadística y 5 para la Licenciatura en Matemática. Si la cantidad de inscriptos excede el cupo, la asignación será por sorteo.
+
+## Equipo docente
+
+**Docente responsable:** Daniel Ciganda (FCEA-DMC)
+
+**Docentes de taller:**
+
+| Docente | Instituto | Semanas a cargo |
+|---|---|---|
+| Ignacio Campon | FCEA-DMC | Semanas 1 y 2 |
+| Facundo Morini | FCEA-DMC | Semanas 3 y 4 |
+| Lucca Frachelle | FCEA-DMC | Semanas 5 y 6 |
+| Mauro Loprete | FCEA-DMC | Semanas 7 y 8 |
+
+## Cronograma {#cronograma}
+
+Clases los días **lunes y miércoles**; publicaciones y entregas de tareas los **viernes**.
+
+| Semana | Fechas | Tema | Evaluaciones | Docente |
+|:-:|---|---|---|---|
+| [1](semanas/semana-01.qmd) | 10–16 ago | Entorno de trabajo, introducción a Python y estructuras nativas | [Se publica Tarea 1]{.badge-tarea} | Campon |
+| [2](semanas/semana-02.qmd) | 17–23 ago | Computación numérica con NumPy | [Entrega Tarea 1]{.badge-tarea} | Campon |
+| [3](semanas/semana-03.qmd) | 24–30 ago | Manipulación de datos con Pandas | [Se publica Tarea 2]{.badge-tarea} | Morini |
+| [4](semanas/semana-04.qmd) | 31 ago–6 sep | Carga de datos, almacenamiento y limpieza | [Entrega Tarea 2]{.badge-tarea} | Morini |
+| [5](semanas/semana-05.qmd) | 7–13 sep | **Revisión individual (40%)** y agregación con GroupBy | [Revisión Parcial (40%)]{.badge-parcial} | Frachelle |
+| [6](semanas/semana-06.qmd) | 14–20 sep | Visualización con Matplotlib y Seaborn | [Se publica Tarea 3]{.badge-tarea} [Pautas Proyecto Final]{.badge-tarea} | Frachelle |
+| [7](semanas/semana-07.qmd) | 21–27 sep | Modelado estadístico: Statsmodels y Scikit-Learn | [Entrega Tarea 3]{.badge-tarea} | Loprete |
+| [8](semanas/semana-08.qmd) | 28 sep–4 oct | Random Forests, evaluación de modelos y Streamlit | | Loprete |
+
+## Evaluación
+
+| Componente | Ponderación |
+|---|:-:|
+| Participación en clase (asistencia, intervención y cuestionarios cortos) | 10% |
+| Tareas domiciliarias (3 entregas, individuales o en equipos de hasta 2) | 25% |
+| Revisión individual en computadora (semana 5) | 40% |
+| Proyecto integrador final (individual o en parejas) | 25% |
+
+El curso se aprueba con un **mínimo del 50% en cada una de las evaluaciones** y un **80% de asistencia obligatoria**. No admite examen final. Ver más detalles en [Evaluación](evaluacion.qmd).
+
+## Bibliografía
+
+El curso sigue principalmente los siguientes libros:
+
+- McKinney, W. (2022). [*Python for Data Analysis*](https://wesmckinney.com/book/) (3.ª ed.). O'Reilly.
+- VanderPlas, J. (2023). [*Python Data Science Handbook*](https://jakevdp.github.io/PythonDataScienceHandbook/) (2.ª ed.). O'Reilly.
+- James, G., Witten, D., Hastie, T., Tibshirani, R. y Taylor, J. (2023). [*An Introduction to Statistical Learning with Applications in Python*](https://www.statlearning.com/). Springer.
+- Unpingco, J. (2022). *Python for Probability, Statistics, and Machine Learning* (3.ª ed.). Springer.

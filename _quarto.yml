@@ -1,0 +1,58 @@
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - "!*.pdf"
+
+website:
+  title: "Python Para Ciencia de Datos"
+  description: "Curso de la Licenciatura en Estadística — Universidad de la República (Udelar)"
+  site-url: https://mauroloprete.github.io/pycd-course/
+  repo-url: https://github.com/mauroloprete/pycd-course
+  navbar:
+    background: primary
+    search: true
+    left:
+      - text: "Inicio"
+        href: index.qmd
+      - text: "Cronograma"
+        href: index.qmd#cronograma
+      - text: "Evaluación"
+        href: evaluacion.qmd
+      - text: "Recursos"
+        href: recursos.qmd
+    right:
+      - icon: github
+        href: https://github.com/mauroloprete/pycd-course
+        aria-label: GitHub
+  sidebar:
+    - title: "Semanas"
+      style: docked
+      background: light
+      contents:
+        - section: "Semanas"
+          contents:
+            - semanas/semana-01.qmd
+            - semanas/semana-02.qmd
+            - semanas/semana-03.qmd
+            - semanas/semana-04.qmd
+            - semanas/semana-05.qmd
+            - semanas/semana-06.qmd
+            - semanas/semana-07.qmd
+            - semanas/semana-08.qmd
+  page-footer:
+    left: |
+      Python Para Ciencia de Datos (PCD) — Licenciatura en Estadística, Universidad de la República.
+    right: |
+      Instituto de Estadística, Departamento de Métodos Cuantitativos, FCEA.
+
+format:
+  html:
+    theme:
+      - cosmo
+      - assets/custom.scss
+    toc: true
+    toc-title: "En esta página"
+    lang: es
+    code-copy: true
+    highlight-style: github

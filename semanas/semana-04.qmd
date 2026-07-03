@@ -1,0 +1,38 @@
+---
+title: "Semana 4: Carga de datos, almacenamiento y limpieza"
+subtitle: "31 de agosto – 6 de septiembre · Docente: Facundo Morini · Cierre de la primera mitad"
+---
+
+## Clases
+
+### Clase 7 (lunes 31 de agosto)
+
+Carga de datos, almacenamiento y limpieza:
+
+- Lectura y escritura en diversos formatos: CSV, Excel, JSON.
+
+### Clase 8 (miércoles 2 de septiembre)
+
+- Tratamiento de datos faltantes (*missing data*).
+- Eliminación de duplicados.
+- Transformación de valores.
+
+## Lecturas
+
+- McKinney, *Python for Data Analysis*: capítulos 6 (Data loading, storage, and file formats) y 7 (Data cleaning and preparation).
+- VanderPlas, *Python Data Science Handbook*: capítulo 3, secciones sobre datos faltantes.
+
+## Evaluaciones
+
+::: {.callout-important}
+**Viernes 4 de septiembre** — **Entrega de la Tarea Domiciliaria 2** (antes de la revisión).
+:::
+
+::: {.callout-warning}
+Con esta semana **cierra la primera mitad del curso**. La **Revisión individual en computadora (40%)** del lunes siguiente evalúa los contenidos de las semanas 1 a 4: carga, limpieza, manipulación y visualización de datos.
+:::
+
+## Materiales
+
+- Diapositivas: *(disponibles próximamente)*
+- Notebook de la clase: *(disponible próximamente)*

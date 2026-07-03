@@ -1,0 +1,48 @@
+---
+title: "Evaluación"
+---
+
+La evaluación del curso se basa en el desempeño de los estudiantes a lo largo de los laboratorios y la entrega de trabajos prácticos.
+
+## Componentes
+
+### Participación en clase — 10%
+
+Incluye la asistencia, la intervención activa en los talleres y la resolución de cuestionarios cortos de seguimiento.
+
+### Tareas domiciliarias — 25%
+
+Tres entregas con problemas prácticos para resolver en computadora. Pueden entregarse de manera **individual o en equipos de hasta dos integrantes**.
+
+| Tarea | Temas | Publicación | Entrega |
+|:-:|---|---|---|
+| 1 | Sintaxis básica y estructuras nativas | Viernes, semana 1 | Viernes, semana 2 |
+| 2 | NumPy y manipulación avanzada con Pandas | Viernes, semana 3 | Viernes, semana 4 |
+| 3 | Agregación, GroupBy y visualización | Viernes, semana 6 | Viernes, semana 7 |
+
+### Revisión individual en computadora — 40%
+
+Se realiza en la **semana 5** (lunes 7 de septiembre) y evalúa formalmente la primera mitad del curso. Es de carácter práctico y se centra en las etapas de:
+
+- carga de datos,
+- limpieza,
+- manipulación,
+- y visualización de datos,
+
+con foco en las herramientas vistas entre las semanas 1 y 4.
+
+### Proyecto integrador final — 25%
+
+Individual o en parejas. Consiste en el análisis de un conjunto de **datos reales** aplicando de forma conjunta:
+
+1. Análisis exploratorio de datos.
+2. Modelado predictivo.
+3. Despliegue de una aplicación interactiva en **Streamlit**.
+
+Las pautas del proyecto se publican el viernes de la **semana 6**.
+
+## Aprobación
+
+::: {.callout-important}
+El curso se aprueba con un **mínimo del 50% en cada una de las evaluaciones** y un **80% de asistencia obligatoria** a las clases. No se admite la posibilidad de rendir examen final.
+:::

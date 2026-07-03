@@ -1,0 +1,37 @@
+---
+title: "Semana 6: Visualización de datos"
+subtitle: "14 – 20 de septiembre · Docente: Lucca Frachelle"
+---
+
+## Clases
+
+### Clase 11 (lunes 14 de septiembre)
+
+Visualización de datos con **Matplotlib**:
+
+- Creación y optimización de gráficos estadísticos personalizados.
+- Anatomía de una figura: ejes, etiquetas, leyendas y estilos.
+
+### Clase 12 (miércoles 16 de septiembre)
+
+- Visualización avanzada y gráficos estadísticos con **Seaborn**.
+
+## Lecturas
+
+- McKinney, *Python for Data Analysis*: capítulo 9 (Plotting and visualization).
+- VanderPlas, *Python Data Science Handbook*: capítulo 4 (Visualization with Matplotlib) y sección sobre Seaborn.
+
+## Evaluaciones
+
+::: {.callout-note}
+**Viernes 18 de septiembre** — Se publica la **Tarea Domiciliaria 3** (temas: agregación, GroupBy y visualización). Entrega al finalizar la semana 7.
+:::
+
+::: {.callout-note}
+**Viernes 18 de septiembre** — Se publican las **pautas del Proyecto Integrador Final** (análisis exploratorio, modelado y Streamlit).
+:::
+
+## Materiales
+
+- Diapositivas: *(disponibles próximamente)*
+- Notebook de la clase: *(disponible próximamente)*

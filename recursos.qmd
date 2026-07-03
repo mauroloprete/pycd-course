@@ -1,0 +1,61 @@
+---
+title: "Recursos"
+---
+
+## Bibliografía principal
+
+- McKinney, W. (2022). [*Python for Data Analysis*](https://wesmckinney.com/book/) (3.ª ed.). O'Reilly. — Disponible gratis en línea; referencia principal para NumPy, Pandas, limpieza y agregación de datos.
+- VanderPlas, J. (2023). [*Python Data Science Handbook*](https://jakevdp.github.io/PythonDataScienceHandbook/) (2.ª ed.). O'Reilly. — Disponible gratis en línea; complemento para NumPy, Pandas, Matplotlib y Scikit-Learn.
+- James, G., Witten, D., Hastie, T., Tibshirani, R. y Taylor, J. (2023). [*An Introduction to Statistical Learning with Applications in Python*](https://www.statlearning.com/) (ISLP). Springer. — Referencia para la parte de modelado y machine learning.
+- Unpingco, J. (2022). *Python for Probability, Statistics, and Machine Learning* (3.ª ed.). Springer.
+
+## Software
+
+El curso utiliza **Python 3** con el ecosistema científico:
+
+| Herramienta | Uso en el curso |
+|---|---|
+| [Positron](https://positron.posit.co/) | IDE recomendado (de los creadores de RStudio) |
+| [Jupyter](https://jupyter.org/) / IPython | Notebooks interactivos |
+| [NumPy](https://numpy.org/) | Computación numérica |
+| [Pandas](https://pandas.pydata.org/) | Manipulación de datos |
+| [Matplotlib](https://matplotlib.org/) / [Seaborn](https://seaborn.pydata.org/) | Visualización |
+| [Statsmodels](https://www.statsmodels.org/) | Modelado estadístico |
+| [Scikit-Learn](https://scikit-learn.org/) | Machine learning |
+| [Streamlit](https://streamlit.io/) | Aplicaciones interactivas |
+
+### Entornos virtuales
+
+En la primera clase se cubre la configuración del entorno de trabajo: creación de entornos virtuales con `venv` y `conda`:
+
+```bash
+# Con venv
+python3 -m venv .venv
+source .venv/bin/activate
+pip install numpy pandas matplotlib seaborn statsmodels scikit-learn streamlit
+
+# Con conda
+conda create -n pcd python=3.12 numpy pandas matplotlib seaborn statsmodels scikit-learn streamlit
+conda activate pcd
+```
+
+## Para docentes
+
+- [Plantilla de diapositivas del curso](slides/plantilla.qmd) — formato reveal.js con la identidad visual del curso, listo para copiar y completar clase a clase.
+
+## De R a Python
+
+Como el curso adopta un enfoque comparativo entre R y Python, estas referencias de equivalencias pueden resultar útiles:
+
+- [Comparison with R / R libraries — documentación de Pandas](https://pandas.pydata.org/docs/getting_started/comparison/comparison_with_r.html)
+- [reticulate: R Interface to Python](https://rstudio.github.io/reticulate/)
+
+| En R (tidyverse) | En Python (Pandas) |
+|---|---|
+| `filter()` | `df.query()` / indexación booleana |
+| `select()` | `df[[...]]` / `df.loc[:, ...]` |
+| `mutate()` | `df.assign()` |
+| `group_by() + summarise()` | `df.groupby().agg()` |
+| `pivot_longer()` / `pivot_wider()` | `df.melt()` / `df.pivot()` |
+| `left_join()` | `df.merge(how="left")` |
+| ggplot2 | Matplotlib / Seaborn |

@@ -1,0 +1,31 @@
+---
+title: "Semana 5: Revisión individual y agregación de datos"
+subtitle: "7 – 13 de septiembre · Docente: Lucca Frachelle"
+---
+
+## Clases
+
+### Clase 9 (lunes 7 de septiembre)
+
+::: {.callout-important}
+## Revisión individual en computadora (40%)
+
+Evaluación de carácter práctico centrada en: **carga, limpieza, manipulación y visualización de datos**, con foco en las herramientas de las semanas 1 a 4.
+:::
+
+### Clase 10 (miércoles 9 de septiembre)
+
+Agregación de datos y operaciones de grupo:
+
+- El motor `GroupBy` bajo el enfoque **dividir, aplicar y combinar** (*split-apply-combine*).
+- Análisis descriptivos segmentados.
+
+## Lecturas
+
+- McKinney, *Python for Data Analysis*: capítulo 10 (Data aggregation and group operations).
+- VanderPlas, *Python Data Science Handbook*: capítulo 3, sección "Aggregation and Grouping".
+
+## Materiales
+
+- Diapositivas: *(disponibles próximamente)*
+- Notebook de la clase: *(disponible próximamente)*

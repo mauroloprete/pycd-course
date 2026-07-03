@@ -1,0 +1,49 @@
+/*-- scss:defaults --*/
+
+$primary: #1f4e79;
+$secondary: #f0a500;
+$link-color: #1f6feb;
+$font-family-sans-serif: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+
+/*-- scss:rules --*/
+
+h1, h2, h3 {
+  color: $primary;
+}
+
+.navbar-brand {
+  font-weight: 700;
+}
+
+.title-block-banner {
+  background: linear-gradient(90deg, $primary, darken($primary, 10%));
+}
+
+table {
+  font-size: 0.95rem;
+}
+
+.table thead th {
+  background-color: $primary;
+  color: white;
+}
+
+.badge-tarea {
+  background-color: $secondary;
+  color: #212529;
+  border-radius: 0.5rem;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-parcial {
+  background-color: #c0392b;
+  color: white;
+  border-radius: 0.5rem;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}

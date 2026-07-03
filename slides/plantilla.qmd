@@ -1,0 +1,171 @@
+---
+title: "Título de la clase"
+subtitle: "Python Para Ciencia de Datos <br><br> Licenciatura en Estadística — Udelar"
+format:
+  revealjs:
+    theme: estilo-slides.scss
+    logo: logo-fcea.png
+    incremental: false
+    height: 900
+    width: 1600
+    embed-resources: true
+    slide-number: c/t
+    smaller: true
+    scrollable: true
+    menu:
+      side: right
+      numbers: true
+    code-overflow: wrap
+    code-line-numbers: false
+    fig-align: center
+author: "Nombre del docente"
+institute: "Instituto de Estadística — DMC — FCEA — UDELAR"
+date: "2026-08-10"
+date-format: "D [de] MMMM [de] YYYY"
+lang: es
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+## Hoja de ruta {.smaller}
+
+::: incremental
+1. Primer tema de la clase
+2. Segundo tema de la clase
+3. Tercer tema de la clase
+4. Ejercicios en vivo
+:::
+
+::: {.callout-tip}
+## Material disponible
+
+Todo el material está en el sitio del curso: diapositivas, notebooks y código fuente.
+:::
+
+---
+
+# Primera sección {background-color="#1f4e79"}
+
+## Slide con viñetas incrementales
+
+Contexto de la idea que vamos a desarrollar.
+
+::: incremental
+- Primera idea que aparece de a poco.
+- Segunda idea, construyendo sobre la anterior.
+- **Conclusión** destacada en negrita.
+:::
+
+. . .
+
+**Pregunta para la clase**: ¿cómo harían esto en R?
+
+## De R a Python, lado a lado
+
+:::: {.columns}
+
+::: {.column width="50%" .comparacion-r}
+**En R (tidyverse)**
+
+```r
+library(dplyr)
+
+mtcars |>
+  filter(cyl == 6) |>
+  group_by(gear) |>
+  summarise(mpg_prom = mean(mpg))
+```
+:::
+
+::: {.column width="50%" .comparacion-py}
+**En Python (Pandas)**
+
+```python
+import pandas as pd
+
+(mtcars
+  .query("cyl == 6")
+  .groupby("gear", as_index=False)
+  .agg(mpg_prom=("mpg", "mean")))
+```
+:::
+
+::::
+
+::: {.callout-note}
+El mismo *split-apply-combine* de siempre: cambia la sintaxis, no la idea.
+:::
+
+## Slide con código
+
+Para ejecutar el código al renderizar, usá bloques `{python}` en lugar de bloques planos:
+
+```python
+import numpy as np
+
+x = np.arange(12).reshape(3, 4)
+x.mean(axis=0)
+```
+
+Con `#| output-location: fragment` la salida aparece como *fragment* al avanzar.
+
+## Slide con tabla
+
+| Método | En R | En Python |
+|---|---|---|
+| Filtrar filas | `filter()` | `df.query()` |
+| Seleccionar columnas | `select()` | `df[[...]]` |
+| Crear variables | `mutate()` | `df.assign()` |
+| Agrupar y resumir | `group_by() + summarise()` | `df.groupby().agg()` |
+
+## Slide con matemática
+
+La media muestral y su varianza:
+
+$$
+\bar{X}_n = \frac{1}{n}\sum_{i=1}^{n} X_i,
+\qquad
+\mathbb{V}(\bar{X}_n) = \frac{\sigma^2}{n}
+$$
+
+. . .
+
+En NumPy: `x.mean()` y `x.var(ddof=1) / len(x)`.
+
+---
+
+# Práctica {background-color="#1f4e79"}
+
+## Ejercicio en clase
+
+::: {.callout-important}
+## Tu turno (10 minutos)
+
+1. Cargá el dataset `penguins` con `pd.read_csv(...)`.
+2. Calculá el promedio de `body_mass_g` por especie.
+3. ¿Cómo lo hubieras hecho en R?
+:::
+
+::: {.callout-tip collapse="true"}
+## Pista
+
+Buscá en la documentación de Pandas el método `groupby`.
+:::
+
+## Cierre
+
+::: incremental
+- **Resumen 1**: idea principal de la clase.
+- **Resumen 2**: segunda idea importante.
+- **Próxima clase**: qué viene y qué leer antes.
+:::
+
+<br>
+
+::: {.callout-note}
+## Lecturas
+
+McKinney, *Python for Data Analysis*, cap. X — VanderPlas, *PDSH*, cap. Y.
+:::
