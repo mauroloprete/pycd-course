@@ -1,0 +1,585 @@
+[
+  {
+    "objectID": "evaluacion.html",
+    "href": "evaluacion.html",
+    "title": "Evaluación",
+    "section": "",
+    "text": "La evaluación del curso se basa en el desempeño de los estudiantes a lo largo de los laboratorios y la entrega de trabajos prácticos."
+  },
+  {
+    "objectID": "evaluacion.html#componentes",
+    "href": "evaluacion.html#componentes",
+    "title": "Evaluación",
+    "section": "Componentes",
+    "text": "Componentes\n\nParticipación en clase — 10%\nIncluye la asistencia, la intervención activa en los talleres y la resolución de cuestionarios cortos de seguimiento.\n\n\nTareas domiciliarias — 25%\nTres entregas con problemas prácticos para resolver en computadora. Pueden entregarse de manera individual o en equipos de hasta dos integrantes.\n\n\n\n\n\n\n\n\n\nTarea\nTemas\nPublicación\nEntrega\n\n\n\n\n1\nSintaxis básica y estructuras nativas\nViernes, semana 1\nViernes, semana 2\n\n\n2\nNumPy y manipulación avanzada con Pandas\nViernes, semana 3\nViernes, semana 4\n\n\n3\nAgregación, GroupBy y visualización\nViernes, semana 6\nViernes, semana 7\n\n\n\n\n\nRevisión individual en computadora — 40%\nSe realiza en la semana 5 (lunes 7 de septiembre) y evalúa formalmente la primera mitad del curso. Es de carácter práctico y se centra en las etapas de:\n\ncarga de datos,\nlimpieza,\nmanipulación,\ny visualización de datos,\n\ncon foco en las herramientas vistas entre las semanas 1 y 4.\n\n\nProyecto integrador final — 25%\nIndividual o en parejas. Consiste en el análisis de un conjunto de datos reales aplicando de forma conjunta:\n\nAnálisis exploratorio de datos.\nModelado predictivo.\nDespliegue de una aplicación interactiva en Streamlit.\n\nLas pautas del proyecto se publican el viernes de la semana 6."
+  },
+  {
+    "objectID": "evaluacion.html#aprobación",
+    "href": "evaluacion.html#aprobación",
+    "title": "Evaluación",
+    "section": "Aprobación",
+    "text": "Aprobación\n\n\n\n\n\n\nImportante\n\n\n\nEl curso se aprueba con un mínimo del 50% en cada una de las evaluaciones y un 80% de asistencia obligatoria a las clases. No se admite la posibilidad de rendir examen final."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Python Para Ciencia de Datos (PCD)",
+    "section": "",
+    "text": "Curso de la Licenciatura en Estadística de la Universidad de la República (Udelar), dictado por el Instituto de Estadística, Departamento de Métodos Cuantitativos, Facultad de Ciencias Económicas y de Administración (FCEA).\nEl curso se dicta en modalidad presencial en el salón 25 de FCEA o en el salón 004/005 del Aulario del Área Social y Artística (ASA), durante ocho semanas (10 de agosto al 4 de octubre), con un total de 16 clases de laboratorio teórico-prácticas de una hora y media cada una, a razón de dos clases semanales. El curso se valida para la Licenciatura en Estadística con 6 créditos (90 horas de dedicación del estudiante).\n\n\nOfrecer un espacio en modalidad de taller que permita a los estudiantes trasladar y adaptar los conocimientos de programación, análisis y ciencia de datos ya adquiridos en el entorno de R hacia el ecosistema de Python. A través de un enfoque comparativo y práctico, se busca que el estudiante comprenda las analogías directas entre las funciones y paquetes de ambos lenguajes. Al finalizar el taller, los participantes serán capaces de replicar lo aprendido en R en Python: desde la preparación y limpieza de la información hasta el modelado y la comunicación de resultados de forma interactiva y reproducible.\n\n\n\nDirigido a estudiantes de nivel medio o avanzado de grado de la Licenciatura en Estadística o Licenciatura en Matemática. Se requiere tener aprobada alguna de las siguientes unidades curriculares:\n\nCiencia de Datos con R (FCEA)\nModelos Lineales (FCEA)\nComputación Intermedia (FCIEN)\n\n\n\n\nEl cupo es de 30 estudiantes: 25 lugares reservados para la Licenciatura en Estadística y 5 para la Licenciatura en Matemática. Si la cantidad de inscriptos excede el cupo, la asignación será por sorteo."
+  },
+  {
+    "objectID": "index.html#sobre-el-curso",
+    "href": "index.html#sobre-el-curso",
+    "title": "Python Para Ciencia de Datos (PCD)",
+    "section": "",
+    "text": "Curso de la Licenciatura en Estadística de la Universidad de la República (Udelar), dictado por el Instituto de Estadística, Departamento de Métodos Cuantitativos, Facultad de Ciencias Económicas y de Administración (FCEA).\nEl curso se dicta en modalidad presencial en el salón 25 de FCEA o en el salón 004/005 del Aulario del Área Social y Artística (ASA), durante ocho semanas (10 de agosto al 4 de octubre), con un total de 16 clases de laboratorio teórico-prácticas de una hora y media cada una, a razón de dos clases semanales. El curso se valida para la Licenciatura en Estadística con 6 créditos (90 horas de dedicación del estudiante).\n\n\nOfrecer un espacio en modalidad de taller que permita a los estudiantes trasladar y adaptar los conocimientos de programación, análisis y ciencia de datos ya adquiridos en el entorno de R hacia el ecosistema de Python. A través de un enfoque comparativo y práctico, se busca que el estudiante comprenda las analogías directas entre las funciones y paquetes de ambos lenguajes. Al finalizar el taller, los participantes serán capaces de replicar lo aprendido en R en Python: desde la preparación y limpieza de la información hasta el modelado y la comunicación de resultados de forma interactiva y reproducible.\n\n\n\nDirigido a estudiantes de nivel medio o avanzado de grado de la Licenciatura en Estadística o Licenciatura en Matemática. Se requiere tener aprobada alguna de las siguientes unidades curriculares:\n\nCiencia de Datos con R (FCEA)\nModelos Lineales (FCEA)\nComputación Intermedia (FCIEN)\n\n\n\n\nEl cupo es de 30 estudiantes: 25 lugares reservados para la Licenciatura en Estadística y 5 para la Licenciatura en Matemática. Si la cantidad de inscriptos excede el cupo, la asignación será por sorteo."
+  },
+  {
+    "objectID": "index.html#equipo-docente",
+    "href": "index.html#equipo-docente",
+    "title": "Python Para Ciencia de Datos (PCD)",
+    "section": "Equipo docente",
+    "text": "Equipo docente\nDocente responsable: Daniel Ciganda (FCEA-DMC)\nDocentes de taller:\n\n\n\nDocente\nInstituto\nSemanas a cargo\n\n\n\n\nIgnacio Campon\nFCEA-DMC\nSemanas 1 y 2\n\n\nFacundo Morini\nFCEA-DMC\nSemanas 3 y 4\n\n\nLucca Frachelle\nFCEA-DMC\nSemanas 5 y 6\n\n\nMauro Loprete\nFCEA-DMC\nSemanas 7 y 8"
+  },
+  {
+    "objectID": "index.html#cronograma",
+    "href": "index.html#cronograma",
+    "title": "Python Para Ciencia de Datos (PCD)",
+    "section": "Cronograma",
+    "text": "Cronograma\nClases los días lunes y miércoles; publicaciones y entregas de tareas los viernes.\n\n\n\nSemana\nFechas\nTema\nEvaluaciones\nDocente\n\n\n\n\n1\n10–16 ago\nEntorno de trabajo, introducción a Python y estructuras nativas\nSe publica Tarea 1\nCampon\n\n\n2\n17–23 ago\nComputación numérica con NumPy\nEntrega Tarea 1\nCampon\n\n\n3\n24–30 ago\nManipulación de datos con Pandas\nSe publica Tarea 2\nMorini\n\n\n4\n31 ago–6 sep\nCarga de datos, almacenamiento y limpieza\nEntrega Tarea 2\nMorini\n\n\n5\n7–13 sep\nRevisión individual (40%) y agregación con GroupBy\nRevisión Parcial (40%)\nFrachelle\n\n\n6\n14–20 sep\nVisualización con Matplotlib y Seaborn\nSe publica Tarea 3 Pautas Proyecto Final\nFrachelle\n\n\n7\n21–27 sep\nModelado estadístico: Statsmodels y Scikit-Learn\nEntrega Tarea 3\nLoprete\n\n\n8\n28 sep–4 oct\nRandom Forests, evaluación de modelos y Streamlit\n\nLoprete"
+  },
+  {
+    "objectID": "index.html#evaluación",
+    "href": "index.html#evaluación",
+    "title": "Python Para Ciencia de Datos (PCD)",
+    "section": "Evaluación",
+    "text": "Evaluación\n\n\n\n\n\n\n\nComponente\nPonderación\n\n\n\n\nParticipación en clase (asistencia, intervención y cuestionarios cortos)\n10%\n\n\nTareas domiciliarias (3 entregas, individuales o en equipos de hasta 2)\n25%\n\n\nRevisión individual en computadora (semana 5)\n40%\n\n\nProyecto integrador final (individual o en parejas)\n25%\n\n\n\nEl curso se aprueba con un mínimo del 50% en cada una de las evaluaciones y un 80% de asistencia obligatoria. No admite examen final. Ver más detalles en Evaluación."
+  },
+  {
+    "objectID": "index.html#bibliografía",
+    "href": "index.html#bibliografía",
+    "title": "Python Para Ciencia de Datos (PCD)",
+    "section": "Bibliografía",
+    "text": "Bibliografía\nEl curso sigue principalmente los siguientes libros:\n\nMcKinney, W. (2022). Python for Data Analysis (3.ª ed.). O’Reilly.\nVanderPlas, J. (2023). Python Data Science Handbook (2.ª ed.). O’Reilly.\nJames, G., Witten, D., Hastie, T., Tibshirani, R. y Taylor, J. (2023). An Introduction to Statistical Learning with Applications in Python. Springer.\nUnpingco, J. (2022). Python for Probability, Statistics, and Machine Learning (3.ª ed.). Springer."
+  },
+  {
+    "objectID": "semanas/semana-01.html",
+    "href": "semanas/semana-01.html",
+    "title": "Semana 1: Entorno de trabajo e introducción a Python",
+    "section": "",
+    "text": "Presentación del curso. Entorno de trabajo e introducción a Python:\n\nConfiguración del ecosistema científico: Positron, IPython y Jupyter Notebooks.\nCreación y gestión de entornos virtuales (venv, conda).\n\n\n\n\n\nEstructuras de datos nativas: listas, diccionarios y tuplas.\nControl de flujo: condicionales, bucles y comprensiones.",
+    "crumbs": [
+      "Semanas",
+      "Semana 1: Entorno de trabajo e introducción a Python"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-01.html#clases",
+    "href": "semanas/semana-01.html#clases",
+    "title": "Semana 1: Entorno de trabajo e introducción a Python",
+    "section": "",
+    "text": "Presentación del curso. Entorno de trabajo e introducción a Python:\n\nConfiguración del ecosistema científico: Positron, IPython y Jupyter Notebooks.\nCreación y gestión de entornos virtuales (venv, conda).\n\n\n\n\n\nEstructuras de datos nativas: listas, diccionarios y tuplas.\nControl de flujo: condicionales, bucles y comprensiones.",
+    "crumbs": [
+      "Semanas",
+      "Semana 1: Entorno de trabajo e introducción a Python"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-01.html#lecturas",
+    "href": "semanas/semana-01.html#lecturas",
+    "title": "Semana 1: Entorno de trabajo e introducción a Python",
+    "section": "Lecturas",
+    "text": "Lecturas\n\nMcKinney, Python for Data Analysis: capítulos 1 a 3 (preliminares, fundamentos del lenguaje y estructuras nativas).\nVanderPlas, Python Data Science Handbook: capítulo 1 (IPython y Jupyter).",
+    "crumbs": [
+      "Semanas",
+      "Semana 1: Entorno de trabajo e introducción a Python"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-01.html#evaluaciones",
+    "href": "semanas/semana-01.html#evaluaciones",
+    "title": "Semana 1: Entorno de trabajo e introducción a Python",
+    "section": "Evaluaciones",
+    "text": "Evaluaciones\n\n\n\n\n\n\nNota\n\n\n\nViernes 14 de agosto — Se publica la Tarea Domiciliaria 1 (temas: sintaxis básica y estructuras nativas). Entrega al finalizar la semana 2.",
+    "crumbs": [
+      "Semanas",
+      "Semana 1: Entorno de trabajo e introducción a Python"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-01.html#materiales",
+    "href": "semanas/semana-01.html#materiales",
+    "title": "Semana 1: Entorno de trabajo e introducción a Python",
+    "section": "Materiales",
+    "text": "Materiales\n\nDiapositivas: (disponibles próximamente)\nNotebook de la clase: (disponible próximamente)",
+    "crumbs": [
+      "Semanas",
+      "Semana 1: Entorno de trabajo e introducción a Python"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-02.html",
+    "href": "semanas/semana-02.html",
+    "title": "Semana 2: Computación numérica con NumPy",
+    "section": "",
+    "text": "Computación numérica con NumPy:\n\nManejo eficiente de arreglos multidimensionales (ndarray).\nCreación, indexación y slicing de arreglos.\n\n\n\n\n\nOperaciones vectorizadas y funciones universales (ufuncs).\nTransmisión (broadcasting) en NumPy.",
+    "crumbs": [
+      "Semanas",
+      "Semana 2: Computación numérica con NumPy"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-02.html#clases",
+    "href": "semanas/semana-02.html#clases",
+    "title": "Semana 2: Computación numérica con NumPy",
+    "section": "",
+    "text": "Computación numérica con NumPy:\n\nManejo eficiente de arreglos multidimensionales (ndarray).\nCreación, indexación y slicing de arreglos.\n\n\n\n\n\nOperaciones vectorizadas y funciones universales (ufuncs).\nTransmisión (broadcasting) en NumPy.",
+    "crumbs": [
+      "Semanas",
+      "Semana 2: Computación numérica con NumPy"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-02.html#lecturas",
+    "href": "semanas/semana-02.html#lecturas",
+    "title": "Semana 2: Computación numérica con NumPy",
+    "section": "Lecturas",
+    "text": "Lecturas\n\nMcKinney, Python for Data Analysis: capítulo 4 (NumPy basics) y apéndice A (NumPy avanzado).\nVanderPlas, Python Data Science Handbook: capítulo 2 (Introduction to NumPy).",
+    "crumbs": [
+      "Semanas",
+      "Semana 2: Computación numérica con NumPy"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-02.html#evaluaciones",
+    "href": "semanas/semana-02.html#evaluaciones",
+    "title": "Semana 2: Computación numérica con NumPy",
+    "section": "Evaluaciones",
+    "text": "Evaluaciones\n\n\n\n\n\n\nImportante\n\n\n\nViernes 21 de agosto — Entrega de la Tarea Domiciliaria 1 (al finalizar la semana).",
+    "crumbs": [
+      "Semanas",
+      "Semana 2: Computación numérica con NumPy"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-02.html#materiales",
+    "href": "semanas/semana-02.html#materiales",
+    "title": "Semana 2: Computación numérica con NumPy",
+    "section": "Materiales",
+    "text": "Materiales\n\nDiapositivas: (disponibles próximamente)\nNotebook de la clase: (disponible próximamente)",
+    "crumbs": [
+      "Semanas",
+      "Semana 2: Computación numérica con NumPy"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-07.html",
+    "href": "semanas/semana-07.html",
+    "title": "Semana 7: Modelado estadístico y Machine Learning",
+    "section": "",
+    "text": "Modelado estadístico y Machine Learning:\n\nRegresiones lineales clásicas utilizando Statsmodels.\n\n\n\n\n\nIntroducción a algoritmos de clasificación y regresión con Scikit-Learn.\nÁrboles de decisión.",
+    "crumbs": [
+      "Semanas",
+      "Semana 7: Modelado estadístico y Machine Learning"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-07.html#clases",
+    "href": "semanas/semana-07.html#clases",
+    "title": "Semana 7: Modelado estadístico y Machine Learning",
+    "section": "",
+    "text": "Modelado estadístico y Machine Learning:\n\nRegresiones lineales clásicas utilizando Statsmodels.\n\n\n\n\n\nIntroducción a algoritmos de clasificación y regresión con Scikit-Learn.\nÁrboles de decisión.",
+    "crumbs": [
+      "Semanas",
+      "Semana 7: Modelado estadístico y Machine Learning"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-07.html#lecturas",
+    "href": "semanas/semana-07.html#lecturas",
+    "title": "Semana 7: Modelado estadístico y Machine Learning",
+    "section": "Lecturas",
+    "text": "Lecturas\n\nJames et al., An Introduction to Statistical Learning with Applications in Python (ISLP): capítulos 3 (Linear regression) y 8.1 (The basics of decision trees).\nMcKinney, Python for Data Analysis: capítulo 13 (Modeling libraries in Python).\nUnpingco, Python for Probability, Statistics, and Machine Learning: secciones de regresión.",
+    "crumbs": [
+      "Semanas",
+      "Semana 7: Modelado estadístico y Machine Learning"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-07.html#evaluaciones",
+    "href": "semanas/semana-07.html#evaluaciones",
+    "title": "Semana 7: Modelado estadístico y Machine Learning",
+    "section": "Evaluaciones",
+    "text": "Evaluaciones\n\n\n\n\n\n\nImportante\n\n\n\nViernes 25 de septiembre — Entrega de la Tarea Domiciliaria 3 (al finalizar la semana).",
+    "crumbs": [
+      "Semanas",
+      "Semana 7: Modelado estadístico y Machine Learning"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-07.html#materiales",
+    "href": "semanas/semana-07.html#materiales",
+    "title": "Semana 7: Modelado estadístico y Machine Learning",
+    "section": "Materiales",
+    "text": "Materiales\n\nDiapositivas: (disponibles próximamente)\nNotebook de la clase: (disponible próximamente)",
+    "crumbs": [
+      "Semanas",
+      "Semana 7: Modelado estadístico y Machine Learning"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-04.html",
+    "href": "semanas/semana-04.html",
+    "title": "Semana 4: Carga de datos, almacenamiento y limpieza",
+    "section": "",
+    "text": "Carga de datos, almacenamiento y limpieza:\n\nLectura y escritura en diversos formatos: CSV, Excel, JSON.\n\n\n\n\n\nTratamiento de datos faltantes (missing data).\nEliminación de duplicados.\nTransformación de valores.",
+    "crumbs": [
+      "Semanas",
+      "Semana 4: Carga de datos, almacenamiento y limpieza"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-04.html#clases",
+    "href": "semanas/semana-04.html#clases",
+    "title": "Semana 4: Carga de datos, almacenamiento y limpieza",
+    "section": "",
+    "text": "Carga de datos, almacenamiento y limpieza:\n\nLectura y escritura en diversos formatos: CSV, Excel, JSON.\n\n\n\n\n\nTratamiento de datos faltantes (missing data).\nEliminación de duplicados.\nTransformación de valores.",
+    "crumbs": [
+      "Semanas",
+      "Semana 4: Carga de datos, almacenamiento y limpieza"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-04.html#lecturas",
+    "href": "semanas/semana-04.html#lecturas",
+    "title": "Semana 4: Carga de datos, almacenamiento y limpieza",
+    "section": "Lecturas",
+    "text": "Lecturas\n\nMcKinney, Python for Data Analysis: capítulos 6 (Data loading, storage, and file formats) y 7 (Data cleaning and preparation).\nVanderPlas, Python Data Science Handbook: capítulo 3, secciones sobre datos faltantes.",
+    "crumbs": [
+      "Semanas",
+      "Semana 4: Carga de datos, almacenamiento y limpieza"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-04.html#evaluaciones",
+    "href": "semanas/semana-04.html#evaluaciones",
+    "title": "Semana 4: Carga de datos, almacenamiento y limpieza",
+    "section": "Evaluaciones",
+    "text": "Evaluaciones\n\n\n\n\n\n\nImportante\n\n\n\nViernes 4 de septiembre — Entrega de la Tarea Domiciliaria 2 (antes de la revisión).\n\n\n\n\n\n\n\n\nAdvertencia\n\n\n\nCon esta semana cierra la primera mitad del curso. La Revisión individual en computadora (40%) del lunes siguiente evalúa los contenidos de las semanas 1 a 4: carga, limpieza, manipulación y visualización de datos.",
+    "crumbs": [
+      "Semanas",
+      "Semana 4: Carga de datos, almacenamiento y limpieza"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-04.html#materiales",
+    "href": "semanas/semana-04.html#materiales",
+    "title": "Semana 4: Carga de datos, almacenamiento y limpieza",
+    "section": "Materiales",
+    "text": "Materiales\n\nDiapositivas: (disponibles próximamente)\nNotebook de la clase: (disponible próximamente)",
+    "crumbs": [
+      "Semanas",
+      "Semana 4: Carga de datos, almacenamiento y limpieza"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-08.html",
+    "href": "semanas/semana-08.html",
+    "title": "Semana 8: Random Forests, evaluación de modelos y Streamlit",
+    "section": "",
+    "text": "Continuación de Scikit-Learn:\n\nBosques aleatorios (Random Forests).\nEvaluación de modelos: partición train/test, validación cruzada y métricas.\n\n\n\n\nAplicaciones interactivas y despliegue:\n\nCreación de reportes dinámicos y paneles web interactivos con Streamlit.\nCierre del curso.",
+    "crumbs": [
+      "Semanas",
+      "Semana 8: Random Forests, evaluación de modelos y Streamlit"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-08.html#clases",
+    "href": "semanas/semana-08.html#clases",
+    "title": "Semana 8: Random Forests, evaluación de modelos y Streamlit",
+    "section": "",
+    "text": "Continuación de Scikit-Learn:\n\nBosques aleatorios (Random Forests).\nEvaluación de modelos: partición train/test, validación cruzada y métricas.\n\n\n\n\nAplicaciones interactivas y despliegue:\n\nCreación de reportes dinámicos y paneles web interactivos con Streamlit.\nCierre del curso.",
+    "crumbs": [
+      "Semanas",
+      "Semana 8: Random Forests, evaluación de modelos y Streamlit"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-08.html#lecturas",
+    "href": "semanas/semana-08.html#lecturas",
+    "title": "Semana 8: Random Forests, evaluación de modelos y Streamlit",
+    "section": "Lecturas",
+    "text": "Lecturas\n\nJames et al., An Introduction to Statistical Learning with Applications in Python (ISLP): capítulos 5 (Resampling methods) y 8.2 (Bagging, random forests, boosting).\nDocumentación de Streamlit.",
+    "crumbs": [
+      "Semanas",
+      "Semana 8: Random Forests, evaluación de modelos y Streamlit"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-08.html#evaluaciones",
+    "href": "semanas/semana-08.html#evaluaciones",
+    "title": "Semana 8: Random Forests, evaluación de modelos y Streamlit",
+    "section": "Evaluaciones",
+    "text": "Evaluaciones\n\n\n\n\n\n\nNota\n\n\n\nRecordá que el Proyecto Integrador Final (25%) consiste en el análisis de un conjunto de datos reales aplicando análisis exploratorio, modelado predictivo y el despliegue de una aplicación interactiva en Streamlit. Las pautas se publicaron en la semana 6.",
+    "crumbs": [
+      "Semanas",
+      "Semana 8: Random Forests, evaluación de modelos y Streamlit"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-08.html#materiales",
+    "href": "semanas/semana-08.html#materiales",
+    "title": "Semana 8: Random Forests, evaluación de modelos y Streamlit",
+    "section": "Materiales",
+    "text": "Materiales\n\nDiapositivas: (disponibles próximamente)\nNotebook de la clase: (disponible próximamente)",
+    "crumbs": [
+      "Semanas",
+      "Semana 8: Random Forests, evaluación de modelos y Streamlit"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-05.html",
+    "href": "semanas/semana-05.html",
+    "title": "Semana 5: Revisión individual y agregación de datos",
+    "section": "",
+    "text": "ImportanteRevisión individual en computadora (40%)\n\n\n\nEvaluación de carácter práctico centrada en: carga, limpieza, manipulación y visualización de datos, con foco en las herramientas de las semanas 1 a 4.\n\n\n\n\n\nAgregación de datos y operaciones de grupo:\n\nEl motor GroupBy bajo el enfoque dividir, aplicar y combinar (split-apply-combine).\nAnálisis descriptivos segmentados.",
+    "crumbs": [
+      "Semanas",
+      "Semana 5: Revisión individual y agregación de datos"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-05.html#clases",
+    "href": "semanas/semana-05.html#clases",
+    "title": "Semana 5: Revisión individual y agregación de datos",
+    "section": "",
+    "text": "ImportanteRevisión individual en computadora (40%)\n\n\n\nEvaluación de carácter práctico centrada en: carga, limpieza, manipulación y visualización de datos, con foco en las herramientas de las semanas 1 a 4.\n\n\n\n\n\nAgregación de datos y operaciones de grupo:\n\nEl motor GroupBy bajo el enfoque dividir, aplicar y combinar (split-apply-combine).\nAnálisis descriptivos segmentados.",
+    "crumbs": [
+      "Semanas",
+      "Semana 5: Revisión individual y agregación de datos"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-05.html#lecturas",
+    "href": "semanas/semana-05.html#lecturas",
+    "title": "Semana 5: Revisión individual y agregación de datos",
+    "section": "Lecturas",
+    "text": "Lecturas\n\nMcKinney, Python for Data Analysis: capítulo 10 (Data aggregation and group operations).\nVanderPlas, Python Data Science Handbook: capítulo 3, sección “Aggregation and Grouping”.",
+    "crumbs": [
+      "Semanas",
+      "Semana 5: Revisión individual y agregación de datos"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-05.html#materiales",
+    "href": "semanas/semana-05.html#materiales",
+    "title": "Semana 5: Revisión individual y agregación de datos",
+    "section": "Materiales",
+    "text": "Materiales\n\nDiapositivas: (disponibles próximamente)\nNotebook de la clase: (disponible próximamente)",
+    "crumbs": [
+      "Semanas",
+      "Semana 5: Revisión individual y agregación de datos"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-06.html",
+    "href": "semanas/semana-06.html",
+    "title": "Semana 6: Visualización de datos",
+    "section": "",
+    "text": "Visualización de datos con Matplotlib:\n\nCreación y optimización de gráficos estadísticos personalizados.\nAnatomía de una figura: ejes, etiquetas, leyendas y estilos.\n\n\n\n\n\nVisualización avanzada y gráficos estadísticos con Seaborn.",
+    "crumbs": [
+      "Semanas",
+      "Semana 6: Visualización de datos"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-06.html#clases",
+    "href": "semanas/semana-06.html#clases",
+    "title": "Semana 6: Visualización de datos",
+    "section": "",
+    "text": "Visualización de datos con Matplotlib:\n\nCreación y optimización de gráficos estadísticos personalizados.\nAnatomía de una figura: ejes, etiquetas, leyendas y estilos.\n\n\n\n\n\nVisualización avanzada y gráficos estadísticos con Seaborn.",
+    "crumbs": [
+      "Semanas",
+      "Semana 6: Visualización de datos"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-06.html#lecturas",
+    "href": "semanas/semana-06.html#lecturas",
+    "title": "Semana 6: Visualización de datos",
+    "section": "Lecturas",
+    "text": "Lecturas\n\nMcKinney, Python for Data Analysis: capítulo 9 (Plotting and visualization).\nVanderPlas, Python Data Science Handbook: capítulo 4 (Visualization with Matplotlib) y sección sobre Seaborn.",
+    "crumbs": [
+      "Semanas",
+      "Semana 6: Visualización de datos"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-06.html#evaluaciones",
+    "href": "semanas/semana-06.html#evaluaciones",
+    "title": "Semana 6: Visualización de datos",
+    "section": "Evaluaciones",
+    "text": "Evaluaciones\n\n\n\n\n\n\nNota\n\n\n\nViernes 18 de septiembre — Se publica la Tarea Domiciliaria 3 (temas: agregación, GroupBy y visualización). Entrega al finalizar la semana 7.\n\n\n\n\n\n\n\n\nNota\n\n\n\nViernes 18 de septiembre — Se publican las pautas del Proyecto Integrador Final (análisis exploratorio, modelado y Streamlit).",
+    "crumbs": [
+      "Semanas",
+      "Semana 6: Visualización de datos"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-06.html#materiales",
+    "href": "semanas/semana-06.html#materiales",
+    "title": "Semana 6: Visualización de datos",
+    "section": "Materiales",
+    "text": "Materiales\n\nDiapositivas: (disponibles próximamente)\nNotebook de la clase: (disponible próximamente)",
+    "crumbs": [
+      "Semanas",
+      "Semana 6: Visualización de datos"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-03.html",
+    "href": "semanas/semana-03.html",
+    "title": "Semana 3: Manipulación de datos con Pandas",
+    "section": "",
+    "text": "Estructuras de datos y manipulación con Pandas:\n\nUso de Series y DataFrame.\nIndexación y selección (loc, iloc, indexación booleana).\n\n\n\n\n\nOperaciones de unión (joins/merges).\nConcatenación de tablas.\nRemodelado de tablas (pivoting): melt, pivot, stack/unstack.",
+    "crumbs": [
+      "Semanas",
+      "Semana 3: Manipulación de datos con Pandas"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-03.html#clases",
+    "href": "semanas/semana-03.html#clases",
+    "title": "Semana 3: Manipulación de datos con Pandas",
+    "section": "",
+    "text": "Estructuras de datos y manipulación con Pandas:\n\nUso de Series y DataFrame.\nIndexación y selección (loc, iloc, indexación booleana).\n\n\n\n\n\nOperaciones de unión (joins/merges).\nConcatenación de tablas.\nRemodelado de tablas (pivoting): melt, pivot, stack/unstack.",
+    "crumbs": [
+      "Semanas",
+      "Semana 3: Manipulación de datos con Pandas"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-03.html#lecturas",
+    "href": "semanas/semana-03.html#lecturas",
+    "title": "Semana 3: Manipulación de datos con Pandas",
+    "section": "Lecturas",
+    "text": "Lecturas\n\nMcKinney, Python for Data Analysis: capítulos 5 (Pandas basics) y 8 (Data wrangling: join, combine, reshape).\nVanderPlas, Python Data Science Handbook: capítulo 3 (Data manipulation with Pandas).",
+    "crumbs": [
+      "Semanas",
+      "Semana 3: Manipulación de datos con Pandas"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-03.html#evaluaciones",
+    "href": "semanas/semana-03.html#evaluaciones",
+    "title": "Semana 3: Manipulación de datos con Pandas",
+    "section": "Evaluaciones",
+    "text": "Evaluaciones\n\n\n\n\n\n\nNota\n\n\n\nViernes 28 de agosto — Se publica la Tarea Domiciliaria 2 (temas: NumPy y manipulación avanzada con Pandas). Entrega al finalizar la semana 4.",
+    "crumbs": [
+      "Semanas",
+      "Semana 3: Manipulación de datos con Pandas"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-03.html#materiales",
+    "href": "semanas/semana-03.html#materiales",
+    "title": "Semana 3: Manipulación de datos con Pandas",
+    "section": "Materiales",
+    "text": "Materiales\n\nDiapositivas: (disponibles próximamente)\nNotebook de la clase: (disponible próximamente)",
+    "crumbs": [
+      "Semanas",
+      "Semana 3: Manipulación de datos con Pandas"
+    ]
+  },
+  {
+    "objectID": "recursos.html",
+    "href": "recursos.html",
+    "title": "Recursos",
+    "section": "",
+    "text": "McKinney, W. (2022). Python for Data Analysis (3.ª ed.). O’Reilly. — Disponible gratis en línea; referencia principal para NumPy, Pandas, limpieza y agregación de datos.\nVanderPlas, J. (2023). Python Data Science Handbook (2.ª ed.). O’Reilly. — Disponible gratis en línea; complemento para NumPy, Pandas, Matplotlib y Scikit-Learn.\nJames, G., Witten, D., Hastie, T., Tibshirani, R. y Taylor, J. (2023). An Introduction to Statistical Learning with Applications in Python (ISLP). Springer. — Referencia para la parte de modelado y machine learning.\nUnpingco, J. (2022). Python for Probability, Statistics, and Machine Learning (3.ª ed.). Springer."
+  },
+  {
+    "objectID": "recursos.html#bibliografía-principal",
+    "href": "recursos.html#bibliografía-principal",
+    "title": "Recursos",
+    "section": "",
+    "text": "McKinney, W. (2022). Python for Data Analysis (3.ª ed.). O’Reilly. — Disponible gratis en línea; referencia principal para NumPy, Pandas, limpieza y agregación de datos.\nVanderPlas, J. (2023). Python Data Science Handbook (2.ª ed.). O’Reilly. — Disponible gratis en línea; complemento para NumPy, Pandas, Matplotlib y Scikit-Learn.\nJames, G., Witten, D., Hastie, T., Tibshirani, R. y Taylor, J. (2023). An Introduction to Statistical Learning with Applications in Python (ISLP). Springer. — Referencia para la parte de modelado y machine learning.\nUnpingco, J. (2022). Python for Probability, Statistics, and Machine Learning (3.ª ed.). Springer."
+  },
+  {
+    "objectID": "recursos.html#software",
+    "href": "recursos.html#software",
+    "title": "Recursos",
+    "section": "Software",
+    "text": "Software\nEl curso utiliza Python 3 con el ecosistema científico:\n\n\n\nHerramienta\nUso en el curso\n\n\n\n\nPositron\nIDE recomendado (de los creadores de RStudio)\n\n\nJupyter / IPython\nNotebooks interactivos\n\n\nNumPy\nComputación numérica\n\n\nPandas\nManipulación de datos\n\n\nMatplotlib / Seaborn\nVisualización\n\n\nStatsmodels\nModelado estadístico\n\n\nScikit-Learn\nMachine learning\n\n\nStreamlit\nAplicaciones interactivas\n\n\n\n\nEntornos virtuales\nEn la primera clase se cubre la configuración del entorno de trabajo: creación de entornos virtuales con venv y conda:\n# Con venv\npython3 -m venv .venv\nsource .venv/bin/activate\npip install numpy pandas matplotlib seaborn statsmodels scikit-learn streamlit\n\n# Con conda\nconda create -n pcd python=3.12 numpy pandas matplotlib seaborn statsmodels scikit-learn streamlit\nconda activate pcd"
+  },
+  {
+    "objectID": "recursos.html#para-docentes",
+    "href": "recursos.html#para-docentes",
+    "title": "Recursos",
+    "section": "Para docentes",
+    "text": "Para docentes\n\nPlantilla de diapositivas del curso — formato reveal.js con la identidad visual del curso, listo para copiar y completar clase a clase."
+  },
+  {
+    "objectID": "recursos.html#de-r-a-python",
+    "href": "recursos.html#de-r-a-python",
+    "title": "Recursos",
+    "section": "De R a Python",
+    "text": "De R a Python\nComo el curso adopta un enfoque comparativo entre R y Python, estas referencias de equivalencias pueden resultar útiles:\n\nComparison with R / R libraries — documentación de Pandas\nreticulate: R Interface to Python\n\n\n\n\nEn R (tidyverse)\nEn Python (Pandas)\n\n\n\n\nfilter()\ndf.query() / indexación booleana\n\n\nselect()\ndf[[...]] / df.loc[:, ...]\n\n\nmutate()\ndf.assign()\n\n\ngroup_by() + summarise()\ndf.groupby().agg()\n\n\npivot_longer() / pivot_wider()\ndf.melt() / df.pivot()\n\n\nleft_join()\ndf.merge(how=\"left\")\n\n\nggplot2\nMatplotlib / Seaborn"
+  },
+  {
+    "objectID": "slides/plantilla.html#hoja-de-ruta",
+    "href": "slides/plantilla.html#hoja-de-ruta",
+    "title": "Título de la clase",
+    "section": "Hoja de ruta",
+    "text": "Hoja de ruta\n\nPrimer tema de la clase\nSegundo tema de la clase\nTercer tema de la clase\nEjercicios en vivo\n\n\n\n\n\n\n\nMaterial disponible\n\n\nTodo el material está en el sitio del curso: diapositivas, notebooks y código fuente."
+  },
+  {
+    "objectID": "slides/plantilla.html#slide-con-viñetas-incrementales",
+    "href": "slides/plantilla.html#slide-con-viñetas-incrementales",
+    "title": "Título de la clase",
+    "section": "Slide con viñetas incrementales",
+    "text": "Slide con viñetas incrementales\nContexto de la idea que vamos a desarrollar.\n\nPrimera idea que aparece de a poco.\nSegunda idea, construyendo sobre la anterior.\nConclusión destacada en negrita.\n\n\nPregunta para la clase: ¿cómo harían esto en R?"
+  },
+  {
+    "objectID": "slides/plantilla.html#de-r-a-python-lado-a-lado",
+    "href": "slides/plantilla.html#de-r-a-python-lado-a-lado",
+    "title": "Título de la clase",
+    "section": "De R a Python, lado a lado",
+    "text": "De R a Python, lado a lado\n\n\nEn R (tidyverse)\nlibrary(dplyr)\n\nmtcars |&gt;\n  filter(cyl == 6) |&gt;\n  group_by(gear) |&gt;\n  summarise(mpg_prom = mean(mpg))\n\nEn Python (Pandas)\nimport pandas as pd\n\n(mtcars\n  .query(\"cyl == 6\")\n  .groupby(\"gear\", as_index=False)\n  .agg(mpg_prom=(\"mpg\", \"mean\")))\n\n\n\n\n\n\n\nNota\n\n\nEl mismo split-apply-combine de siempre: cambia la sintaxis, no la idea."
+  },
+  {
+    "objectID": "slides/plantilla.html#slide-con-código",
+    "href": "slides/plantilla.html#slide-con-código",
+    "title": "Título de la clase",
+    "section": "Slide con código",
+    "text": "Slide con código\nPara ejecutar el código al renderizar, usá bloques {python} en lugar de bloques planos:\nimport numpy as np\n\nx = np.arange(12).reshape(3, 4)\nx.mean(axis=0)\nCon #| output-location: fragment la salida aparece como fragment al avanzar."
+  },
+  {
+    "objectID": "slides/plantilla.html#slide-con-tabla",
+    "href": "slides/plantilla.html#slide-con-tabla",
+    "title": "Título de la clase",
+    "section": "Slide con tabla",
+    "text": "Slide con tabla\n\n\n\n\n\n\n\n\nMétodo\nEn R\nEn Python\n\n\n\n\nFiltrar filas\nfilter()\ndf.query()\n\n\nSeleccionar columnas\nselect()\ndf[[...]]\n\n\nCrear variables\nmutate()\ndf.assign()\n\n\nAgrupar y resumir\ngroup_by() + summarise()\ndf.groupby().agg()"
+  },
+  {
+    "objectID": "slides/plantilla.html#slide-con-matemática",
+    "href": "slides/plantilla.html#slide-con-matemática",
+    "title": "Título de la clase",
+    "section": "Slide con matemática",
+    "text": "Slide con matemática\nLa media muestral y su varianza:\n\\[\n\\bar{X}_n = \\frac{1}{n}\\sum_{i=1}^{n} X_i,\n\\qquad\n\\mathbb{V}(\\bar{X}_n) = \\frac{\\sigma^2}{n}\n\\]\n\nEn NumPy: x.mean() y x.var(ddof=1) / len(x)."
+  },
+  {
+    "objectID": "slides/plantilla.html#ejercicio-en-clase",
+    "href": "slides/plantilla.html#ejercicio-en-clase",
+    "title": "Título de la clase",
+    "section": "Ejercicio en clase",
+    "text": "Ejercicio en clase\n\n\n\n\n\n\nTu turno (10 minutos)\n\n\n\nCargá el dataset penguins con pd.read_csv(...).\nCalculá el promedio de body_mass_g por especie.\n¿Cómo lo hubieras hecho en R?\n\n\n\n\n\n\n\n\n\n\nPista\n\n\nBuscá en la documentación de Pandas el método groupby."
+  },
+  {
+    "objectID": "slides/plantilla.html#cierre",
+    "href": "slides/plantilla.html#cierre",
+    "title": "Título de la clase",
+    "section": "Cierre",
+    "text": "Cierre\n\nResumen 1: idea principal de la clase.\nResumen 2: segunda idea importante.\nPróxima clase: qué viene y qué leer antes.\n\n\n\n\n\n\n\n\nLecturas\n\n\nMcKinney, Python for Data Analysis, cap. X — VanderPlas, PDSH, cap. Y."
+  }
+]
