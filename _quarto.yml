@@ -3,14 +3,19 @@ project:
   output-dir: _site
   resources:
     - "!*.pdf"
+    - "assets/Curso_Python_Para_Ciencia_de_Datos.pdf"
 
 website:
   title: "Python Para Ciencia de Datos"
   description: "Curso de la Licenciatura en Estadística — Universidad de la República (Udelar)"
   site-url: https://mauroloprete.github.io/pycd-course/
   repo-url: https://github.com/mauroloprete/pycd-course
+  page-navigation: true
+  back-to-top-navigation: true
   navbar:
-    background: primary
+    pinned: true
+    background: light
+    foreground: dark
     search: true
     left:
       - text: "Inicio"
@@ -21,7 +26,11 @@ website:
         href: evaluacion.qmd
       - text: "Recursos"
         href: recursos.qmd
+      - text: "Ficha del curso"
+        href: assets/Curso_Python_Para_Ciencia_de_Datos.pdf
     right:
+      - text: "Inscribirse"
+        href: "https://docs.google.com/forms/d/1yAuSl-NwvoLUPPf_UlUgUoFhBllBKHfw9kIksDG8Ots/viewform"
       - icon: github
         href: https://github.com/mauroloprete/pycd-course
         aria-label: GitHub
@@ -42,17 +51,24 @@ website:
             - semanas/semana-08.qmd
   page-footer:
     left: |
-      Python Para Ciencia de Datos (PCD) — Licenciatura en Estadística, Universidad de la República.
+      PCD — Licenciatura en Estadística, UDELAR.
     right: |
-      Instituto de Estadística, Departamento de Métodos Cuantitativos, FCEA.
+      IEST-DMC-FCEA.
 
 format:
   html:
     theme:
       - cosmo
+      - assets/stylesheets/theme.scss
       - assets/custom.scss
     toc: true
     toc-title: "En esta página"
     lang: es
+    date-format: long
+    anchor-sections: true
+    link-external-newwindow: true
     code-copy: true
     highlight-style: github
+    grid:
+      body-width: 1000px
+      margin-width: 250px

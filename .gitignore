@@ -4,5 +4,6 @@
 
 # Material interno de planificación (no publicar)
 *.pdf
+!assets/Curso_Python_Para_Ciencia_de_Datos.pdf
 
 **/*.quarto_ipynb

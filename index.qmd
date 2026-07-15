@@ -4,11 +4,38 @@ subtitle: "Licenciatura en Estadística — Universidad de la República (Udelar
 toc: true
 ---
 
+::: {.callout-tip title="¿Querés anotarte?"}
+Las inscripciones están abiertas. Completá el formulario con tus datos:
+
+**[→ Formulario de inscripción](https://docs.google.com/forms/d/1yAuSl-NwvoLUPPf_UlUgUoFhBllBKHfw9kIksDG8Ots/viewform)**
+:::
+
 ## Sobre el curso
 
 Curso de la **Licenciatura en Estadística** de la Universidad de la República (Udelar), dictado por el Instituto de Estadística, Departamento de Métodos Cuantitativos, Facultad de Ciencias Económicas y de Administración (FCEA).
 
-El curso se dicta en **modalidad presencial** en el salón 25 de FCEA o en el salón 004/005 del Aulario del Área Social y Artística (ASA), durante **ocho semanas** (10 de agosto al 4 de octubre), con un total de **16 clases de laboratorio teórico-prácticas** de una hora y media cada una, a razón de dos clases semanales. El curso se valida para la Licenciatura en Estadística con **6 créditos** (90 horas de dedicación del estudiante).
+El curso se dicta en **modalidad presencial** en el **salón 25 de FCEA**, durante **ocho semanas** (10 de agosto al 4 de octubre de 2026), con un total de **16 clases de laboratorio teórico-prácticas** de una hora y media cada una, a razón de dos clases semanales. El curso se valida para la Licenciatura en Estadística con **6 créditos en el área instrumental** (90 horas de dedicación del estudiante).
+
+::: {.callout-note title="Ficha del curso"}
+La ficha del curso es la siguiente:
+
+**[→ Curso Python Para Ciencia de Datos (PDF)](assets/Curso_Python_Para_Ciencia_de_Datos.pdf)**
+:::
+
+## Información general
+
+
+| | |
+| --- | --- |
+| Modalidad | Presencial |
+| Días | Miércoles y viernes |
+| Período | 10 de agosto al 4 de octubre de 2026 |
+| Horario | 17:30 a 19:00 |
+| Lugar | Salón 25, FCEA |
+| Duración | 8 semanas · 16 clases de 1 h 30 |
+| Créditos | 6 (área instrumental) |
+| Ficha | [Curso Python Para Ciencia de Datos (PDF)](assets/Curso_Python_Para_Ciencia_de_Datos.pdf) |
+| Inscripción | [Formulario de inscripción](https://docs.google.com/forms/d/1yAuSl-NwvoLUPPf_UlUgUoFhBllBKHfw9kIksDG8Ots/viewform) |
 
 ### Objetivo
 
@@ -41,7 +68,7 @@ El cupo es de **30 estudiantes**: 25 lugares reservados para la Licenciatura en 
 
 ## Cronograma {#cronograma}
 
-Clases los días **lunes y miércoles**; publicaciones y entregas de tareas los **viernes**.
+Clases los días **miércoles y viernes** de **17:30 a 19:00** en el **salón 25 de FCEA**; publicaciones y entregas de tareas los **viernes**.
 
 | Semana | Fechas | Tema | Evaluaciones | Docente |
 |:-:|---|---|---|---|

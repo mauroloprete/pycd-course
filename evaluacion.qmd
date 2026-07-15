@@ -2,8 +2,6 @@
 title: "Evaluación"
 ---
 
-La evaluación del curso se basa en el desempeño de los estudiantes a lo largo de los laboratorios y la entrega de trabajos prácticos.
-
 ## Componentes
 
 ### Participación en clase — 10%
@@ -16,9 +14,9 @@ Tres entregas con problemas prácticos para resolver en computadora. Pueden entr
 
 | Tarea | Temas | Publicación | Entrega |
 |:-:|---|---|---|
-| 1 | Sintaxis básica y estructuras nativas | Viernes, semana 1 | Viernes, semana 2 |
-| 2 | NumPy y manipulación avanzada con Pandas | Viernes, semana 3 | Viernes, semana 4 |
-| 3 | Agregación, GroupBy y visualización | Viernes, semana 6 | Viernes, semana 7 |
+| 1 | Sintaxis básica y estructuras nativas | Viernes, semana 1 | Domingo, semana 2 |
+| 2 | NumPy y manipulación avanzada con Pandas | Viernes, semana 3 | Domingo, semana 4 |
+| 3 | Agregación, GroupBy y visualización | Viernes, semana 6 | Domingo, semana 7 |
 
 ### Revisión individual en computadora — 40%
 
@@ -27,7 +25,6 @@ Se realiza en la **semana 5** (lunes 7 de septiembre) y evalúa formalmente la p
 - carga de datos,
 - limpieza,
 - manipulación,
-- y visualización de datos,
 
 con foco en las herramientas vistas entre las semanas 1 y 4.
 
