@@ -1,0 +1,752 @@
+---
+title: "Semana 1 - Clase 1: Entorno de trabajo e introduccion a Python"
+subtitle: "Python Para Ciencia de Datos <br><br> Licenciatura en Estadistica - Udelar"
+format:
+  revealjs:
+    theme: estilo-slides.scss
+    logo: logo-fcea.png
+    incremental: false
+    height: 900
+    width: 1600
+    embed-resources: true
+    slide-number: c/t
+    smaller: true
+    scrollable: true
+    menu:
+      side: right
+      numbers: true
+    code-overflow: wrap
+    code-line-numbers: false
+    fig-align: center
+author: "Ignacio Campon"
+institute: "Instituto de Estadistica - DMC - FCEA - UDELAR"
+date: "2026-08-10"
+date-format: "D [de] MMMM [de] YYYY"
+lang: es
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+## Objetivo de la clase {.smaller}
+
+Al final de la clase deberiamos poder:
+
+::: incremental
+1. Entender que cambia al pasar de R a Python.
+2. Identificar que programas necesitamos instalar para trabajar.
+3. Reconocer las piezas basicas del ecosistema cientifico.
+4. Crear y activar un entorno de trabajo con `conda`.
+5. Hacer el primer contacto practico con NumPy.
+:::
+
+::: {.callout-tip}
+## Idea central
+
+No vamos a "olvidar R": vamos a traducir ideas conocidas a otro ecosistema y preparar la maquina para trabajar sin caos.
+:::
+
+## Hoja de ruta {.smaller}
+
+1. Python desde la mirada de alguien que ya programa en R.
+2. Que instalar: Python, Conda, Positron, Jupyter/IPython.
+3. Ecosistema cientifico: NumPy como primera parada.
+4. Entornos virtuales: `conda` primero, `venv` como alternativa.
+5. Practica guiada: crear entorno y probar operaciones con NumPy.
+
+---
+
+# Python... {background-color="#1f4e79"}
+
+## Primer personaje: Python {.smaller}
+
+:::: {.columns}
+
+::: {.column width="50%"}
+![](python_serpiente.webp){fig-alt="Serpiente piton amarilla" width="62%"}
+:::
+
+::: {.column width="50%"}
+
+![](logo-python.webp){.fragment fig-alt="Logo de Python" width="55%"}
+
+::::
+
+::: {.fragment}
+Python es un **lenguaje de programacion**:
+
+- generalista,
+- legible,
+- muy usado en ciencia de datos,
+- tambien usado en automatizacion, web, IA y software.
+:::
+
+
+::: {.callout-note .fragment}
+**Dato curioso:** Python no se llama asi por la serpiente, sino por la comedia britaniica *Monty Python's Flying Circus*. La serpiente vino despues; la comunidad simplemente no desperdicio el chiste.
+
+:::
+:::
+
+
+
+## Que significa programar en Python?
+
+:::: {.columns}
+
+::: {.column width="48%"}
+![](python-detalle.webp){fig-alt="Detalle de codigo Python en una pantalla" width="95%"}
+:::
+
+::: {.column width="52%"}
+Un archivo `.py` guarda instrucciones que Python ejecuta de arriba hacia abajo.
+
+```python
+import numpy as np
+
+edades = np.array([21, 25, 24, 30])
+promedio = edades.mean()
+
+print(promedio)
+```
+
+::: {.callout-tip}
+Hoy alcanza con reconocer tres ideas: importar, crear objetos y llamar metodos.
+:::
+:::
+
+::::
+
+---
+
+# De R a Python {background-color="#1f4e79"}
+
+## El cambio grande no es solo la sintaxis
+
+:::: {.columns}
+
+::: {.column width="50%" .comparacion-r}
+**En R**
+
+- Lenguaje creado alrededor de estadistica.
+- RStudio suele ordenar el flujo completo.
+- Ecosistema muy cohesivo: `tidyverse`, `ggplot2`, `shiny`.
+- Mucho trabajo ocurre en vectores, data frames y formulas.
+:::
+
+::: {.column width="50%" .comparacion-py}
+**En Python**
+
+- Lenguaje generalista usado en datos, web, automatizacion, IA y software.
+- El ecosistema se arma con varias piezas.
+- Primer nucleo cientifico: `numpy`.
+- Luego aparecen `pandas`, `matplotlib`, `scikit-learn`, `streamlit`.
+:::
+
+::::
+
+::: {.callout-note}
+Venir de R es una ventaja: ya sabemos pensar en datos, funciones, vectores y resultados reproducibles.
+:::
+
+## Cambios clave que conviene saber desde el dia 1 {.smaller}
+
+| Tema | En R | En Python |
+|---|---|---|
+| Indices | Frecuentemente desde 1 | Siempre desde 0 |
+| Bloques de codigo | Llaves o expresiones | Indentacion obligatoria |
+| Paquetes | `library(...)` | `import ...` |
+| Acciones sobre objetos | Muchas funciones sueltas | Muchos metodos: `obj.metodo()` |
+| Asignacion | `<-` o `=` | `=` |
+| Ausentes | `NA`, `NULL` | `None`, `np.nan` |
+| Vectorizacion | Natural en R | Natural con NumPy |
+
+## Indentacion: Python usa espacios con significado
+
+:::: {.columns}
+
+::: {.column width="50%" .comparacion-r}
+**R**
+
+```r
+if (x > 0) {
+  print("positivo")
+} else {
+  print("no positivo")
+}
+```
+:::
+
+::: {.column width="50%" .comparacion-py}
+**Python**
+
+```python
+if x > 0:
+    print("positivo")
+else:
+    print("no positivo")
+```
+:::
+
+::::
+
+::: {.callout-important}
+En Python la indentacion no es estetica: define que instrucciones pertenecen a cada bloque.
+:::
+
+## Indexacion desde cero
+
+```python
+lenguajes = ["R", "Python", "Julia"]
+
+lenguajes[0]   # "R"
+lenguajes[1]   # "Python"
+lenguajes[-1]  # "Julia"
+```
+
+::: {.callout-note}
+El primer elemento esta en la posicion `0`, no en la posicion `1`. Este es uno de los primeros reflejos a reentrenar.
+:::
+
+---
+
+# Entornos y Anaconda {background-color="#1f4e79"}
+
+## Por que necesitamos entornos?
+
+Supongamos que tenemos tres proyectos:
+
+::: incremental
+- uno necesita Python 3.10,
+- otro necesita Python 3.12,
+- otro usa una version especifica de NumPy,
+- y todos viven en la misma computadora.
+:::
+
+::: {.callout-warning}
+Si instalamos todo globalmente, tarde o temprano un proyecto rompe a otro. Pequeno caos, gran clasico.
+:::
+
+## La idea de un entorno
+
+:::: {.columns}
+
+::: {.column width="52%"}
+![](entornos-virutals-en-Python.png){fig-alt="Esquema de entornos virtuales en Python" width="100%"}
+:::
+
+::: {.column width="48%"}
+Un entorno virtual es una "caja" para un proyecto.
+
+Dentro definimos:
+
+- version de Python,
+- paquetes instalados,
+- versiones de esos paquetes,
+- dependencias necesarias.
+
+::: {.callout-tip}
+Regla practica: **un proyecto, un entorno**.
+:::
+:::
+
+::::
+
+## Segundo personaje: Anaconda
+
+:::: {.columns}
+
+::: {.column width="50%"}
+![](anaconda-descansando-en-el-pantanal.webp){fig-alt="Anaconda descansando en el pantanal" width="90%"}
+:::
+
+::: {.column width="50%"}
+Anaconda no es el lenguaje: es una distribucion para trabajar con Python en ciencia de datos.
+
+. . .
+
+![](anaconda_logo.webp){fig-alt="Logo de Anaconda" width="65%"}
+
+. . .
+
+::: {.callout-note}
+Dato zoologico-operativo: Python es el idioma; Anaconda es una forma comoda de traer el ecosistema y manejar ambientes sin que se nos escape la serpiente.
+:::
+:::
+
+::::
+
+## Que hace Conda?
+
+`conda` viene con Anaconda/Miniconda y permite:
+
+- crear entornos,
+- activar y desactivar entornos,
+- instalar paquetes,
+- elegir version de Python,
+- compartir ambientes con `environment.yml`.
+
+::: {.callout-tip}
+En este curso vamos a usar `conda` como flujo principal.
+:::
+
+---
+
+# Que instalar {background-color="#1f4e79"}
+
+## Primer acercamiento practico
+
+:::: {.columns}
+
+::: {.column width="50%"}
+**Instalar en la computadora**
+
+- Anaconda, recomendado para simplificar el inicio.
+- Positron, IDE recomendado.
+- Git, para descargar material y versionar.
+:::
+
+::: {.column width="50%"}
+**Instalar dentro del entorno**
+
+- Python 3.12, creado por `conda`.
+- NumPy.
+- IPython.
+- Jupyter.
+:::
+
+::::
+
+::: {.callout-tip}
+Si usamos Anaconda/Conda, no hace falta instalar Python por separado desde python.org para este curso: Conda puede crear el Python del entorno.
+:::
+
+## Anaconda o Miniconda?
+
+| Opcion | Ventaja | Costo |
+|---|---|---|
+| Anaconda | Trae muchas herramientas listas | Instalacion mas pesada |
+| Miniconda | Liviano y flexible | Hay que instalar paquetes a medida |
+
+::: {.callout-note}
+Para una primera clase practica, **Anaconda** puede ser mas amigable. Mas adelante, **Miniconda** es una alternativa liviana y muy usada.
+:::
+
+## Verificacion inicial
+
+Antes de crear el entorno, verificar:
+
+```bash
+conda --version
+git --version
+```
+
+Luego vamos a crear un entorno que tenga su propio Python:
+
+```bash
+conda create -n pcd python=3.12
+conda activate pcd
+python --version
+```
+
+::: {.callout-warning}
+Importa donde corremos los comandos: terminal de Positron, PowerShell, CMD o terminal del sistema. El entorno activo debe verse en el prompt.
+:::
+
+## Positron, IPython y Jupyter
+
+| Herramienta | Mejor uso |
+|---|---|
+| Positron | Proyecto completo: archivos, terminal, consola, variables |
+| IPython | Probar ideas rapido desde la terminal |
+| Jupyter | Mezclar explicacion, codigo y resultados |
+
+::: {.callout-tip}
+Para aprender, los notebooks son muy buenos. Para ordenar proyectos, conviene tambien escribir scripts `.py`.
+:::
+
+# Crear y gestionar el entorno {background-color="#1f4e79"}
+
+## Conda como flujo principal del curso
+
+`conda` permite crear entornos y gestionar paquetes.
+
+Es especialmente util en ciencia de datos porque:
+
+- instala Python y paquetes desde un mismo lugar,
+- maneja dependencias cientificas complejas,
+- funciona bien con NumPy y librerias compiladas,
+- facilita compartir un ambiente con `environment.yml`.
+
+## Crear el entorno del curso con conda
+
+```bash
+conda create -n pcd python=3.12
+```
+
+Activarlo:
+
+```bash
+conda activate pcd
+```
+
+Instalar lo necesario para estas primeras clases:
+
+```bash
+conda install numpy ipython jupyter
+```
+
+## Comandos conda que vamos a usar
+
+| Accion | Comando |
+|---|---|
+| Crear entorno | `conda create -n pcd python=3.12` |
+| Activar entorno | `conda activate pcd` |
+| Ver entornos | `conda env list` |
+| Instalar paquetes | `conda install numpy ipython jupyter` |
+| Ver paquetes | `conda list` |
+| Salir del entorno | `conda deactivate` |
+
+## Guardar y reconstruir un entorno
+
+Exportar dependencias:
+
+```bash
+conda env export > environment.yml
+```
+
+Reconstruirlo en otra computadora:
+
+```bash
+conda env create -f environment.yml
+```
+
+::: {.callout-note}
+Esto ayuda a que otra persona pueda correr nuestro proyecto con el mismo ambiente.
+:::
+
+## Donde aparece venv
+
+`venv` es la herramienta estandar incluida con Python para crear entornos livianos.
+
+```bash
+python -m venv .venv
+```
+
+Activacion tipica:
+
+```bash
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
+
+# macOS / Linux
+source .venv/bin/activate
+```
+
+Instalacion de paquetes:
+
+```bash
+pip install numpy ipython jupyter
+```
+
+## Conda vs venv {.smaller}
+
+| Tema | conda | venv |
+|---|---|---|
+| Viene con Python | No | Si |
+| Gestiona version de Python | Si | Usa la version disponible |
+| Gestiona paquetes | Si, con `conda install` | Si, normalmente con `pip` |
+| Dependencias no-Python | Mejor soporte | Depende del paquete |
+| Uso tipico | Ciencia de datos, cursos, entornos reproducibles | Proyectos Python livianos |
+| Archivo comun | `environment.yml` | `requirements.txt` |
+
+::: {.callout-tip}
+En este curso priorizamos `conda`, pero reconocer `venv` es importante porque aparece mucho en proyectos Python.
+:::
+
+## Buenas practicas iniciales
+
+::: incremental
+- Crear un entorno por proyecto.
+- Activar el entorno antes de instalar paquetes o correr notebooks.
+- Evitar instalar paquetes globalmente.
+- Guardar dependencias: `environment.yml` o `requirements.txt`.
+- Usar nombres simples para carpetas y archivos: sin espacios, acentos ni caracteres raros.
+- Separar codigo, datos, notebooks y resultados.
+:::
+
+---
+
+# Ecosistema cientifico {background-color="#1f4e79"}
+
+## Paquetes basicos del curso {.smaller}
+
+| Paquete | Rol principal | Cuando aparece |
+|---|---|---|
+| `numpy` | arreglos numericos y computacion vectorizada | semanas 1-2 |
+| `pandas` | tablas, limpieza y manipulacion de datos | semanas 3-4 |
+| `matplotlib` | graficos base y control fino | semana 6 |
+| `seaborn` | graficos estadisticos de alto nivel | semana 6 |
+| `statsmodels` | modelos estadisticos clasicos | semana 7 |
+| `scikit-learn` | machine learning predictivo | semanas 7-8 |
+| `streamlit` | aplicaciones web interactivas | semana 8 |
+
+## Traduccion mental R/Python {.smaller}
+
+| Necesidad | En R | En Python |
+|---|---|---|
+| Vectores y matrices | vectores, matrices, arrays | `numpy.ndarray` |
+| Datos tabulares | `data.frame`, `tibble` | `pandas.DataFrame` |
+| Manipulacion | `dplyr`, `tidyr` | `pandas` |
+| Graficos | `ggplot2` | `matplotlib`, `seaborn` |
+| Modelos estadisticos | `lm`, `glm` | `statsmodels` |
+| Machine learning | `tidymodels`, `caret` | `scikit-learn` |
+| Apps interactivas | `shiny` | `streamlit` |
+
+## NumPy: la base numerica
+
+NumPy es la libreria base para computacion numerica en Python.
+
+Nos da:
+
+::: incremental
+- arrays eficientes,
+- operaciones vectorizadas,
+- funciones matematicas,
+- algebra lineal,
+- numeros aleatorios,
+- base interna para muchas otras librerias.
+:::
+
+::: {.callout-note}
+Si R trabaja naturalmente con vectores, NumPy es una forma de recuperar esa comodidad en Python.
+:::
+
+## Listas de Python vs arrays de NumPy
+
+:::: {.columns}
+
+::: {.column width="50%" .comparacion-py}
+**Lista**
+
+```python
+x = [1, 2, 3, 4]
+
+x + x
+```
+
+Resultado:
+
+```text
+[1, 2, 3, 4, 1, 2, 3, 4]
+```
+:::
+
+::: {.column width="50%" .comparacion-py}
+**Array**
+
+```python
+import numpy as np
+
+x = np.array([1, 2, 3, 4])
+
+x + x
+```
+
+Resultado:
+
+```text
+array([2, 4, 6, 8])
+```
+:::
+
+::::
+
+## Primeras operaciones con NumPy
+
+```python
+import numpy as np
+
+edades = np.array([21, 25, 24, 30])
+
+edades.mean()
+edades.min()
+edades.max()
+edades.std()
+```
+
+```python
+edades + 1
+edades * 12
+edades > 23
+```
+
+::: {.callout-tip}
+La idea fuerte es la vectorizacion: operar sobre todos los elementos sin escribir un bucle explicito.
+:::
+
+---
+
+# Practica guiada con NumPy {background-color="#1f4e79"}
+
+## Demo 1: crear y probar el entorno
+
+En una terminal:
+
+```bash
+conda create -n pcd python=3.12
+conda activate pcd
+conda install numpy ipython jupyter
+python --version
+```
+
+Luego probamos:
+
+```bash
+ipython
+```
+
+## Demo 2: importar NumPy
+
+```python
+import numpy as np
+
+np.__version__
+```
+
+```python
+x = np.array([10, 20, 30, 40])
+
+x
+```
+
+::: {.callout-note}
+La convencion `import numpy as np` es casi universal. No es obligatoria, pero todos la entienden.
+:::
+
+## Demo 3: operaciones vectorizadas
+
+```python
+x = np.array([10, 20, 30, 40])
+
+x + 1
+x * 2
+x / 10
+```
+
+```python
+x.mean()
+x.sum()
+x.std()
+```
+
+:::: {.columns}
+
+::: {.column width="50%" .comparacion-r}
+**R**
+
+```r
+x <- c(10, 20, 30, 40)
+x + 1
+mean(x)
+```
+:::
+
+::: {.column width="50%" .comparacion-py}
+**Python + NumPy**
+
+```python
+x = np.array([10, 20, 30, 40])
+x + 1
+x.mean()
+```
+:::
+
+::::
+
+## Demo 4: indexacion y filtros
+
+```python
+x = np.array([10, 20, 30, 40])
+
+x[0]
+x[-1]
+x[1:3]
+```
+
+```python
+x > 20
+x[x > 20]
+```
+
+::: {.callout-tip}
+Esta idea de filtrar con una condicion se parece mucho a trabajar con vectores logicos en R.
+:::
+
+## Ejercicio corto: verificar el setup
+
+::: {.callout-important}
+## Tu turno
+
+1. Activar el entorno `pcd`.
+2. Abrir IPython o Jupyter.
+3. Importar `numpy` como `np`.
+4. Crear un array con 5 numeros.
+5. Calcular media, minimo y maximo.
+6. Filtrar los valores mayores que la media.
+:::
+
+## Posible solucion
+
+```python
+import numpy as np
+
+x = np.array([4, 8, 15, 16, 23])
+
+x.mean()
+x.min()
+x.max()
+
+x[x > x.mean()]
+```
+
+::: {.callout-note}
+No buscamos memorizar: buscamos reconocer el flujo de trabajo.
+:::
+
+## Checklist para la proxima clase
+
+- Tengo instalado Conda o Miniconda/Anaconda.
+- Puedo ejecutar `conda --version`.
+- Cree el entorno `pcd`.
+- Puedo activar `conda activate pcd`.
+- Puedo importar `numpy`.
+- Puedo abrir IPython o Jupyter.
+
+::: {.callout-note}
+Si algo falla, anotar el mensaje de error exacto. En Python, los errores son parte del dialogo con la computadora.
+:::
+
+## Cierre
+
+Hoy nos llevamos tres ideas:
+
+::: incremental
+- Python se aprende mejor como ecosistema, no como comandos sueltos.
+- Los entornos virtuales son parte del trabajo reproducible.
+- NumPy nos devuelve una forma de pensar vectorizada muy familiar para quienes vienen de R.
+:::
+
+::: {.callout-tip}
+## Proxima clase
+
+Estructuras nativas: listas, diccionarios, tuplas, condicionales, bucles y comprensiones. Seguiremos preparando el terreno para NumPy.
+:::
+
+## Lecturas sugeridas
+
+- McKinney, *Python for Data Analysis*: capitulos 1 a 3.
+- VanderPlas, *Python Data Science Handbook*: capitulo 1.
+- Documentacion de Conda: entornos y gestion de paquetes.
+- Documentacion de Python: `venv` y tutorial introductorio.
