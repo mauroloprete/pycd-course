@@ -224,7 +224,8 @@ Supongamos que tenemos tres proyectos:
 - y todos viven en la misma computadora.
 :::
 
-::: {.callout-warning}
+
+::: {.callout-warning .fragment}
 Si instalamos todo globalmente, tarde o temprano un proyecto rompe a otro. Pequeno caos, gran clasico.
 :::
 
