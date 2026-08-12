@@ -14,10 +14,10 @@ $accent-color: $pcd-dorado;
 $font-family: 'Inter', -apple-system, sans-serif;
 $code-font: 'JetBrains Mono', monospace;
 
-$base-font-size: 28px;
-$heading1-size: 48px;
-$heading2-size: 36px;
-$heading3-size: 30px;
+$base-font-size: 32px;
+$heading1-size: 55px;
+$heading2-size: 42px;
+$heading3-size: 35px;
 
 /*-- scss:rules --*/
 .reveal {
@@ -30,9 +30,9 @@ $heading3-size: 30px;
     /* Logo en esquina superior derecha */
     .slide-logo {
         position: fixed;
-        top: 12px;
-        right: 16px;
-        height: 36px;
+        top: 24px;
+        right: 32px;
+        height: 72px;
         z-index: 100;
     }
 
@@ -157,8 +157,13 @@ $heading3-size: 30px;
 
     /* Slide number */
     .slide-number {
+        position: fixed;
+        right: 16px;
+        bottom: 12px;
+        top: auto;
         font-size: 14px;
         color: #94a3b8;
+        z-index: 100;
     }
 
     /* Fragments */
@@ -178,4 +183,15 @@ $heading3-size: 30px;
             color: #64748b;
         }
     }
+}
+/* Mover contador de diapositivas abajo a la derecha */
+.slide-number,
+.reveal .slide-number {
+    position: fixed !important;
+    right: 16px !important;
+    bottom: 12px !important;
+    top: auto !important;
+    font-size: 14px;
+    color: #94a3b8;
+    z-index: 1000;
 }
