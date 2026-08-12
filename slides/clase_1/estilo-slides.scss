@@ -14,10 +14,10 @@ $accent-color: $pcd-dorado;
 $font-family: 'Inter', -apple-system, sans-serif;
 $code-font: 'JetBrains Mono', monospace;
 
-$base-font-size: 32px;
-$heading1-size: 55px;
-$heading2-size: 42px;
-$heading3-size: 35px;
+$base-font-size: 30px;
+$heading1-size: 52px;
+$heading2-size: 38px;
+$heading3-size: 31px;
 
 /*-- scss:rules --*/
 .reveal {
@@ -30,9 +30,9 @@ $heading3-size: 35px;
     /* Logo en esquina superior derecha */
     .slide-logo {
         position: fixed;
-        top: 24px;
-        right: 32px;
-        height: 72px;
+        top: 12px;
+        right: 16px;
+        height: 36px;
         z-index: 100;
     }
 

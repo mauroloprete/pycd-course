@@ -1,18 +1,18 @@
 ---
 title: "Semana 2: Computación numérica con NumPy"
-subtitle: "17 – 23 de agosto · Docente: Ignacio Campon"
+subtitle: "19 y 21 de agosto · Docente: Ignacio Campon"
 ---
 
 ## Clases
 
-### Clase 3 (lunes 17 de agosto)
+### Clase 3 (miércoles 19 de agosto, 17:30-19:00)
 
 Computación numérica con NumPy:
 
 - Manejo eficiente de arreglos multidimensionales (`ndarray`).
 - Creación, indexación y slicing de arreglos.
 
-### Clase 4 (miércoles 19 de agosto)
+### Clase 4 (viernes 21 de agosto, 17:30-19:00)
 
 - Operaciones vectorizadas y funciones universales (*ufuncs*).
 - Transmisión (*broadcasting*) en NumPy.

@@ -4,7 +4,7 @@ subtitle: "Python Para Ciencia de Datos (PCD) <br><br> Licenciatura en Estadisti
 format:
   revealjs:
     theme: estilo-slides.scss
-    logo: encabezado_instituciones.png
+    logo: logo-fcea.png
     incremental: false
     height: 900
     width: 1600

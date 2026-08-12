@@ -1,18 +1,18 @@
 ---
 title: "Semana 6: Visualización de datos"
-subtitle: "14 – 20 de septiembre · Docente: Lucca Frachelle"
+subtitle: "16 y 18 de septiembre · Docente: Lucca Frachelle"
 ---
 
 ## Clases
 
-### Clase 11 (lunes 14 de septiembre)
+### Clase 11 (miércoles 16 de septiembre, 17:30-19:00)
 
 Visualización de datos con **Matplotlib**:
 
 - Creación y optimización de gráficos estadísticos personalizados.
 - Anatomía de una figura: ejes, etiquetas, leyendas y estilos.
 
-### Clase 12 (miércoles 16 de septiembre)
+### Clase 12 (viernes 18 de septiembre, 17:30-19:00)
 
 - Visualización avanzada y gráficos estadísticos con **Seaborn**.
 

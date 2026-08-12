@@ -1,17 +1,17 @@
 ---
 title: "Semana 4: Carga de datos, almacenamiento y limpieza"
-subtitle: "31 de agosto – 6 de septiembre · Docente: Facundo Morini · Cierre de la primera mitad"
+subtitle: "2 y 4 de septiembre · Docente: Facundo Morini · Cierre de la primera mitad"
 ---
 
 ## Clases
 
-### Clase 7 (lunes 31 de agosto)
+### Clase 7 (miércoles 2 de septiembre, 17:30-19:00)
 
 Carga de datos, almacenamiento y limpieza:
 
 - Lectura y escritura en diversos formatos: CSV, Excel, JSON.
 
-### Clase 8 (miércoles 2 de septiembre)
+### Clase 8 (viernes 4 de septiembre, 17:30-19:00)
 
 - Tratamiento de datos faltantes (*missing data*).
 - Eliminación de duplicados.
@@ -29,7 +29,7 @@ Carga de datos, almacenamiento y limpieza:
 :::
 
 ::: {.callout-warning}
-Con esta semana **cierra la primera mitad del curso**. La **Revisión individual en computadora (40%)** del lunes siguiente evalúa los contenidos de las semanas 1 a 4: carga, limpieza, manipulación y visualización de datos.
+Con esta semana **cierra la primera mitad del curso**. La **Revisión individual en computadora (40%)** de la clase siguiente evalúa los contenidos de las semanas 1 a 4: carga, limpieza, manipulación y visualización de datos.
 :::
 
 ## Materiales

@@ -1,18 +1,18 @@
 ---
 title: "Semana 3: Manipulación de datos con Pandas"
-subtitle: "24 – 30 de agosto · Docente: Facundo Morini"
+subtitle: "26 y 28 de agosto · Docente: Facundo Morini"
 ---
 
 ## Clases
 
-### Clase 5 (lunes 24 de agosto)
+### Clase 5 (miércoles 26 de agosto, 17:30-19:00)
 
 Estructuras de datos y manipulación con Pandas:
 
 - Uso de `Series` y `DataFrame`.
 - Indexación y selección (`loc`, `iloc`, indexación booleana).
 
-### Clase 6 (miércoles 26 de agosto)
+### Clase 6 (viernes 28 de agosto, 17:30-19:00)
 
 - Operaciones de unión (*joins/merges*).
 - Concatenación de tablas.

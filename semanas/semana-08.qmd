@@ -1,18 +1,18 @@
 ---
 title: "Semana 8: Random Forests, evaluación de modelos y Streamlit"
-subtitle: "28 de septiembre – 4 de octubre · Docente: Mauro Loprete"
+subtitle: "30 de septiembre y 2 de octubre · Docente: Mauro Loprete"
 ---
 
 ## Clases
 
-### Clase 15 (lunes 28 de septiembre)
+### Clase 15 (miércoles 30 de septiembre, 17:30-19:00)
 
 Continuación de Scikit-Learn:
 
 - Bosques aleatorios (*Random Forests*).
 - Evaluación de modelos: partición train/test, validación cruzada y métricas.
 
-### Clase 16 (miércoles 30 de septiembre)
+### Clase 16 (viernes 2 de octubre, 17:30-19:00)
 
 Aplicaciones interactivas y despliegue:
 

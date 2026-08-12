@@ -14,7 +14,7 @@ Las inscripciones están abiertas. Completá el formulario con tus datos:
 
 Curso de la **Licenciatura en Estadística** de la Universidad de la República (Udelar), dictado por el Instituto de Estadística, Departamento de Métodos Cuantitativos, Facultad de Ciencias Económicas y de Administración (FCEA).
 
-El curso se dicta en **modalidad presencial** en el **salón 25 de FCEA**, durante **ocho semanas** (10 de agosto al 4 de octubre de 2026), con un total de **16 clases de laboratorio teórico-prácticas** de una hora y media cada una, a razón de dos clases semanales. El curso se valida para la Licenciatura en Estadística con **6 créditos en el área instrumental** (90 horas de dedicación del estudiante).
+El curso se dicta en **modalidad presencial** en el **salón 25 de FCEA**, durante **ocho semanas** (12 de agosto al 2 de octubre de 2026), con un total de **16 clases de laboratorio teórico-prácticas** de una hora y media cada una, a razón de dos clases semanales. El curso se valida para la Licenciatura en Estadística con **6 créditos en el área instrumental** (90 horas de dedicación del estudiante).
 
 ::: {.callout-note title="Ficha del curso"}
 La ficha del curso es la siguiente:
@@ -29,7 +29,7 @@ La ficha del curso es la siguiente:
 | --- | --- |
 | Modalidad | Presencial |
 | Días | Miércoles y viernes |
-| Período | 10 de agosto al 4 de octubre de 2026 |
+| Período | 12 de agosto al 2 de octubre de 2026 |
 | Horario | 17:30 a 19:00 |
 | Lugar | Salón 25, FCEA |
 | Duración | 8 semanas · 16 clases de 1 h 30 |
@@ -72,14 +72,14 @@ Clases los días **miércoles y viernes** de **17:30 a 19:00** en el **salón 25
 
 | Semana | Fechas | Tema | Evaluaciones | Docente |
 |:-:|---|---|---|---|
-| [1](semanas/semana-01.qmd) | 10–16 ago | Entorno de trabajo, introducción a Python y estructuras nativas | [Se publica Tarea 1]{.badge-tarea} | Campon |
-| [2](semanas/semana-02.qmd) | 17–23 ago | Computación numérica con NumPy | [Entrega Tarea 1]{.badge-tarea} | Campon |
-| [3](semanas/semana-03.qmd) | 24–30 ago | Manipulación de datos con Pandas | [Se publica Tarea 2]{.badge-tarea} | Morini |
-| [4](semanas/semana-04.qmd) | 31 ago–6 sep | Carga de datos, almacenamiento y limpieza | [Entrega Tarea 2]{.badge-tarea} | Morini |
-| [5](semanas/semana-05.qmd) | 7–13 sep | **Revisión individual (40%)** y agregación con GroupBy | [Revisión Parcial (40%)]{.badge-parcial} | Frachelle |
-| [6](semanas/semana-06.qmd) | 14–20 sep | Visualización con Matplotlib y Seaborn | [Se publica Tarea 3]{.badge-tarea} [Pautas Proyecto Final]{.badge-tarea} | Frachelle |
-| [7](semanas/semana-07.qmd) | 21–27 sep | Modelado estadístico: Statsmodels y Scikit-Learn | [Entrega Tarea 3]{.badge-tarea} | Loprete |
-| [8](semanas/semana-08.qmd) | 28 sep–4 oct | Random Forests, evaluación de modelos y Streamlit | | Loprete |
+| [1](semanas/semana-01.qmd) | 12 y 14 ago | Entorno de trabajo, introducción a Python y estructuras nativas | [Se publica Tarea 1]{.badge-tarea} | Campon |
+| [2](semanas/semana-02.qmd) | 19 y 21 ago | Computación numérica con NumPy | [Entrega Tarea 1]{.badge-tarea} | Campon |
+| [3](semanas/semana-03.qmd) | 26 y 28 ago | Manipulación de datos con Pandas | [Se publica Tarea 2]{.badge-tarea} | Morini |
+| [4](semanas/semana-04.qmd) | 2 y 4 sep | Carga de datos, almacenamiento y limpieza | [Entrega Tarea 2]{.badge-tarea} | Morini |
+| [5](semanas/semana-05.qmd) | 9 y 11 sep | **Revisión individual (40%)** y agregación con GroupBy | [Revisión Parcial (40%)]{.badge-parcial} | Frachelle |
+| [6](semanas/semana-06.qmd) | 16 y 18 sep | Visualización con Matplotlib y Seaborn | [Se publica Tarea 3]{.badge-tarea} [Pautas Proyecto Final]{.badge-tarea} | Frachelle |
+| [7](semanas/semana-07.qmd) | 23 y 25 sep | Modelado estadístico: Statsmodels y Scikit-Learn | [Entrega Tarea 3]{.badge-tarea} | Loprete |
+| [8](semanas/semana-08.qmd) | 30 sep y 2 oct | Random Forests, evaluación de modelos y Streamlit | | Loprete |
 
 ## Evaluación
 

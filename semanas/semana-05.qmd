@@ -1,11 +1,11 @@
 ---
 title: "Semana 5: Revisión individual y agregación de datos"
-subtitle: "7 – 13 de septiembre · Docente: Lucca Frachelle"
+subtitle: "9 y 11 de septiembre · Docente: Lucca Frachelle"
 ---
 
 ## Clases
 
-### Clase 9 (lunes 7 de septiembre)
+### Clase 9 (miércoles 9 de septiembre, 17:30-19:00)
 
 ::: {.callout-important}
 ## Revisión individual en computadora (40%)
@@ -13,7 +13,7 @@ subtitle: "7 – 13 de septiembre · Docente: Lucca Frachelle"
 Evaluación de carácter práctico centrada en: **carga, limpieza, manipulación y visualización de datos**, con foco en las herramientas de las semanas 1 a 4.
 :::
 
-### Clase 10 (miércoles 9 de septiembre)
+### Clase 10 (viernes 11 de septiembre, 17:30-19:00)
 
 Agregación de datos y operaciones de grupo:
 

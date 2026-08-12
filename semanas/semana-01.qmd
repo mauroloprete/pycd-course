@@ -1,18 +1,19 @@
 ---
 title: "Semana 1: Entorno de trabajo e introducción a Python"
-subtitle: "10 – 16 de agosto · Docente: Ignacio Campon"
+subtitle: "12 y 14 de agosto · Docente: Ignacio Campon"
 ---
 
 ## Clases
 
-### Clase 1 (lunes 10 de agosto)
+### Clase 1 (miércoles 12 de agosto, 17:30-19:00) {#clase-1}
 
 Presentación del curso. Entorno de trabajo e introducción a Python:
 
 - Configuración del ecosistema científico: Positron, IPython y Jupyter Notebooks.
 - Creación y gestión de entornos virtuales (`venv`, `conda`).
+- Diapositivas: [abrir Clase 1](../slides/clase_1/semana-01-clase-01.html)
 
-### Clase 2 (miércoles 12 de agosto)
+### Clase 2 (viernes 14 de agosto, 17:30-19:00) {#clase-2}
 
 - Estructuras de datos nativas: listas, diccionarios y tuplas.
 - Control de flujo: condicionales, bucles y comprensiones.
@@ -30,5 +31,5 @@ Presentación del curso. Entorno de trabajo e introducción a Python:
 
 ## Materiales
 
-- Diapositivas: *(disponibles próximamente)*
+- Diapositivas: [Clase 1](../slides/clase_1/semana-01-clase-01.html)
 - Notebook de la clase: *(disponible próximamente)*

@@ -41,7 +41,7 @@ conda activate pcd
 
 ## Para docentes
 
-- [Plantilla de diapositivas del curso](slides/plantilla.qmd) — formato reveal.js con la identidad visual del curso, listo para copiar y completar clase a clase.
+- [Plantilla de diapositivas del curso](slides/clase_1/plantilla.qmd) — formato reveal.js con la identidad visual del curso, listo para copiar y completar clase a clase.
 
 ## De R a Python
 

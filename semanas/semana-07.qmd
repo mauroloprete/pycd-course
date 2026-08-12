@@ -1,17 +1,17 @@
 ---
 title: "Semana 7: Modelado estadístico y Machine Learning"
-subtitle: "21 – 27 de septiembre · Docente: Mauro Loprete"
+subtitle: "23 y 25 de septiembre · Docente: Mauro Loprete"
 ---
 
 ## Clases
 
-### Clase 13 (lunes 21 de septiembre)
+### Clase 13 (miércoles 23 de septiembre, 17:30-19:00)
 
 Modelado estadístico y Machine Learning:
 
 - Regresiones lineales clásicas utilizando **Statsmodels**.
 
-### Clase 14 (miércoles 23 de septiembre)
+### Clase 14 (viernes 25 de septiembre, 17:30-19:00)
 
 - Introducción a algoritmos de clasificación y regresión con **Scikit-Learn**.
 - Árboles de decisión.
