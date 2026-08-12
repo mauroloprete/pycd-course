@@ -2,16 +2,13 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.7.30">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Python Para Ciencia de Datos (PCD) – Python Para Ciencia de Datos</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -27,7 +24,6 @@ ul.task-list li input[type="checkbox"] {
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="site_libs/quarto-search/fuse.min.js"></script>
@@ -39,10 +35,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-de63f62b328812d8e578a4d74e282472.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-662ae1889177880cb371f83234c0a158.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-4a5a2482b3ab75b508b8b76ce47d1d25.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-922411de043c36dd6e4149617a8c3622.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -57,7 +53,7 @@ ul.task-list li input[type="checkbox"] {
   ],
   "show-item-context": false,
   "language": {
-    "search-no-results-text": "No se han encontrado resultados",
+    "search-no-results-text": "Sin resultados",
     "search-matching-documents-text": "documentos encontrados",
     "search-copy-link-title": "Copiar el enlace en la búsqueda",
     "search-hide-matches-text": "Ocultar resultados adicionales",
@@ -107,8 +103,16 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link" href="./recursos.html"> 
 <span class="menu-text">Recursos</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./assets/Curso_Python_Para_Ciencia_de_Datos.pdf"> 
+<span class="menu-text">Ficha del curso</span></a>
+  </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://docs.google.com/forms/d/1yAuSl-NwvoLUPPf_UlUgUoFhBllBKHfw9kIksDG8Ots/viewform"> 
+<span class="menu-text">Inscribirse</span></a>
+  </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/mauroloprete/pycd-course"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
@@ -130,7 +134,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">En esta página</h2>
    
   <ul>
-  <li><a href="#sobre-el-curso" id="toc-sobre-el-curso" class="nav-link active" data-scroll-target="#sobre-el-curso">Sobre el curso</a>
+  <li><a href="#sobre-el-curso" id="toc-sobre-el-curso" class="nav-link active" data-scroll-target="#sobre-el-curso">Sobre el curso</a></li>
+  <li><a href="#información-general" id="toc-información-general" class="nav-link" data-scroll-target="#información-general">Información general</a>
   <ul class="collapse">
   <li><a href="#objetivo" id="toc-objetivo" class="nav-link" data-scroll-target="#objetivo">Objetivo</a></li>
   <li><a href="#prerrequisitos" id="toc-prerrequisitos" class="nav-link" data-scroll-target="#prerrequisitos">Prerrequisitos</a></li>
@@ -166,10 +171,81 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<div class="callout callout-style-default callout-tip callout-titled" title="¿Querés anotarte?">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+¿Querés anotarte?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Las inscripciones están abiertas. Completá el formulario con tus datos:</p>
+<p><strong><a href="https://docs.google.com/forms/d/1yAuSl-NwvoLUPPf_UlUgUoFhBllBKHfw9kIksDG8Ots/viewform">→ Formulario de inscripción</a></strong></p>
+</div>
+</div>
 <section id="sobre-el-curso" class="level2">
 <h2 class="anchored" data-anchor-id="sobre-el-curso">Sobre el curso</h2>
 <p>Curso de la <strong>Licenciatura en Estadística</strong> de la Universidad de la República (Udelar), dictado por el Instituto de Estadística, Departamento de Métodos Cuantitativos, Facultad de Ciencias Económicas y de Administración (FCEA).</p>
-<p>El curso se dicta en <strong>modalidad presencial</strong> en el salón 25 de FCEA o en el salón 004/005 del Aulario del Área Social y Artística (ASA), durante <strong>ocho semanas</strong> (10 de agosto al 4 de octubre), con un total de <strong>16 clases de laboratorio teórico-prácticas</strong> de una hora y media cada una, a razón de dos clases semanales. El curso se valida para la Licenciatura en Estadística con <strong>6 créditos</strong> (90 horas de dedicación del estudiante).</p>
+<p>El curso se dicta en <strong>modalidad presencial</strong> en el <strong>salón 25 de FCEA</strong>, durante <strong>ocho semanas</strong> (12 de agosto al 2 de octubre de 2026), con un total de <strong>16 clases de laboratorio teórico-prácticas</strong> de una hora y media cada una, a razón de dos clases semanales. El curso se valida para la Licenciatura en Estadística con <strong>6 créditos en el área instrumental</strong> (90 horas de dedicación del estudiante).</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Ficha del curso">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Ficha del curso
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La ficha del curso es la siguiente:</p>
+<p><strong><a href="assets/Curso_Python_Para_Ciencia_de_Datos.pdf">→ Curso Python Para Ciencia de Datos (PDF)</a></strong></p>
+</div>
+</div>
+</section>
+<section id="información-general" class="level2">
+<h2 class="anchored" data-anchor-id="información-general">Información general</h2>
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td>Modalidad</td>
+<td>Presencial</td>
+</tr>
+<tr class="even">
+<td>Días</td>
+<td>Miércoles y viernes</td>
+</tr>
+<tr class="odd">
+<td>Período</td>
+<td>12 de agosto al 2 de octubre de 2026</td>
+</tr>
+<tr class="even">
+<td>Horario</td>
+<td>17:30 a 19:00</td>
+</tr>
+<tr class="odd">
+<td>Lugar</td>
+<td>Salón 25, FCEA</td>
+</tr>
+<tr class="even">
+<td>Duración</td>
+<td>8 semanas · 16 clases de 1 h 30</td>
+</tr>
+<tr class="odd">
+<td>Créditos</td>
+<td>6 (área instrumental)</td>
+</tr>
+<tr class="even">
+<td>Ficha</td>
+<td><a href="assets/Curso_Python_Para_Ciencia_de_Datos.pdf">Curso Python Para Ciencia de Datos (PDF)</a></td>
+</tr>
+<tr class="odd">
+<td>Inscripción</td>
+<td><a href="https://docs.google.com/forms/d/1yAuSl-NwvoLUPPf_UlUgUoFhBllBKHfw9kIksDG8Ots/viewform">Formulario de inscripción</a></td>
+</tr>
+</tbody>
+</table>
 <section id="objetivo" class="level3">
 <h3 class="anchored" data-anchor-id="objetivo">Objetivo</h3>
 <p>Ofrecer un espacio en modalidad de taller que permita a los estudiantes trasladar y adaptar los conocimientos de programación, análisis y ciencia de datos ya adquiridos en el entorno de <strong>R</strong> hacia el ecosistema de <strong>Python</strong>. A través de un enfoque comparativo y práctico, se busca que el estudiante comprenda las analogías directas entre las funciones y paquetes de ambos lenguajes. Al finalizar el taller, los participantes serán capaces de replicar lo aprendido en R en Python: desde la preparación y limpieza de la información hasta el modelado y la comunicación de resultados de forma interactiva y reproducible.</p>
@@ -226,7 +302,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="cronograma" class="level2">
 <h2 class="anchored" data-anchor-id="cronograma">Cronograma</h2>
-<p>Clases los días <strong>lunes y miércoles</strong>; publicaciones y entregas de tareas los <strong>viernes</strong>.</p>
+<p>Clases los días <strong>miércoles y viernes</strong> de <strong>17:30 a 19:00</strong> en el <strong>salón 25 de FCEA</strong>; publicaciones y entregas de tareas los <strong>viernes</strong>.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -240,56 +316,56 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td style="text-align: center;"><a href="./semanas/semana-01.html">1</a></td>
-<td>10–16 ago</td>
+<td>12 y 14 ago</td>
 <td>Entorno de trabajo, introducción a Python y estructuras nativas</td>
 <td><span class="badge-tarea">Se publica Tarea 1</span></td>
 <td>Campon</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;"><a href="./semanas/semana-02.html">2</a></td>
-<td>17–23 ago</td>
+<td>19 y 21 ago</td>
 <td>Computación numérica con NumPy</td>
 <td><span class="badge-tarea">Entrega Tarea 1</span></td>
 <td>Campon</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;"><a href="./semanas/semana-03.html">3</a></td>
-<td>24–30 ago</td>
+<td>26 y 28 ago</td>
 <td>Manipulación de datos con Pandas</td>
 <td><span class="badge-tarea">Se publica Tarea 2</span></td>
 <td>Morini</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;"><a href="./semanas/semana-04.html">4</a></td>
-<td>31 ago–6 sep</td>
+<td>2 y 4 sep</td>
 <td>Carga de datos, almacenamiento y limpieza</td>
 <td><span class="badge-tarea">Entrega Tarea 2</span></td>
 <td>Morini</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;"><a href="./semanas/semana-05.html">5</a></td>
-<td>7–13 sep</td>
+<td>9 y 11 sep</td>
 <td><strong>Revisión individual (40%)</strong> y agregación con GroupBy</td>
 <td><span class="badge-parcial">Revisión Parcial (40%)</span></td>
 <td>Frachelle</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;"><a href="./semanas/semana-06.html">6</a></td>
-<td>14–20 sep</td>
+<td>16 y 18 sep</td>
 <td>Visualización con Matplotlib y Seaborn</td>
 <td><span class="badge-tarea">Se publica Tarea 3</span> <span class="badge-tarea">Pautas Proyecto Final</span></td>
 <td>Frachelle</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;"><a href="./semanas/semana-07.html">7</a></td>
-<td>21–27 sep</td>
+<td>23 y 25 sep</td>
 <td>Modelado estadístico: Statsmodels y Scikit-Learn</td>
 <td><span class="badge-tarea">Entrega Tarea 3</span></td>
 <td>Loprete</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;"><a href="./semanas/semana-08.html">8</a></td>
-<td>28 sep–4 oct</td>
+<td>30 sep y 2 oct</td>
 <td>Random Forests, evaluación de modelos y Streamlit</td>
 <td></td>
 <td>Loprete</td>
@@ -344,7 +420,7 @@ ul.task-list li input[type="checkbox"] {
 
 </section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Volver arriba</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -396,14 +472,13 @@ ul.task-list li input[type="checkbox"] {
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-      const outerScaffold = trigger.parentElement.cloneNode(true);
-      const codeEl = outerScaffold.querySelector('code');
-      for (const childEl of codeEl.children) {
-        if (isCodeAnnotation(childEl)) {
-          childEl.remove();
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
         }
-      }
-      return codeEl.innerText;
+        return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
@@ -432,6 +507,11 @@ ul.task-list li input[type="checkbox"] {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
         }
       }
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
@@ -749,13 +829,13 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Python Para Ciencia de Datos (PCD) — Licenciatura en Estadística, Universidad de la República.</p>
+<p>PCD — Licenciatura en Estadística, UDELAR.</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
     </div>
     <div class="nav-footer-right">
-<p>Instituto de Estadística, Departamento de Métodos Cuantitativos, FCEA.</p>
+<p>IEST-DMC-FCEA.</p>
 </div>
   </div>
 </footer>

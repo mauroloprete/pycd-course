@@ -2,16 +2,13 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.7.30">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Evaluación – Python Para Ciencia de Datos</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -27,7 +24,6 @@ ul.task-list li input[type="checkbox"] {
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="site_libs/quarto-search/fuse.min.js"></script>
@@ -39,10 +35,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-de63f62b328812d8e578a4d74e282472.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-662ae1889177880cb371f83234c0a158.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-4a5a2482b3ab75b508b8b76ce47d1d25.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-922411de043c36dd6e4149617a8c3622.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -57,7 +53,7 @@ ul.task-list li input[type="checkbox"] {
   ],
   "show-item-context": false,
   "language": {
-    "search-no-results-text": "No se han encontrado resultados",
+    "search-no-results-text": "Sin resultados",
     "search-matching-documents-text": "documentos encontrados",
     "search-copy-link-title": "Copiar el enlace en la búsqueda",
     "search-hide-matches-text": "Ocultar resultados adicionales",
@@ -107,8 +103,16 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link" href="./recursos.html"> 
 <span class="menu-text">Recursos</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./assets/Curso_Python_Para_Ciencia_de_Datos.pdf"> 
+<span class="menu-text">Ficha del curso</span></a>
+  </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://docs.google.com/forms/d/1yAuSl-NwvoLUPPf_UlUgUoFhBllBKHfw9kIksDG8Ots/viewform"> 
+<span class="menu-text">Inscribirse</span></a>
+  </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/mauroloprete/pycd-course"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
@@ -163,7 +167,6 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>La evaluación del curso se basa en el desempeño de los estudiantes a lo largo de los laboratorios y la entrega de trabajos prácticos.</p>
 <section id="componentes" class="level2">
 <h2 class="anchored" data-anchor-id="componentes">Componentes</h2>
 <section id="participación-en-clase-10" class="level3">
@@ -193,19 +196,19 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: center;">1</td>
 <td>Sintaxis básica y estructuras nativas</td>
 <td>Viernes, semana 1</td>
-<td>Viernes, semana 2</td>
+<td>Domingo, semana 2</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">2</td>
 <td>NumPy y manipulación avanzada con Pandas</td>
 <td>Viernes, semana 3</td>
-<td>Viernes, semana 4</td>
+<td>Domingo, semana 4</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">3</td>
 <td>Agregación, GroupBy y visualización</td>
 <td>Viernes, semana 6</td>
-<td>Viernes, semana 7</td>
+<td>Domingo, semana 7</td>
 </tr>
 </tbody>
 </table>
@@ -217,7 +220,6 @@ ul.task-list li input[type="checkbox"] {
 <li>carga de datos,</li>
 <li>limpieza,</li>
 <li>manipulación,</li>
-<li>y visualización de datos,</li>
 </ul>
 <p>con foco en las herramientas vistas entre las semanas 1 y 4.</p>
 </section>
@@ -251,7 +253,7 @@ Importante
 
 </section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Volver arriba</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -303,14 +305,13 @@ Importante
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-      const outerScaffold = trigger.parentElement.cloneNode(true);
-      const codeEl = outerScaffold.querySelector('code');
-      for (const childEl of codeEl.children) {
-        if (isCodeAnnotation(childEl)) {
-          childEl.remove();
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
         }
-      }
-      return codeEl.innerText;
+        return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
@@ -339,6 +340,11 @@ Importante
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
         }
       }
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
@@ -656,13 +662,13 @@ Importante
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Python Para Ciencia de Datos (PCD) — Licenciatura en Estadística, Universidad de la República.</p>
+<p>PCD — Licenciatura en Estadística, UDELAR.</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
     </div>
     <div class="nav-footer-right">
-<p>Instituto de Estadística, Departamento de Métodos Cuantitativos, FCEA.</p>
+<p>IEST-DMC-FCEA.</p>
 </div>
   </div>
 </footer>
