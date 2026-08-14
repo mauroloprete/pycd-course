@@ -15,8 +15,9 @@ Presentación del curso. Entorno de trabajo e introducción a Python:
 
 ### Clase 2 (viernes 14 de agosto, 17:30-19:00) {#clase-2}
 
-- Estructuras de datos nativas: listas, diccionarios y tuplas.
-- Control de flujo: condicionales, bucles y comprensiones.
+- NumPy, objetos y mutabilidad en Python.
+- Primer trabajo con arrays, operaciones vectorizadas y copias.
+- Diapositivas: [abrir Clase 2](../slides/clase_2/semana-01-clase-02.html)
 
 ## Lecturas
 
@@ -32,4 +33,5 @@ Presentación del curso. Entorno de trabajo e introducción a Python:
 ## Materiales
 
 - Diapositivas: [Clase 1](../slides/clase_1/semana-01-clase-01.html)
+- Diapositivas: [Clase 2](../slides/clase_2/semana-01-clase-02.html)
 - Notebook de la clase: *(disponible próximamente)*

@@ -1,0 +1,823 @@
+---
+title: "<span class='title-kicker'>Semana 1 - Clase 2</span><br>NumPy, objetos y mutabilidad"
+subtitle: "Python Para Ciencia de Datos (PCD) <br><br> Licenciatura en Estadistica - Udelar"
+format:
+  revealjs:
+    theme: ../clase_1/estilo-slides.scss
+    logo: ../clase_1/logo-fcea.png
+    incremental: false
+    height: 900
+    width: 1600
+    embed-resources: true
+    slide-number: c/t
+    smaller: true
+    scrollable: true
+    menu:
+      side: right
+      numbers: true
+    code-overflow: wrap
+    code-line-numbers: false
+    fig-align: center
+author: "Ignacio Campón"
+date: "2026-08-14"
+date-format: "D [de] MMMM [de] YYYY"
+lang: es
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+## Objetivo de la clase {.smaller}
+
+Al final de la clase deberiamos poder:
+
+::: incremental
+1. Crear arrays con `numpy` y reconocer sus atributos basicos.
+2. Hacer operaciones vectorizadas y calculos simples sobre datos.
+3. Entender que en Python una variable referencia un objeto.
+4. Distinguir objetos mutables e inmutables en ejemplos concretos.
+5. Detectar errores comunes por aliasing y saber evitarlos con `.copy()`.
+:::
+
+::: {.callout-tip .fragment}
+## Idea central
+
+Ya armamos el entorno. Ahora empezamos a trabajar de verdad con objetos y arreglos numericos.
+:::
+
+## Hoja de ruta {.smaller}
+
+1. Retomamos donde quedamos en la clase 1.
+2. Python trabaja con objetos: nombres, tipos y referencias.
+3. NumPy como primera herramienta numerica real.
+4. Mutabilidad: por que a veces dos nombres cambian "lo mismo".
+5. Practico guiado y anuncio de la Tarea Domiciliaria 1.
+
+## Venimos de aca
+
+El **miercoles 12 de agosto de 2026** cerramos la clase con tres pasos importantes:
+
+::: incremental
+- crear el entorno `pcd`,
+- activarlo correctamente,
+- instalar `numpy`.
+:::
+
+::: {.callout-note .fragment}
+Hoy la pregunta cambia: ya no es "que hay que instalar", sino "que cosas podemos hacer con eso que instalamos".
+:::
+
+<!-- Imagen sugerida: logo de NumPy o ilustracion simple de arrays/matrices para marcar el pasaje desde configuracion a computacion numerica. -->
+
+---
+
+# Python trabaja con objetos {background-color="#1f4e79"}
+
+## Una variable no es una caja magica
+
+En Python, una variable funciona mejor si la pensamos como un **nombre** que queda asociado a un objeto.
+
+```python
+x = 3
+y = x
+x = x + 1
+
+print(x)
+print(y)
+```
+
+::: {.fragment}
+Resultado:
+
+```text
+4
+3
+```
+:::
+
+::: {.callout-tip .fragment}
+La idea de esta diapositiva es simple: `y = x` no hace una "foto" de `x`. Hace que ambos nombres queden asociados al mismo valor en ese momento.
+:::
+
+## Que paso recien?
+
+`y` no cambia cuando hacemos `x = x + 1` porque:
+
+::: incremental
+- `x` y `y` apuntaban al mismo objeto `3`,
+- luego `x = x + 1` no modifica ese objeto,
+- crea un nuevo valor y `x` pasa a referenciarlo,
+- `y` sigue apuntando a `3`.
+:::
+
+::: {.callout-tip .fragment}
+Todavia no estamos viendo un problema. Estamos armando el modelo mental que despues explica por que con listas o arrays a veces cambian dos nombres a la vez.
+:::
+
+## Tipos e identidad
+
+```python
+x = 3
+texto = "hola"
+
+type(x)
+type(texto)
+```
+
+Resultado:
+
+```text
+<class 'int'>
+<class 'str'>
+```
+
+::: {.fragment}
+Si queremos mirar identidad de objeto:
+
+```python
+x = 3
+y = x
+
+id(x)
+id(y)
+id(x) == id(y)
+```
+
+Resultado posible en una sesion:
+
+```text
+133632663486768
+133632663486768
+True
+```
+:::
+
+::: {.callout-note .fragment}
+`id()` es una forma de mirar la identidad del objeto que Python esta usando. El numero exacto no importa ni se memoriza: lo que importa es si dos nombres muestran la misma identidad o no.
+:::
+
+## Tipos e identidad
+
+| Tipo | Ejemplo | Idea rapida |
+|---|---|---|
+| `int` | `3` | enteros |
+| `float` | `3.14` | numeros con decimales |
+| `bool` | `True` | verdadero / falso |
+| `str` | `"hola"` | texto |
+| `list` | `[1, 2, 3]` | secuencia mutable |
+| `tuple` | `(1, 2, 3)` | secuencia inmutable |
+| `dict` | `{"a": 1}` | pares clave-valor |
+| `set` | `{1, 2, 3}` | conjunto sin repetidos |
+| `NoneType` | `None` | ausencia de valor |
+| `np.ndarray` | `np.array([1, 2, 3])` | arreglo numerico de NumPy |
+
+## R y Python no se sienten igual todo el tiempo
+
+:::: {.columns}
+
+::: {.column width="50%" .comparacion-r}
+**En R**
+
+- muchas operaciones ya nacen orientadas a vectores,
+- la mutabilidad no suele aparecer tan rapido en la experiencia inicial,
+- el ecosistema estadistico viene mas "listo para usar".
+:::
+
+::: {.column width="50%" .comparacion-py .fragment}
+**En Python**
+
+- trabajamos con objetos de tipos distintos desde muy temprano,
+- la diferencia entre reasignar y modificar importa,
+- `numpy` nos devuelve comodidad vectorizada.
+:::
+
+::::
+
+::: {.callout-note .fragment}
+Venir de R ayuda mucho, pero conviene ajustar el modelo mental: en Python los objetos tienen mas protagonismo.
+:::
+
+<!-- Imagen sugerida: esquema de cajas y flechas entre nombres y objetos, mostrando `x` e `y` apuntando al mismo entero. -->
+<!-- Imagen sugerida: composicion sobria con logos de R y Python o una comparacion visual simple entre ambos ecosistemas. -->
+
+---
+
+# Primer uso real de NumPy {background-color="#1f4e79"}
+
+## ¿Para que aparece NumPy?
+
+NumPy es la base numerica del ecosistema cientifico en Python.
+
+Nos da:
+
+::: incremental
+- arrays eficientes,
+- operaciones vectorizadas,
+- funciones matematicas y estadisticas,
+- una base comun para muchas librerias que veremos despues.
+:::
+
+## Creamos nuestro primer array
+
+```python
+import numpy as np
+
+edades = np.array([21, 25, 24, 30])
+edades
+```
+
+::: {.callout-tip}
+La convencion `import numpy as np` es practicamente universal. Si la ven escrita asi, ya la estan leyendo "en idioma Python cientifico".
+:::
+
+## ¿Por que NumPy nos da arrays eficientes?
+
+Porque un `ndarray` esta pensado para calculo numerico, no para guardar "cualquier cosa".
+
+:::: {.columns}
+
+::: {.column width="50%"}
+**Lista de Python**
+
+- puede mezclar tipos distintos,
+- cada elemento es un objeto Python separado,
+- recorrerla elemento a elemento desde Python tiene mucho costo.
+:::
+
+::: {.column width="50%" .fragment}
+**Array de NumPy**
+
+- suele tener un tipo homogeneo,
+- guarda datos en memoria de forma mas compacta,
+- muchas operaciones se ejecutan en codigo compilado, no en un `for` de Python.
+:::
+
+::::
+
+::: {.callout-tip .fragment}
+En la practica esto significa tres ventajas: menos memoria, menos overhead por elemento y operaciones mucho mas rapidas cuando trabajamos con datos numericos.
+:::
+
+## Formas comunes de crear arrays
+
+```python
+np.array([2, 4, 6])
+np.arange(10)
+np.linspace(0, 1, 5)
+np.zeros(4)
+np.ones(4)
+```
+
+Resultado:
+
+```text
+array([2, 4, 6])
+array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
+array([0.  , 0.25, 0.5 , 0.75, 1.  ])
+array([0., 0., 0., 0.])
+array([1., 1., 1., 1.])
+```
+
+::: {.callout-note}
+Estas cinco funciones ya alcanzan para muchisimos ejemplos iniciales.
+:::
+
+## Cuatro atributos que conviene mirar enseguida
+
+```python
+edades.dtype
+edades.shape
+edades.ndim
+edades.size
+```
+
+| Atributo | Que nos dice |
+|---|---|
+| `dtype` | tipo de dato del array |
+| `shape` | forma o dimensiones |
+| `ndim` | cantidad de dimensiones |
+| `size` | cantidad total de elementos |
+
+## Listas vs arrays
+
+:::: {.columns}
+
+::: {.column width="48%"}
+**Lista de Python**
+
+```python
+x = [1, 2, 3, 4]
+x + x
+```
+
+```text
+[1, 2, 3, 4, 1, 2, 3, 4]
+```
+:::
+
+::: {.column width="48%" .fragment}
+**Array de NumPy**
+
+```python
+x = np.array([1, 2, 3, 4])
+x + x
+```
+
+```text
+array([2, 4, 6, 8])
+```
+:::
+
+::::
+
+::: {.callout-note .fragment}
+Con listas, `+` concatena. Con arrays de NumPy, `+` suma elemento a elemento.
+:::
+
+## Operaciones vectorizadas
+
+```python
+notas = np.array([5, 7, 8, 10, 6, 9])
+
+notas + 1
+notas - 2
+notas * 10
+notas / 2
+```
+
+Resultado:
+
+```text
+array([ 6,  8,  9, 11,  7, 10])
+array([3, 5, 6, 8, 4, 7])
+array([ 50,  70,  80, 100,  60,  90])
+array([2.5, 3.5, 4. , 5. , 3. , 4.5])
+```
+
+::: {.callout-tip .fragment}
+Vectorizar significa operar sobre todos los elementos sin escribir un `for` explicito.
+:::
+
+<!-- Imagen sugerida: diagrama simple de un vector entrando a una operacion y saliendo transformado elemento a elemento. -->
+
+## Agregaciones basicas
+
+```python
+notas = np.array([5, 7, 8, 10, 6, 9])
+
+notas.sum()
+notas.mean()
+notas.min()
+notas.max()
+notas.std()
+```
+
+Resultado:
+
+```text
+45
+7.5
+5
+10
+1.707825127659933
+```
+
+::: {.fragment}
+Esto nos permite hacer pequenos resumentes numericos enseguida, sin abandonar la logica de vectores.
+:::
+
+## Arrays en dos dimensiones
+
+```python
+b = np.array([[1, 2, 3],
+              [4, 5, 6]])
+
+b.shape
+b[:, 1]
+b[:, ::-1]
+b[0:2, :]
+```
+
+Resultado:
+
+```text
+(2, 3)
+array([2, 5])
+array([[3, 2, 1],
+       [6, 5, 4]])
+array([[1, 2, 3],
+       [4, 5, 6]])
+```
+
+::: {.callout-note}
+Esto nos prepara para pensar luego en matrices de datos, imagenes o tablas numericas.
+:::
+
+## Indexacion y slicing
+
+```python
+notas = np.array([5, 7, 8, 10, 6, 9])
+
+notas[0]
+notas[1:4]
+notas[-1]
+```
+
+Resultado:
+
+```text
+5
+array([ 7,  8, 10])
+9
+```
+
+::: {.callout-important}
+Seguimos reentrenando el reflejo: el primer elemento esta en la posicion `0`.
+:::
+
+## Filtrado booleano
+
+```python
+notas = np.array([5, 7, 8, 10, 6, 9])
+notas >= 8
+```
+
+Resultado:
+
+```text
+array([False, False,  True,  True, False,  True])
+```
+
+```python
+notas[notas >= 8]
+```
+
+Resultado:
+
+```text
+array([ 8, 10,  9])
+```
+
+::: {.callout-tip}
+Este patron aparece todo el tiempo en analisis de datos: construir una condicion y usarla para seleccionar observaciones.
+:::
+
+## Una misma mini-base para varias preguntas
+
+```python
+notas = np.array([5, 7, 8, 10, 6, 9])
+```
+
+Con ese mismo array ya podemos preguntar:
+
+::: incremental
+- cual es la nota promedio,
+- cuales aprueban,
+- cuanto cambia todo si sumamos un punto,
+- cual es la nota mas alta y la mas baja.
+:::
+
+---
+
+# Mutables e inmutables {background-color="#1f4e79"}
+
+## No todos los objetos se comportan igual
+
+Una forma practica de decirlo:
+
+- un objeto **inmutable** no se modifica "por dentro",
+- un objeto **mutable** si puede modificarse.
+
+| Inmutables | Mutables |
+|---|---|
+| `int` | `list` |
+| `float` | `dict` |
+| `str` | `np.array` |
+| `tuple` | conjuntos y muchos otros objetos |
+
+::: {.callout-note}
+La clasificacion importa menos que la consecuencia: a veces modificar un objeto afecta a varios nombres a la vez.
+:::
+
+## Ejemplo clasico con listas
+
+```python
+a = [1, 2, 3]
+b = a
+
+a.append(4)
+
+print(a)
+print(b)
+```
+
+Resultado:
+
+```text
+[1, 2, 3, 4]
+[1, 2, 3, 4]
+```
+
+## ¿Por que cambiaron las dos?
+
+Porque `a` y `b` no eran dos listas distintas.
+
+::: incremental
+- eran dos nombres para el mismo objeto,
+- `append()` modifica ese objeto,
+- entonces ambos nombres "ven" el cambio.
+:::
+
+<!-- Imagen sugerida: esquema con dos nombres apuntando al mismo objeto lista/array, con flechas. -->
+
+## El mismo problema puede aparecer con NumPy
+
+```python
+a = np.array([1, 2, 3])
+b = a
+
+b[0] = 99
+
+print(a)
+print(b)
+```
+
+Resultado:
+
+```text
+[99  2  3]
+[99  2  3]
+```
+
+## Como evitarlo
+
+```python
+a = np.array([1, 2, 3])
+b = a.copy()
+
+b[0] = 99
+
+print(a)
+print(b)
+```
+
+Resultado:
+
+```text
+[1 2 3]
+[99  2  3]
+```
+
+::: {.callout-tip}
+Regla practica: si quiero un objeto independiente, hago una copia explicita.
+:::
+
+## Advertencia que vale desde hoy
+
+::: {.callout-warning}
+Este problema no siempre rompe el primer ejercicio. Pero tarde o temprano aparece en analisis de datos, funciones, notebooks largos o codigo que vamos reutilizando.
+:::
+
+::: {.fragment}
+Detectarlo temprano evita horas de confusion despues.
+:::
+
+---
+
+# Practico guiado {background-color="#1f4e79"}
+
+## Mini-dataset de la clase
+
+Vamos a trabajar con horas de estudio semanales:
+
+```python
+horas = [2, 4, 5, 3, 6, 8, 4, 7]
+```
+
+Objetivo: reutilizar el mismo ejemplo para crear, resumir, filtrar y modificar datos.
+
+<!-- Imagen sugerida: captura simple de notebook o terminal con codigo y salida numerica prolija. -->
+<!-- Imagen sugerida: fotografia de una libreta o notebook con numeros/estadisticas simples, para reforzar la idea de trabajo practico. -->
+
+## Paso 1: convertir a array y mirar sus atributos
+
+```python
+import numpy as np
+
+horas = [2, 4, 5, 3, 6, 8, 4, 7]
+horas_np = np.array(horas)
+
+horas_np.dtype
+horas_np.shape
+horas_np.size
+```
+
+Resultado:
+
+```text
+dtype('int64')
+(8,)
+8
+```
+
+## Paso 2: resumir
+
+```python
+horas_np.sum()
+horas_np.mean()
+horas_np.min()
+horas_np.max()
+```
+
+Resultado:
+
+```text
+39
+4.875
+2
+8
+```
+
+## Paso 3: filtrar y transformar
+
+```python
+horas_np >= 5
+horas_np[horas_np >= 5]
+horas_np + 1
+(horas_np + 1).mean()
+```
+
+Resultado:
+
+```text
+array([False, False,  True, False,  True,  True, False,  True])
+array([5, 6, 8, 7])
+array([3, 5, 6, 4, 7, 9, 5, 8])
+5.875
+```
+
+Consigna explicita para hacer en clase:
+
+::: incremental
+- identificar que posiciones cumplen `horas_np >= 5`,
+- recuperar los valores que cumplen esa condicion,
+- sumar 1 hora a todo el grupo,
+- calcular el promedio nuevo y compararlo con el anterior.
+:::
+
+## Paso 4: mutabilidad en accion
+
+```python
+a = horas_np
+b = horas_np.copy()
+
+a[0] = 20
+b[1] = 99
+
+horas_np
+a
+b
+```
+
+::: {.callout-note}
+La idea no es solo ver el resultado, sino explicar por que cada nombre termina mostrando cosas distintas.
+:::
+
+## Ejercicio 1: slicing con `np.arange`
+
+Adaptado de `fuaa2025_practico_00.ipynb`.
+
+```python
+x = np.arange(10)
+
+x[2:5]
+x[1:6:2]
+x[-1:5:-1]
+x[::-1]
+```
+
+Objetivo: practicar indexacion, slicing y el uso del `step`.
+
+## Ejercicio 2: arreglos 2D
+
+Adaptado de `fuaa2025_practico_00.ipynb`.
+
+```python
+b = np.array([[1, 2, 3],
+              [4, 5, 6]])
+```
+
+Consigna:
+
+::: incremental
+- extraer la segunda columna,
+- invertir el orden de las columnas,
+- confirmar la forma del arreglo con `b.shape`.
+:::
+
+## Ejercicio 3: coincidencias entre arreglos
+
+Adaptado de `fuaa2025_practico_00.ipynb`.
+
+```python
+a = np.array([1, 0, 1, 1, 0, 1])
+b = np.array([1, 1, 1, 0, 0, 1])
+
+a == b
+np.sum(a == b)
+```
+
+::: {.callout-tip}
+Este ejercicio es buenisimo porque combina comparaciones booleanas con agregacion numerica.
+:::
+
+## Ejercicio 4: copia vs aliasing
+
+Adaptado de `fuaa2025_practico_00.ipynb`.
+
+```python
+a = np.array([1, 2, 3])
+b = a
+c = a.copy()
+```
+
+Consigna:
+
+::: incremental
+- cambiar `b[1]`,
+- observar que le pasa a `a`,
+- cambiar `c[1]`,
+- explicar por que el comportamiento ahora es distinto.
+:::
+
+## ¿Que deberiamos haber aprendido recien?
+
+::: incremental
+- crear arrays con `numpy`,
+- resumir datos con metodos sencillos,
+- filtrar observaciones con condiciones booleanas,
+- trabajar con slicing y arreglos 2D,
+- distinguir entre compartir un objeto y copiarlo.
+:::
+
+---
+
+# Tarea y cierre {background-color="#1f4e79"}
+
+## Tarea Domiciliaria 1
+
+Se publica el **viernes 14 de agosto de 2026**.
+
+Entrega prevista: **domingo de la semana 2**.
+
+Va a incluir ejercicios cortos sobre:
+
+::: incremental
+- sintaxis minima y tipos basicos,
+- creacion de arrays,
+- indexacion y operaciones con `numpy`,
+- mutabilidad e interpretacion de resultados.
+:::
+
+## Propuesta de ejercicios domiciliarios
+
+Tomando ideas de `fuaa2025_practico_00.ipynb`:
+
+::: incremental
+- reproducir ejercicios de slicing con `np.arange`,
+- contar coincidencias entre dos arreglos binarios usando `np.sum(a == b)`,
+- implementar `generar_marco_2d(N, M)` con unos en el borde y ceros en el interior,
+- implementar una funcion `distancia_euclidea(a, b)`,
+- explicar con palabras propias la diferencia entre `b = a` y `b = a.copy()`.
+:::
+
+::: {.callout-tip}
+No va a pedir nada "misterioso": la idea es consolidar lo visto en estas primeras dos clases y obligarnos a explicar con nuestras palabras que paso en algunos ejemplos.
+:::
+
+<!-- Imagen sugerida: icono sobrio de tarea, notebook o entrega para darle cierre operativo a la presentacion. -->
+
+## Recurso recomendado para seguir practicando
+
+Tutorial oficial recomendado:
+
+- NumPy, "Absolute basics for beginners": <https://numpy.org/doc/stable/user/absolute_beginners.html>
+
+::: {.callout-note}
+Ese tutorial oficial cubre justamente lo que estamos haciendo hoy: crear arrays, indexar, mirar atributos y operar con ellos.
+:::
+
+## Lo que sigue
+
+Con esta base ya estamos mejor parados para abrir:
+
+::: incremental
+- listas, tuplas y diccionarios con mas detalle,
+- control de flujo,
+- y luego dar el salto a datos tabulares.
+:::
+
+::: {.callout-note .fragment}
+La meta no es aprender comandos sueltos: es empezar a pensar comodamente en Python para trabajar con datos.
+:::
