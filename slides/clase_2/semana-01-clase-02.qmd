@@ -34,9 +34,9 @@ Al final de la clase deberiamos poder:
 
 ::: incremental
 1. Crear arrays con `numpy` y reconocer sus atributos basicos.
-2. Hacer operaciones vectorizadas y calculos simples sobre datos.
-3. Entender que en Python una variable referencia un objeto.
-4. Distinguir objetos mutables e inmutables en ejemplos concretos.
+2. Usar indexacion y slicing en arreglos 1D y 2D.
+3. Filtrar datos con condiciones booleanas.
+4. Entender que en Python una variable referencia un objeto.
 5. Detectar errores comunes por aliasing y saber evitarlos con `.copy()`.
 :::
 
@@ -51,8 +51,8 @@ Ya armamos el entorno. Ahora empezamos a trabajar de verdad con objetos y arregl
 1. Retomamos donde quedamos en la clase 1.
 2. Python trabaja con objetos: nombres, tipos y referencias.
 3. NumPy como primera herramienta numerica real.
-4. Mutabilidad: por que a veces dos nombres cambian "lo mismo".
-5. Practico guiado y anuncio de la Tarea Domiciliaria 1.
+4. Indexacion, slicing y filtros booleanos.
+5. Mutabilidad, practico guiado y anuncio de la Tarea Domiciliaria 1.
 
 ## Venimos de aca
 
@@ -68,7 +68,62 @@ El **miercoles 12 de agosto de 2026** cerramos la clase con tres pasos important
 Hoy la pregunta cambia: ya no es "que hay que instalar", sino "que cosas podemos hacer con eso que instalamos".
 :::
 
-<!-- Imagen sugerida: logo de NumPy o ilustracion simple de arrays/matrices para marcar el pasaje desde configuracion a computacion numerica. -->
+::: {.center .fragment}
+![](numpy.webp){fig-alt="" width="50%"}
+:::
+
+
+## Dos formatos que vamos a ver mucho
+
+En Python vamos a trabajar principalmente con dos tipos de archivos:
+
+| Archivo | Para que lo usamos |
+|---|---|
+| `.ipynb` | notebooks: practicar, explorar, mezclar texto, codigo y resultados |
+| `.py` | scripts: guardar codigo reutilizable o programas mas ordenados |
+
+::: {.fragment}
+Regla practica:
+
+```text
+Notebook = libreta de trabajo.
+Script = programa o receta reutilizable.
+```
+:::
+
+## Notebook vs script
+
+El codigo Python es el mismo, pero cambia la forma de trabajar.
+
+:::: {.columns}
+
+::: {.column width="48%"}
+**En un notebook**
+
+```python
+x = 3
+x + 1
+```
+
+La ultima expresion de una celda se muestra automaticamente.
+:::
+
+::: {.column width="48%" .fragment}
+**En un `.py`**
+
+```python
+x = 3
+print(x + 1)
+```
+
+Conviene usar `print()` para mostrar resultados.
+:::
+
+::::
+
+::: {.callout-tip .fragment}
+Para los practicos y tareas vamos a usar notebooks. Para codigo que queramos reutilizar mas adelante, suelen aparecer archivos `.py`.
+:::
 
 ---
 
@@ -115,22 +170,28 @@ La idea de esta diapositiva es simple: `y = x` no hace una "foto" de `x`. Hace q
 Todavia no estamos viendo un problema. Estamos armando el modelo mental que despues explica por que con listas o arrays a veces cambian dos nombres a la vez.
 :::
 
+::: {.center .fragment}
+![](esquema1.png){fig-alt="" width="50%"}
+:::
+
 ## Tipos e identidad
 
 ```python
 x = 3
 texto = "hola"
 
-type(x)
-type(texto)
+print(type(x))
+print(type(texto))
 ```
 
+::: {.fragment}
 Resultado:
 
 ```text
 <class 'int'>
 <class 'str'>
 ```
+:::
 
 ::: {.fragment}
 Si queremos mirar identidad de objeto:
@@ -139,9 +200,9 @@ Si queremos mirar identidad de objeto:
 x = 3
 y = x
 
-id(x)
-id(y)
-id(x) == id(y)
+print(id(x))
+print(id(y))
+print(id(x) == id(y))
 ```
 
 Resultado posible en una sesion:
@@ -198,8 +259,7 @@ True
 Venir de R ayuda mucho, pero conviene ajustar el modelo mental: en Python los objetos tienen mas protagonismo.
 :::
 
-<!-- Imagen sugerida: esquema de cajas y flechas entre nombres y objetos, mostrando `x` e `y` apuntando al mismo entero. -->
-<!-- Imagen sugerida: composicion sobria con logos de R y Python o una comparacion visual simple entre ambos ecosistemas. -->
+
 
 ---
 
@@ -224,10 +284,10 @@ Nos da:
 import numpy as np
 
 edades = np.array([21, 25, 24, 30])
-edades
+print(edades)
 ```
 
-::: {.callout-tip}
+::: {.callout-tip .fragment}
 La convencion `import numpy as np` es practicamente universal. Si la ven escrita asi, ya la estan leyendo "en idioma Python cientifico".
 :::
 
@@ -262,13 +322,14 @@ En la practica esto significa tres ventajas: menos memoria, menos overhead por e
 ## Formas comunes de crear arrays
 
 ```python
-np.array([2, 4, 6])
-np.arange(10)
-np.linspace(0, 1, 5)
-np.zeros(4)
-np.ones(4)
+print(np.array([2, 4, 6]))
+print(np.arange(10))
+print(np.linspace(0, 1, 5))
+print(np.zeros(4))
+print(np.ones(4))
 ```
 
+::: {.fragment}
 Resultado:
 
 ```text
@@ -278,19 +339,31 @@ array([0.  , 0.25, 0.5 , 0.75, 1.  ])
 array([0., 0., 0., 0.])
 array([1., 1., 1., 1.])
 ```
+::: 
 
-::: {.callout-note}
-Estas cinco funciones ya alcanzan para muchisimos ejemplos iniciales.
+::: {.center .fragment}
+![](array.jpg){fig-alt="" width="70%"}
 :::
 
 ## Cuatro atributos que conviene mirar enseguida
 
 ```python
-edades.dtype
-edades.shape
-edades.ndim
-edades.size
+print(edades.dtype)
+print(edades.shape)
+print(edades.ndim)
+print(edades.size)
 ```
+
+::: {.fragment}
+Resultado:
+
+```text
+int64
+(4,)
+1
+4
+```
+:::
 
 | Atributo | Que nos dice |
 |---|---|
@@ -308,7 +381,7 @@ edades.size
 
 ```python
 x = [1, 2, 3, 4]
-x + x
+print(x + x)
 ```
 
 ```text
@@ -321,7 +394,7 @@ x + x
 
 ```python
 x = np.array([1, 2, 3, 4])
-x + x
+print(x + x)
 ```
 
 ```text
@@ -340,12 +413,12 @@ Con listas, `+` concatena. Con arrays de NumPy, `+` suma elemento a elemento.
 ```python
 notas = np.array([5, 7, 8, 10, 6, 9])
 
-notas + 1
-notas - 2
-notas * 10
-notas / 2
+print(notas + 1)
+print(notas - 2)
+print(notas * 10)
+print(notas / 2)
 ```
-
+::: {.fragment}
 Resultado:
 
 ```text
@@ -354,25 +427,25 @@ array([3, 5, 6, 8, 4, 7])
 array([ 50,  70,  80, 100,  60,  90])
 array([2.5, 3.5, 4. , 5. , 3. , 4.5])
 ```
+::: 
 
 ::: {.callout-tip .fragment}
 Vectorizar significa operar sobre todos los elementos sin escribir un `for` explicito.
 :::
-
-<!-- Imagen sugerida: diagrama simple de un vector entrando a una operacion y saliendo transformado elemento a elemento. -->
 
 ## Agregaciones basicas
 
 ```python
 notas = np.array([5, 7, 8, 10, 6, 9])
 
-notas.sum()
-notas.mean()
-notas.min()
-notas.max()
-notas.std()
+print(notas.sum())
+print(notas.mean())
+print(notas.min())
+print(notas.max())
+print(notas.std())
 ```
 
+::: {.fragment}
 Resultado:
 
 ```text
@@ -382,9 +455,122 @@ Resultado:
 10
 1.707825127659933
 ```
+::: 
 
 ::: {.fragment}
 Esto nos permite hacer pequenos resumentes numericos enseguida, sin abandonar la logica de vectores.
+:::
+
+## Indexacion: posiciones
+
+```python
+x = np.arange(12)
+
+print(x)
+print(x[0])
+print(x[3])
+print(x[-1])
+print(x[-4])
+```
+
+::: {.fragment}
+Resultado:
+
+```text
+[ 0  1  2  3  4  5  6  7  8  9 10 11]
+0
+3
+11
+8
+```
+:::
+
+::: {.callout-important .fragment}
+En Python el primer elemento esta en la posicion `0`. Los indices negativos cuentan desde el final.
+:::
+
+## Slicing: rangos
+
+La forma general es:
+
+```python
+x[inicio:fin]
+```
+
+::: {.fragment}
+El elemento en la posicion `fin` **no se incluye**.
+:::
+
+```python
+x = np.arange(12)
+
+print(x)
+print(x[2:6])
+print(x[:4])
+print(x[8:])
+```
+
+::: {.fragment}
+Resultado:
+
+```text
+[ 0  1  2  3  4  5  6  7  8  9 10 11]
+array([2, 3, 4, 5])
+array([0, 1, 2, 3])
+array([ 8,  9, 10, 11])
+```
+:::
+
+## Slicing: paso e inversion
+
+Tambien podemos agregar un tercer valor:
+
+```python
+x[inicio:fin:paso]
+```
+
+```python
+x = np.arange(12)
+
+print(x)
+print(x[1:11:3])
+print(x[::-1])
+print(x[-4:][::-1])
+```
+
+::: {.fragment}
+Resultado:
+
+```text
+[ 0  1  2  3  4  5  6  7  8  9 10 11]
+array([ 1,  4,  7, 10])
+array([11, 10,  9,  8,  7,  6,  5,  4,  3,  2,  1,  0])
+array([11, 10,  9,  8])
+```
+:::
+
+## Indexacion con posiciones elegidas
+
+A veces queremos posiciones que no forman un rango regular.
+
+```python
+x = np.arange(12)
+
+print(x)
+print(x[[1, 4, 7, 10]])
+```
+
+::: {.fragment}
+Resultado:
+
+```text
+[ 0  1  2  3  4  5  6  7  8  9 10 11]
+array([ 1,  4,  7, 10])
+```
+:::
+
+::: {.callout-note .fragment}
+La lista `[1, 4, 7, 10]` contiene posiciones, no valores a buscar.
 :::
 
 ## Arrays en dos dimensiones
@@ -393,74 +579,64 @@ Esto nos permite hacer pequenos resumentes numericos enseguida, sin abandonar la
 b = np.array([[1, 2, 3],
               [4, 5, 6]])
 
-b.shape
-b[:, 1]
-b[:, ::-1]
-b[0:2, :]
+print(b.shape)
+print(b[0, 1])
+print(b[0, :])
+print(b[:, 1])
+print(b[:, ::-1])
 ```
 
+::: {.fragment}
 Resultado:
 
 ```text
 (2, 3)
+2
+array([1, 2, 3])
 array([2, 5])
 array([[3, 2, 1],
        [6, 5, 4]])
-array([[1, 2, 3],
-       [4, 5, 6]])
 ```
+::: 
 
-::: {.callout-note}
-Esto nos prepara para pensar luego en matrices de datos, imagenes o tablas numericas.
-:::
-
-## Indexacion y slicing
-
-```python
-notas = np.array([5, 7, 8, 10, 6, 9])
-
-notas[0]
-notas[1:4]
-notas[-1]
-```
-
-Resultado:
-
-```text
-5
-array([ 7,  8, 10])
-9
-```
-
-::: {.callout-important}
-Seguimos reentrenando el reflejo: el primer elemento esta en la posicion `0`.
+::: {.callout-note .fragment}
+En 2D usamos la forma `arreglo[filas, columnas]`.
 :::
 
 ## Filtrado booleano
 
 ```python
 notas = np.array([5, 7, 8, 10, 6, 9])
-notas >= 8
+print(notas >= 8)
 ```
 
+::: {.fragment}
 Resultado:
 
 ```text
 array([False, False,  True,  True, False,  True])
 ```
+::: 
 
+::: {.fragment}
 ```python
-notas[notas >= 8]
+condicion = notas >= 8
+print(notas[condicion])
+print(np.sum(condicion))
 ```
+::: 
 
+::: {.fragment}
 Resultado:
 
 ```text
 array([ 8, 10,  9])
+3
 ```
+::: 
 
-::: {.callout-tip}
-Este patron aparece todo el tiempo en analisis de datos: construir una condicion y usarla para seleccionar observaciones.
+::: {.callout-tip .fragment}
+Este patron aparece todo el tiempo en analisis de datos: construir una condicion, seleccionar observaciones y contar cuantos casos cumplen.
 :::
 
 ## Una misma mini-base para varias preguntas
@@ -512,12 +688,14 @@ print(a)
 print(b)
 ```
 
+::: {.fragment}
 Resultado:
 
 ```text
 [1, 2, 3, 4]
 [1, 2, 3, 4]
 ```
+::: 
 
 ## ¿Por que cambiaron las dos?
 
@@ -529,7 +707,9 @@ Porque `a` y `b` no eran dos listas distintas.
 - entonces ambos nombres "ven" el cambio.
 :::
 
-<!-- Imagen sugerida: esquema con dos nombres apuntando al mismo objeto lista/array, con flechas. -->
+::: {.center .fragment}
+![](esquema3.png){fig-alt="" width="50%"}
+:::
 
 ## El mismo problema puede aparecer con NumPy
 
@@ -543,12 +723,14 @@ print(a)
 print(b)
 ```
 
+::: {.fragment}
 Resultado:
 
 ```text
 [99  2  3]
 [99  2  3]
 ```
+::: 
 
 ## Como evitarlo
 
@@ -569,18 +751,8 @@ Resultado:
 [99  2  3]
 ```
 
-::: {.callout-tip}
+::: {.callout-tip .fragment}
 Regla practica: si quiero un objeto independiente, hago una copia explicita.
-:::
-
-## Advertencia que vale desde hoy
-
-::: {.callout-warning}
-Este problema no siempre rompe el primer ejercicio. Pero tarde o temprano aparece en analisis de datos, funciones, notebooks largos o codigo que vamos reutilizando.
-:::
-
-::: {.fragment}
-Detectarlo temprano evita horas de confusion despues.
 :::
 
 ---
@@ -595,42 +767,129 @@ Vamos a trabajar con horas de estudio semanales:
 horas = [2, 4, 5, 3, 6, 8, 4, 7]
 ```
 
-Objetivo: reutilizar el mismo ejemplo para crear, resumir, filtrar y modificar datos.
+Objetivo: usar el mismo ejemplo para practicar arrays, indexacion, slicing, filtros y copias.
 
-<!-- Imagen sugerida: captura simple de notebook o terminal con codigo y salida numerica prolija. -->
-<!-- Imagen sugerida: fotografia de una libreta o notebook con numeros/estadisticas simples, para reforzar la idea de trabajo practico. -->
+::: {.center .fragment}
+![](captura.png){fig-alt="" width="70%"}
+:::
 
-## Paso 1: convertir a array y mirar sus atributos
+## Paso 1: crear el array
 
+Consigna:
+
+::: incremental
+- importar `numpy`,
+- convertir `horas` en un array llamado `horas_np`,
+- mirar `dtype`, `shape` y `size`.
+:::
+
+::: {.fragment}
 ```python
 import numpy as np
 
 horas = [2, 4, 5, 3, 6, 8, 4, 7]
 horas_np = np.array(horas)
 
-horas_np.dtype
-horas_np.shape
-horas_np.size
+print(horas_np)
+print(horas_np.dtype)
+print(horas_np.shape)
+print(horas_np.size)
 ```
+:::
 
-Resultado:
+::: {.fragment}
+Salida esperada:
 
 ```text
-dtype('int64')
+[2 4 5 3 6 8 4 7]
+int64
 (8,)
 8
 ```
+:::
 
-## Paso 2: resumir
+## Paso 2: posiciones y rangos
 
+Consigna:
+
+::: incremental
+- extraer la primera posicion,
+- extraer la ultima posicion,
+- extraer desde la posicion 2 hasta la 5, sin incluir la 6,
+- extraer los ultimos 4 valores.
+:::
+
+::: {.fragment}
 ```python
-horas_np.sum()
-horas_np.mean()
-horas_np.min()
-horas_np.max()
+print(horas_np[0])
+print(horas_np[-1])
+print(horas_np[2:6])
+print(horas_np[-4:])
 ```
+:::
 
-Resultado:
+::: {.fragment}
+Salida esperada:
+
+```text
+2
+7
+[5 3 6 8]
+[6 8 4 7]
+```
+:::
+
+## Paso 3: paso, inversion y posiciones elegidas
+
+Consigna:
+
+::: incremental
+- tomar una hora si y otra no,
+- invertir todo el array,
+- tomar los ultimos 4 valores en orden inverso,
+- seleccionar las posiciones 1, 4 y 7.
+:::
+
+::: {.fragment}
+```python
+print(horas_np[::2])
+print(horas_np[::-1])
+print(horas_np[-4:][::-1])
+print(horas_np[[1, 4, 7]])
+```
+:::
+
+::: {.fragment}
+Salida esperada:
+
+```text
+[2 5 6 4]
+[7 4 8 6 3 5 4 2]
+[7 4 8 6]
+[4 6 7]
+```
+:::
+
+## Paso 4: resumir
+
+Consigna:
+
+::: incremental
+- calcular suma, promedio, minimo y maximo,
+- interpretar cada resultado en palabras.
+:::
+
+::: {.fragment}
+```python
+print(horas_np.sum())
+print(horas_np.mean())
+print(horas_np.min())
+print(horas_np.max())
+```
+:::
+
+::: {.fragment}
+Salida esperada:
 
 ```text
 39
@@ -638,126 +897,135 @@ Resultado:
 2
 8
 ```
+:::
 
-## Paso 3: filtrar y transformar
+## Paso 5: filtrar y contar
 
+Consigna:
+
+::: incremental
+- crear una condicion para `horas_np >= 5`,
+- recuperar los valores que cumplen,
+- contar cuantos valores cumplen.
+:::
+
+::: {.fragment}
 ```python
-horas_np >= 5
-horas_np[horas_np >= 5]
-horas_np + 1
-(horas_np + 1).mean()
-```
+condicion = horas_np >= 5
 
-Resultado:
+print(condicion)
+print(horas_np[condicion])
+print(np.sum(condicion))
+```
+:::
+
+::: {.fragment}
+Salida esperada:
 
 ```text
-array([False, False,  True, False,  True,  True, False,  True])
-array([5, 6, 8, 7])
-array([3, 5, 6, 4, 7, 9, 5, 8])
+[False False  True False  True  True False  True]
+[5 6 8 7]
+4
+```
+:::
+
+## Paso 6: transformar sin escribir un `for`
+
+Consigna:
+
+::: incremental
+- sumar 1 hora a todo el grupo,
+- calcular el promedio nuevo,
+- comparar contra el promedio original.
+:::
+
+::: {.fragment}
+```python
+horas_mas_una = horas_np + 1
+
+print(horas_mas_una)
+print(horas_np.mean())
+print(horas_mas_una.mean())
+```
+:::
+
+::: {.fragment}
+Salida esperada:
+
+```text
+[3 5 6 4 7 9 5 8]
+4.875
 5.875
 ```
-
-Consigna explicita para hacer en clase:
-
-::: incremental
-- identificar que posiciones cumplen `horas_np >= 5`,
-- recuperar los valores que cumplen esa condicion,
-- sumar 1 hora a todo el grupo,
-- calcular el promedio nuevo y compararlo con el anterior.
 :::
 
-## Paso 4: mutabilidad en accion
+## Paso 7: mutabilidad en accion
 
+Consigna:
+
+::: incremental
+- crear un segundo nombre para el mismo array,
+- modificar una posicion desde ese segundo nombre,
+- observar que paso con el array original.
+:::
+
+::: {.fragment}
 ```python
 a = horas_np
-b = horas_np.copy()
-
 a[0] = 20
+
+print(horas_np)
+print(a)
+```
+:::
+
+::: {.fragment}
+Salida esperada:
+
+```text
+[20  4  5  3  6  8  4  7]
+[20  4  5  3  6  8  4  7]
+```
+:::
+
+## Paso 8: copia independiente
+
+Consigna:
+
+::: incremental
+- volver a crear el array original,
+- copiarlo con `.copy()`,
+- modificar la copia,
+- comparar ambos arrays.
+:::
+
+::: {.fragment}
+```python
+horas_np = np.array(horas)
+b = horas_np.copy()
 b[1] = 99
 
-horas_np
-a
-b
+print(horas_np)
+print(b)
 ```
-
-::: {.callout-note}
-La idea no es solo ver el resultado, sino explicar por que cada nombre termina mostrando cosas distintas.
 :::
 
-## Ejercicio 1: slicing con `np.arange`
+::: {.fragment}
+Salida esperada:
 
-Adaptado de `fuaa2025_practico_00.ipynb`.
-
-```python
-x = np.arange(10)
-
-x[2:5]
-x[1:6:2]
-x[-1:5:-1]
-x[::-1]
+```text
+[2 4 5 3 6 8 4 7]
+[ 2 99  5  3  6  8  4  7]
 ```
-
-Objetivo: practicar indexacion, slicing y el uso del `step`.
-
-## Ejercicio 2: arreglos 2D
-
-Adaptado de `fuaa2025_practico_00.ipynb`.
-
-```python
-b = np.array([[1, 2, 3],
-              [4, 5, 6]])
-```
-
-Consigna:
-
-::: incremental
-- extraer la segunda columna,
-- invertir el orden de las columnas,
-- confirmar la forma del arreglo con `b.shape`.
 :::
 
-## Ejercicio 3: coincidencias entre arreglos
-
-Adaptado de `fuaa2025_practico_00.ipynb`.
-
-```python
-a = np.array([1, 0, 1, 1, 0, 1])
-b = np.array([1, 1, 1, 0, 0, 1])
-
-a == b
-np.sum(a == b)
-```
-
-::: {.callout-tip}
-Este ejercicio es buenisimo porque combina comparaciones booleanas con agregacion numerica.
-:::
-
-## Ejercicio 4: copia vs aliasing
-
-Adaptado de `fuaa2025_practico_00.ipynb`.
-
-```python
-a = np.array([1, 2, 3])
-b = a
-c = a.copy()
-```
-
-Consigna:
-
-::: incremental
-- cambiar `b[1]`,
-- observar que le pasa a `a`,
-- cambiar `c[1]`,
-- explicar por que el comportamiento ahora es distinto.
-:::
-
-## ¿Que deberiamos haber aprendido recien?
+## Que deberiamos haber aprendido recien
 
 ::: incremental
 - crear arrays con `numpy`,
-- resumir datos con metodos sencillos,
-- filtrar observaciones con condiciones booleanas,
-- trabajar con slicing y arreglos 2D,
+- mirar atributos basicos,
+- seleccionar datos por posiciones, rangos, pasos y listas de indices,
+- filtrar y contar con condiciones booleanas,
 - distinguir entre compartir un objeto y copiarlo.
 :::
 
@@ -771,41 +1039,21 @@ Se publica el **viernes 14 de agosto de 2026**.
 
 Entrega prevista: **domingo de la semana 2**.
 
-Va a incluir ejercicios cortos sobre:
+Notebook: `homework/pcd2026_tarea_domiciliaria_01.ipynb`.
+
+Va a integrar la secuencia inicial de NumPy:
 
 ::: incremental
-- sintaxis minima y tipos basicos,
-- creacion de arrays,
-- indexacion y operaciones con `numpy`,
-- mutabilidad e interpretacion de resultados.
-:::
-
-## Propuesta de ejercicios domiciliarios
-
-Tomando ideas de `fuaa2025_practico_00.ipynb`:
-
-::: incremental
-- reproducir ejercicios de slicing con `np.arange`,
-- contar coincidencias entre dos arreglos binarios usando `np.sum(a == b)`,
-- implementar `generar_marco_2d(N, M)` con unos en el borde y ceros en el interior,
-- implementar una funcion `distancia_euclidea(a, b)`,
-- explicar con palabras propias la diferencia entre `b = a` y `b = a.copy()`.
+- creacion de arrays y atributos basicos,
+- indexacion y slicing,
+- operaciones vectorizadas y agregaciones,
+- filtrado booleano,
+- mutabilidad, aliasing y copias,
+- y algunos temas que terminaremos de presentar en las proximas clases.
 :::
 
 ::: {.callout-tip}
-No va a pedir nada "misterioso": la idea es consolidar lo visto en estas primeras dos clases y obligarnos a explicar con nuestras palabras que paso en algunos ejemplos.
-:::
-
-<!-- Imagen sugerida: icono sobrio de tarea, notebook o entrega para darle cierre operativo a la presentacion. -->
-
-## Recurso recomendado para seguir practicando
-
-Tutorial oficial recomendado:
-
-- NumPy, "Absolute basics for beginners": <https://numpy.org/doc/stable/user/absolute_beginners.html>
-
-::: {.callout-note}
-Ese tutorial oficial cubre justamente lo que estamos haciendo hoy: crear arrays, indexar, mirar atributos y operar con ellos.
+La idea es consolidar lo visto durante la secuencia de NumPy y practicar con codigo propio en un notebook separado.
 :::
 
 ## Lo que sigue
