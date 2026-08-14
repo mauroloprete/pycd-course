@@ -1,5 +1,299 @@
 [
   {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#objetivo-de-la-clase",
+    "href": "slides/clase_2/semana-01-clase-02.html#objetivo-de-la-clase",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "Objetivo de la clase",
+    "text": "Objetivo de la clase\nAl final de la clase deberiamos poder:\n\nCrear arrays con numpy y reconocer sus atributos basicos.\nUsar indexacion y slicing en arreglos 1D y 2D.\nFiltrar datos con condiciones booleanas.\nEntender que en Python una variable referencia un objeto.\nDetectar errores comunes por aliasing y saber evitarlos con .copy().\n\n\n\n\n\n\n\n\nIdea central\n\n\nYa armamos el entorno. Ahora empezamos a trabajar de verdad con objetos y arreglos numericos."
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#hoja-de-ruta",
+    "href": "slides/clase_2/semana-01-clase-02.html#hoja-de-ruta",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "Hoja de ruta",
+    "text": "Hoja de ruta\n\nRetomamos donde quedamos en la clase 1.\nPython trabaja con objetos: nombres, tipos y referencias.\nNumPy como primera herramienta numerica real.\nIndexacion, slicing y filtros booleanos.\nMutabilidad, practico guiado y anuncio de la Tarea Domiciliaria 1."
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#venimos-de-aca",
+    "href": "slides/clase_2/semana-01-clase-02.html#venimos-de-aca",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "Venimos de aca",
+    "text": "Venimos de aca\nEl miercoles 12 de agosto de 2026 cerramos la clase con tres pasos importantes:\n\ncrear el entorno pcd,\nactivarlo correctamente,\ninstalar numpy.\n\n\n\n\n\n\n\n\nNota\n\n\nHoy la pregunta cambia: ya no es “que hay que instalar”, sino “que cosas podemos hacer con eso que instalamos”."
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#dos-formatos-que-vamos-a-ver-mucho",
+    "href": "slides/clase_2/semana-01-clase-02.html#dos-formatos-que-vamos-a-ver-mucho",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "Dos formatos que vamos a ver mucho",
+    "text": "Dos formatos que vamos a ver mucho\nEn Python vamos a trabajar principalmente con dos tipos de archivos:\n\n\n\n\n\n\n\nArchivo\nPara que lo usamos\n\n\n\n\n.ipynb\nnotebooks: practicar, explorar, mezclar texto, codigo y resultados\n\n\n.py\nscripts: guardar codigo reutilizable o programas mas ordenados\n\n\n\n\nRegla practica:\nNotebook = libreta de trabajo.\nScript = programa o receta reutilizable."
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#notebook-vs-script",
+    "href": "slides/clase_2/semana-01-clase-02.html#notebook-vs-script",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "Notebook vs script",
+    "text": "Notebook vs script\nEl codigo Python es el mismo, pero cambia la forma de trabajar.\n\n\nEn un notebook\nx = 3\nx + 1\nLa ultima expresion de una celda se muestra automaticamente.\n\nEn un .py\nx = 3\nprint(x + 1)\nConviene usar print() para mostrar resultados.\n\n\n\n\n\n\n\n\nTip\n\n\nPara los practicos y tareas vamos a usar notebooks. Para codigo que queramos reutilizar mas adelante, suelen aparecer archivos .py."
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#una-variable-no-es-una-caja-magica",
+    "href": "slides/clase_2/semana-01-clase-02.html#una-variable-no-es-una-caja-magica",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "Una variable no es una caja magica",
+    "text": "Una variable no es una caja magica\nEn Python, una variable funciona mejor si la pensamos como un nombre que queda asociado a un objeto.\nx = 3\ny = x\nx = x + 1\n\nprint(x)\nprint(y)\n\nResultado:\n4\n3\n\n\n\n\n\n\n\n\nTip\n\n\nLa idea de esta diapositiva es simple: y = x no hace una “foto” de x. Hace que ambos nombres queden asociados al mismo valor en ese momento."
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#que-paso-recien",
+    "href": "slides/clase_2/semana-01-clase-02.html#que-paso-recien",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "Que paso recien?",
+    "text": "Que paso recien?\ny no cambia cuando hacemos x = x + 1 porque:\n\nx y y apuntaban al mismo objeto 3,\nluego x = x + 1 no modifica ese objeto,\ncrea un nuevo valor y x pasa a referenciarlo,\ny sigue apuntando a 3.\n\n\n\n\n\n\n\n\nTip\n\n\nTodavia no estamos viendo un problema. Estamos armando el modelo mental que despues explica por que con listas o arrays a veces cambian dos nombres a la vez."
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#tipos-e-identidad",
+    "href": "slides/clase_2/semana-01-clase-02.html#tipos-e-identidad",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "Tipos e identidad",
+    "text": "Tipos e identidad\nx = 3\ntexto = \"hola\"\n\nprint(type(x))\nprint(type(texto))\n\nResultado:\n&lt;class 'int'&gt;\n&lt;class 'str'&gt;\n\n\nSi queremos mirar identidad de objeto:\nx = 3\ny = x\n\nprint(id(x))\nprint(id(y))\nprint(id(x) == id(y))\nResultado posible en una sesion:\n133632663486768\n133632663486768\nTrue\n\n\n\n\n\n\n\n\nNota\n\n\nid() es una forma de mirar la identidad del objeto que Python esta usando. El numero exacto no importa ni se memoriza: lo que importa es si dos nombres muestran la misma identidad o no."
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#tipos-e-identidad-1",
+    "href": "slides/clase_2/semana-01-clase-02.html#tipos-e-identidad-1",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "Tipos e identidad",
+    "text": "Tipos e identidad\n\n\n\nTipo\nEjemplo\nIdea rapida\n\n\n\n\nint\n3\nenteros\n\n\nfloat\n3.14\nnumeros con decimales\n\n\nbool\nTrue\nverdadero / falso\n\n\nstr\n\"hola\"\ntexto\n\n\nlist\n[1, 2, 3]\nsecuencia mutable\n\n\ntuple\n(1, 2, 3)\nsecuencia inmutable\n\n\ndict\n{\"a\": 1}\npares clave-valor\n\n\nset\n{1, 2, 3}\nconjunto sin repetidos\n\n\nNoneType\nNone\nausencia de valor\n\n\nnp.ndarray\nnp.array([1, 2, 3])\narreglo numerico de NumPy"
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#r-y-python-no-se-sienten-igual-todo-el-tiempo",
+    "href": "slides/clase_2/semana-01-clase-02.html#r-y-python-no-se-sienten-igual-todo-el-tiempo",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "R y Python no se sienten igual todo el tiempo",
+    "text": "R y Python no se sienten igual todo el tiempo\n\n\nEn R\n\nmuchas operaciones ya nacen orientadas a vectores,\nla mutabilidad no suele aparecer tan rapido en la experiencia inicial,\nel ecosistema estadistico viene mas “listo para usar”.\n\n\nEn Python\n\ntrabajamos con objetos de tipos distintos desde muy temprano,\nla diferencia entre reasignar y modificar importa,\nnumpy nos devuelve comodidad vectorizada.\n\n\n\n\n\n\n\n\n\nNota\n\n\nVenir de R ayuda mucho, pero conviene ajustar el modelo mental: en Python los objetos tienen mas protagonismo."
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#para-que-aparece-numpy",
+    "href": "slides/clase_2/semana-01-clase-02.html#para-que-aparece-numpy",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "¿Para que aparece NumPy?",
+    "text": "¿Para que aparece NumPy?\nNumPy es la base numerica del ecosistema cientifico en Python.\nNos da:\n\narrays eficientes,\noperaciones vectorizadas,\nfunciones matematicas y estadisticas,\nuna base comun para muchas librerias que veremos despues."
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#creamos-nuestro-primer-array",
+    "href": "slides/clase_2/semana-01-clase-02.html#creamos-nuestro-primer-array",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "Creamos nuestro primer array",
+    "text": "Creamos nuestro primer array\nimport numpy as np\n\nedades = np.array([21, 25, 24, 30])\nprint(edades)\n\n\n\n\n\n\n\nTip\n\n\nLa convencion import numpy as np es practicamente universal. Si la ven escrita asi, ya la estan leyendo “en idioma Python cientifico”."
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#por-que-numpy-nos-da-arrays-eficientes",
+    "href": "slides/clase_2/semana-01-clase-02.html#por-que-numpy-nos-da-arrays-eficientes",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "¿Por que NumPy nos da arrays eficientes?",
+    "text": "¿Por que NumPy nos da arrays eficientes?\nPorque un ndarray esta pensado para calculo numerico, no para guardar “cualquier cosa”.\n\n\nLista de Python\n\npuede mezclar tipos distintos,\ncada elemento es un objeto Python separado,\nrecorrerla elemento a elemento desde Python tiene mucho costo.\n\n\nArray de NumPy\n\nsuele tener un tipo homogeneo,\nguarda datos en memoria de forma mas compacta,\nmuchas operaciones se ejecutan en codigo compilado, no en un for de Python.\n\n\n\n\n\n\n\n\n\nTip\n\n\nEn la practica esto significa tres ventajas: menos memoria, menos overhead por elemento y operaciones mucho mas rapidas cuando trabajamos con datos numericos."
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#formas-comunes-de-crear-arrays",
+    "href": "slides/clase_2/semana-01-clase-02.html#formas-comunes-de-crear-arrays",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "Formas comunes de crear arrays",
+    "text": "Formas comunes de crear arrays\nprint(np.array([2, 4, 6]))\nprint(np.arange(10))\nprint(np.linspace(0, 1, 5))\nprint(np.zeros(4))\nprint(np.ones(4))\n\nResultado:\narray([2, 4, 6])\narray([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])\narray([0.  , 0.25, 0.5 , 0.75, 1.  ])\narray([0., 0., 0., 0.])\narray([1., 1., 1., 1.])"
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#cuatro-atributos-que-conviene-mirar-enseguida",
+    "href": "slides/clase_2/semana-01-clase-02.html#cuatro-atributos-que-conviene-mirar-enseguida",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "Cuatro atributos que conviene mirar enseguida",
+    "text": "Cuatro atributos que conviene mirar enseguida\nprint(edades.dtype)\nprint(edades.shape)\nprint(edades.ndim)\nprint(edades.size)\n\nResultado:\nint64\n(4,)\n1\n4\n\n\n\n\nAtributo\nQue nos dice\n\n\n\n\ndtype\ntipo de dato del array\n\n\nshape\nforma o dimensiones\n\n\nndim\ncantidad de dimensiones\n\n\nsize\ncantidad total de elementos"
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#listas-vs-arrays",
+    "href": "slides/clase_2/semana-01-clase-02.html#listas-vs-arrays",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "Listas vs arrays",
+    "text": "Listas vs arrays\n\n\nLista de Python\nx = [1, 2, 3, 4]\nprint(x + x)\n[1, 2, 3, 4, 1, 2, 3, 4]\n\nArray de NumPy\nx = np.array([1, 2, 3, 4])\nprint(x + x)\narray([2, 4, 6, 8])\n\n\n\n\n\n\n\n\nNota\n\n\nCon listas, + concatena. Con arrays de NumPy, + suma elemento a elemento."
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#operaciones-vectorizadas",
+    "href": "slides/clase_2/semana-01-clase-02.html#operaciones-vectorizadas",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "Operaciones vectorizadas",
+    "text": "Operaciones vectorizadas\nnotas = np.array([5, 7, 8, 10, 6, 9])\n\nprint(notas + 1)\nprint(notas - 2)\nprint(notas * 10)\nprint(notas / 2)\n\nResultado:\narray([ 6,  8,  9, 11,  7, 10])\narray([3, 5, 6, 8, 4, 7])\narray([ 50,  70,  80, 100,  60,  90])\narray([2.5, 3.5, 4. , 5. , 3. , 4.5])\n\n\n\n\n\n\n\n\nTip\n\n\nVectorizar significa operar sobre todos los elementos sin escribir un for explicito."
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#agregaciones-basicas",
+    "href": "slides/clase_2/semana-01-clase-02.html#agregaciones-basicas",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "Agregaciones basicas",
+    "text": "Agregaciones basicas\nnotas = np.array([5, 7, 8, 10, 6, 9])\n\nprint(notas.sum())\nprint(notas.mean())\nprint(notas.min())\nprint(notas.max())\nprint(notas.std())\n\nResultado:\n45\n7.5\n5\n10\n1.707825127659933\n\n\nEsto nos permite hacer pequenos resumentes numericos enseguida, sin abandonar la logica de vectores."
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#indexacion-posiciones",
+    "href": "slides/clase_2/semana-01-clase-02.html#indexacion-posiciones",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "Indexacion: posiciones",
+    "text": "Indexacion: posiciones\nx = np.arange(12)\n\nprint(x)\nprint(x[0])\nprint(x[3])\nprint(x[-1])\nprint(x[-4])\n\nResultado:\n[ 0  1  2  3  4  5  6  7  8  9 10 11]\n0\n3\n11\n8\n\n\n\n\n\n\n\n\nImportante\n\n\nEn Python el primer elemento esta en la posicion 0. Los indices negativos cuentan desde el final."
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#slicing-rangos",
+    "href": "slides/clase_2/semana-01-clase-02.html#slicing-rangos",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "Slicing: rangos",
+    "text": "Slicing: rangos\nLa forma general es:\nx[inicio:fin]\n\nEl elemento en la posicion fin no se incluye.\n\nx = np.arange(12)\n\nprint(x)\nprint(x[2:6])\nprint(x[:4])\nprint(x[8:])\n\nResultado:\n[ 0  1  2  3  4  5  6  7  8  9 10 11]\narray([2, 3, 4, 5])\narray([0, 1, 2, 3])\narray([ 8,  9, 10, 11])"
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#slicing-paso-e-inversion",
+    "href": "slides/clase_2/semana-01-clase-02.html#slicing-paso-e-inversion",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "Slicing: paso e inversion",
+    "text": "Slicing: paso e inversion\nTambien podemos agregar un tercer valor:\nx[inicio:fin:paso]\nx = np.arange(12)\n\nprint(x)\nprint(x[1:11:3])\nprint(x[::-1])\nprint(x[-4:][::-1])\n\nResultado:\n[ 0  1  2  3  4  5  6  7  8  9 10 11]\narray([ 1,  4,  7, 10])\narray([11, 10,  9,  8,  7,  6,  5,  4,  3,  2,  1,  0])\narray([11, 10,  9,  8])"
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#indexacion-con-posiciones-elegidas",
+    "href": "slides/clase_2/semana-01-clase-02.html#indexacion-con-posiciones-elegidas",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "Indexacion con posiciones elegidas",
+    "text": "Indexacion con posiciones elegidas\nA veces queremos posiciones que no forman un rango regular.\nx = np.arange(12)\n\nprint(x)\nprint(x[[1, 4, 7, 10]])\n\nResultado:\n[ 0  1  2  3  4  5  6  7  8  9 10 11]\narray([ 1,  4,  7, 10])\n\n\n\n\n\n\n\n\nNota\n\n\nLa lista [1, 4, 7, 10] contiene posiciones, no valores a buscar."
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#arrays-en-dos-dimensiones",
+    "href": "slides/clase_2/semana-01-clase-02.html#arrays-en-dos-dimensiones",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "Arrays en dos dimensiones",
+    "text": "Arrays en dos dimensiones\nb = np.array([[1, 2, 3],\n              [4, 5, 6]])\n\nprint(b.shape)\nprint(b[0, 1])\nprint(b[0, :])\nprint(b[:, 1])\nprint(b[:, ::-1])\n\nResultado:\n(2, 3)\n2\narray([1, 2, 3])\narray([2, 5])\narray([[3, 2, 1],\n       [6, 5, 4]])\n\n\n\n\n\n\n\n\nNota\n\n\nEn 2D usamos la forma arreglo[filas, columnas]."
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#filtrado-booleano",
+    "href": "slides/clase_2/semana-01-clase-02.html#filtrado-booleano",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "Filtrado booleano",
+    "text": "Filtrado booleano\nnotas = np.array([5, 7, 8, 10, 6, 9])\nprint(notas &gt;= 8)\n\nResultado:\narray([False, False,  True,  True, False,  True])\n\n\ncondicion = notas &gt;= 8\nprint(notas[condicion])\nprint(np.sum(condicion))\n\n\nResultado:\narray([ 8, 10,  9])\n3\n\n\n\n\n\n\n\n\nTip\n\n\nEste patron aparece todo el tiempo en analisis de datos: construir una condicion, seleccionar observaciones y contar cuantos casos cumplen."
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#una-misma-mini-base-para-varias-preguntas",
+    "href": "slides/clase_2/semana-01-clase-02.html#una-misma-mini-base-para-varias-preguntas",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "Una misma mini-base para varias preguntas",
+    "text": "Una misma mini-base para varias preguntas\nnotas = np.array([5, 7, 8, 10, 6, 9])\nCon ese mismo array ya podemos preguntar:\n\ncual es la nota promedio,\ncuales aprueban,\ncuanto cambia todo si sumamos un punto,\ncual es la nota mas alta y la mas baja."
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#no-todos-los-objetos-se-comportan-igual",
+    "href": "slides/clase_2/semana-01-clase-02.html#no-todos-los-objetos-se-comportan-igual",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "No todos los objetos se comportan igual",
+    "text": "No todos los objetos se comportan igual\nUna forma practica de decirlo:\n\nun objeto inmutable no se modifica “por dentro”,\nun objeto mutable si puede modificarse.\n\n\n\n\nInmutables\nMutables\n\n\n\n\nint\nlist\n\n\nfloat\ndict\n\n\nstr\nnp.array\n\n\ntuple\nconjuntos y muchos otros objetos\n\n\n\n\n\n\n\n\n\nNota\n\n\nLa clasificacion importa menos que la consecuencia: a veces modificar un objeto afecta a varios nombres a la vez."
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#ejemplo-clasico-con-listas",
+    "href": "slides/clase_2/semana-01-clase-02.html#ejemplo-clasico-con-listas",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "Ejemplo clasico con listas",
+    "text": "Ejemplo clasico con listas\na = [1, 2, 3]\nb = a\n\na.append(4)\n\nprint(a)\nprint(b)\n\nResultado:\n[1, 2, 3, 4]\n[1, 2, 3, 4]"
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#por-que-cambiaron-las-dos",
+    "href": "slides/clase_2/semana-01-clase-02.html#por-que-cambiaron-las-dos",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "¿Por que cambiaron las dos?",
+    "text": "¿Por que cambiaron las dos?\nPorque a y b no eran dos listas distintas.\n\neran dos nombres para el mismo objeto,\nappend() modifica ese objeto,\nentonces ambos nombres “ven” el cambio."
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#el-mismo-problema-puede-aparecer-con-numpy",
+    "href": "slides/clase_2/semana-01-clase-02.html#el-mismo-problema-puede-aparecer-con-numpy",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "El mismo problema puede aparecer con NumPy",
+    "text": "El mismo problema puede aparecer con NumPy\na = np.array([1, 2, 3])\nb = a\n\nb[0] = 99\n\nprint(a)\nprint(b)\n\nResultado:\n[99  2  3]\n[99  2  3]"
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#como-evitarlo",
+    "href": "slides/clase_2/semana-01-clase-02.html#como-evitarlo",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "Como evitarlo",
+    "text": "Como evitarlo\na = np.array([1, 2, 3])\nb = a.copy()\n\nb[0] = 99\n\nprint(a)\nprint(b)\nResultado:\n[1 2 3]\n[99  2  3]\n\n\n\n\n\n\n\nTip\n\n\nRegla practica: si quiero un objeto independiente, hago una copia explicita."
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#mini-dataset-de-la-clase",
+    "href": "slides/clase_2/semana-01-clase-02.html#mini-dataset-de-la-clase",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "Mini-dataset de la clase",
+    "text": "Mini-dataset de la clase\nVamos a trabajar con horas de estudio semanales:\nhoras = [2, 4, 5, 3, 6, 8, 4, 7]\nObjetivo: usar el mismo ejemplo para practicar arrays, indexacion, slicing, filtros y copias."
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#paso-1-crear-el-array",
+    "href": "slides/clase_2/semana-01-clase-02.html#paso-1-crear-el-array",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "Paso 1: crear el array",
+    "text": "Paso 1: crear el array\nConsigna:\n\nimportar numpy,\nconvertir horas en un array llamado horas_np,\nmirar dtype, shape y size.\n\n\nimport numpy as np\n\nhoras = [2, 4, 5, 3, 6, 8, 4, 7]\nhoras_np = np.array(horas)\n\nprint(horas_np)\nprint(horas_np.dtype)\nprint(horas_np.shape)\nprint(horas_np.size)\n\n\nSalida esperada:\n[2 4 5 3 6 8 4 7]\nint64\n(8,)\n8"
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#paso-2-posiciones-y-rangos",
+    "href": "slides/clase_2/semana-01-clase-02.html#paso-2-posiciones-y-rangos",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "Paso 2: posiciones y rangos",
+    "text": "Paso 2: posiciones y rangos\nConsigna:\n\nextraer la primera posicion,\nextraer la ultima posicion,\nextraer desde la posicion 2 hasta la 5, sin incluir la 6,\nextraer los ultimos 4 valores.\n\n\nprint(horas_np[0])\nprint(horas_np[-1])\nprint(horas_np[2:6])\nprint(horas_np[-4:])\n\n\nSalida esperada:\n2\n7\n[5 3 6 8]\n[6 8 4 7]"
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#paso-3-paso-inversion-y-posiciones-elegidas",
+    "href": "slides/clase_2/semana-01-clase-02.html#paso-3-paso-inversion-y-posiciones-elegidas",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "Paso 3: paso, inversion y posiciones elegidas",
+    "text": "Paso 3: paso, inversion y posiciones elegidas\nConsigna:\n\ntomar una hora si y otra no,\ninvertir todo el array,\ntomar los ultimos 4 valores en orden inverso,\nseleccionar las posiciones 1, 4 y 7.\n\n\nprint(horas_np[::2])\nprint(horas_np[::-1])\nprint(horas_np[-4:][::-1])\nprint(horas_np[[1, 4, 7]])\n\n\nSalida esperada:\n[2 5 6 4]\n[7 4 8 6 3 5 4 2]\n[7 4 8 6]\n[4 6 7]"
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#paso-4-resumir",
+    "href": "slides/clase_2/semana-01-clase-02.html#paso-4-resumir",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "Paso 4: resumir",
+    "text": "Paso 4: resumir\nConsigna:\n\ncalcular suma, promedio, minimo y maximo,\ninterpretar cada resultado en palabras.\n\n\nprint(horas_np.sum())\nprint(horas_np.mean())\nprint(horas_np.min())\nprint(horas_np.max())\n\n\nSalida esperada:\n39\n4.875\n2\n8"
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#paso-5-filtrar-y-contar",
+    "href": "slides/clase_2/semana-01-clase-02.html#paso-5-filtrar-y-contar",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "Paso 5: filtrar y contar",
+    "text": "Paso 5: filtrar y contar\nConsigna:\n\ncrear una condicion para horas_np &gt;= 5,\nrecuperar los valores que cumplen,\ncontar cuantos valores cumplen.\n\n\ncondicion = horas_np &gt;= 5\n\nprint(condicion)\nprint(horas_np[condicion])\nprint(np.sum(condicion))\n\n\nSalida esperada:\n[False False  True False  True  True False  True]\n[5 6 8 7]\n4"
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#paso-6-transformar-sin-escribir-un-for",
+    "href": "slides/clase_2/semana-01-clase-02.html#paso-6-transformar-sin-escribir-un-for",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "Paso 6: transformar sin escribir un for",
+    "text": "Paso 6: transformar sin escribir un for\nConsigna:\n\nsumar 1 hora a todo el grupo,\ncalcular el promedio nuevo,\ncomparar contra el promedio original.\n\n\nhoras_mas_una = horas_np + 1\n\nprint(horas_mas_una)\nprint(horas_np.mean())\nprint(horas_mas_una.mean())\n\n\nSalida esperada:\n[3 5 6 4 7 9 5 8]\n4.875\n5.875"
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#paso-7-mutabilidad-en-accion",
+    "href": "slides/clase_2/semana-01-clase-02.html#paso-7-mutabilidad-en-accion",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "Paso 7: mutabilidad en accion",
+    "text": "Paso 7: mutabilidad en accion\nConsigna:\n\ncrear un segundo nombre para el mismo array,\nmodificar una posicion desde ese segundo nombre,\nobservar que paso con el array original.\n\n\na = horas_np\na[0] = 20\n\nprint(horas_np)\nprint(a)\n\n\nSalida esperada:\n[20  4  5  3  6  8  4  7]\n[20  4  5  3  6  8  4  7]"
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#paso-8-copia-independiente",
+    "href": "slides/clase_2/semana-01-clase-02.html#paso-8-copia-independiente",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "Paso 8: copia independiente",
+    "text": "Paso 8: copia independiente\nConsigna:\n\nvolver a crear el array original,\ncopiarlo con .copy(),\nmodificar la copia,\ncomparar ambos arrays.\n\n\nhoras_np = np.array(horas)\nb = horas_np.copy()\nb[1] = 99\n\nprint(horas_np)\nprint(b)\n\n\nSalida esperada:\n[2 4 5 3 6 8 4 7]\n[ 2 99  5  3  6  8  4  7]"
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#que-deberiamos-haber-aprendido-recien",
+    "href": "slides/clase_2/semana-01-clase-02.html#que-deberiamos-haber-aprendido-recien",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "Que deberiamos haber aprendido recien",
+    "text": "Que deberiamos haber aprendido recien\n\ncrear arrays con numpy,\nmirar atributos basicos,\nseleccionar datos por posiciones, rangos, pasos y listas de indices,\nfiltrar y contar con condiciones booleanas,\ndistinguir entre compartir un objeto y copiarlo."
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#tarea-domiciliaria-1",
+    "href": "slides/clase_2/semana-01-clase-02.html#tarea-domiciliaria-1",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "Tarea Domiciliaria 1",
+    "text": "Tarea Domiciliaria 1\nSe publica el viernes 14 de agosto de 2026.\nEntrega prevista: domingo de la semana 2.\nNotebook: homework/pcd2026_tarea_domiciliaria_01.ipynb.\nVa a integrar la secuencia inicial de NumPy:\n\ncreacion de arrays y atributos basicos,\nindexacion y slicing,\noperaciones vectorizadas y agregaciones,\nfiltrado booleano,\nmutabilidad, aliasing y copias,\ny algunos temas que terminaremos de presentar en las proximas clases.\n\n\n\n\n\n\n\nTip\n\n\nLa idea es consolidar lo visto durante la secuencia de NumPy y practicar con codigo propio en un notebook separado."
+  },
+  {
+    "objectID": "slides/clase_2/semana-01-clase-02.html#lo-que-sigue",
+    "href": "slides/clase_2/semana-01-clase-02.html#lo-que-sigue",
+    "title": "Semana 1 - Clase 2NumPy, objetos y mutabilidad",
+    "section": "Lo que sigue",
+    "text": "Lo que sigue\nCon esta base ya estamos mejor parados para abrir:\n\nlistas, tuplas y diccionarios con mas detalle,\ncontrol de flujo,\ny luego dar el salto a datos tabulares.\n\n\n\n\n\n\n\n\nNota\n\n\nLa meta no es aprender comandos sueltos: es empezar a pensar comodamente en Python para trabajar con datos."
+  },
+  {
     "objectID": "slides/clase_1/semana-01-clase-01.html#objetivo-de-la-clase",
     "href": "slides/clase_1/semana-01-clase-01.html#objetivo-de-la-clase",
     "title": "Semana 1 - Clase 1Entorno de trabajo e introduccion a Python",
@@ -287,6 +581,20 @@
     "text": "Lecturas sugeridas\n\nMcKinney, Python for Data Analysis: capitulos 1 a 3.\nVanderPlas, Python Data Science Handbook: capitulo 1.\nDocumentacion de Conda: entornos y gestion de paquetes.\nDocumentacion de Python: venv y tutorial introductorio."
   },
   {
+    "objectID": "homework/pcd2026_tarea_domiciliaria_01.html#objetivos",
+    "href": "homework/pcd2026_tarea_domiciliaria_01.html#objetivos",
+    "title": "Python para Ciencia de Datos",
+    "section": "Objetivos",
+    "text": "Objetivos\nEsta tarea integra las tres clases iniciales de NumPy. Algunos ejercicios corresponden a lo visto en la clase 2 y otros se completaran luego de las siguientes clases de NumPy.\nSe trabajara con:\n\ncreacion, indexacion y slicing de arreglos;\narreglos de una y dos dimensiones;\ncomparaciones booleanas y agregaciones;\nconstruccion de arreglos mediante asignacion;\nbroadcasting y cambios de forma;\nmutabilidad, referencias y copias;\nimplementacion de funciones numericas simples."
+  },
+  {
+    "objectID": "homework/pcd2026_tarea_domiciliaria_01.html#indice",
+    "href": "homework/pcd2026_tarea_domiciliaria_01.html#indice",
+    "title": "Python para Ciencia de Datos",
+    "section": "Indice",
+    "text": "Indice\n\nEjercicio 1: indexacion y slicing en 1D\nEjercicio 2: indexacion y slicing en 2D\nEjercicio 3: construccion de un marco 2D\nEjercicio 4: comparacion de arreglos\nEjercicio 5: mutabilidad, broadcasting y formas\nEjercicio 6: distancia euclidea sin loops\n\n ## Ejercicio 1\nCrear el arreglo x = np.arange(12) y obtener los subarreglos pedidos usando indexacion y slicing.\n\n##########################################\n### EMPIEZA ESPACIO PARA COMPLETAR CODIGO\n##########################################\n\nx = ...   # crear con np.arange(12)\ny1 = ...  # [2 3 4 5]\ny2 = ...  # [1 4 7 10], usando slicing con paso\ny3 = ...  # [11 10 9 8], usando slicing encadenado\ny4 = ...  # todo x en orden inverso\ny5 = ...  # [1 4 7 10], usando una lista de posiciones\n\n##########################################\n### TERMINA ESPACIO PARA COMPLETAR CODIGO\n##########################################\n\nprint(x)\nprint(y1)\nprint(y2)\nprint(y3)\nprint(y4)\nprint(y5)\n\n\nvalidar_resultado('td01e01', x, y1, y2, y3, y4, y5)\n\n ## Ejercicio 2\nCompletar la manipulacion del arreglo bidimensional A. Recordar que en 2D usamos la forma A[filas, columnas].\n\nA = np.array([[3, 5, 7],\n              [2, 4, 6],\n              [1, 8, 9]])\n\n##########################################\n### EMPIEZA ESPACIO PARA COMPLETAR CODIGO\n##########################################\n\nelemento_0_1 = ...\nprimera_fila = ...\nsegunda_columna = ...\nprimeras_dos_filas = ...\ncolumnas_invertidas = ...\nforma_A = ...\n\n##########################################\n### TERMINA ESPACIO PARA COMPLETAR CODIGO\n##########################################\n\nprint(A)\nprint(elemento_0_1)\nprint(primera_fila)\nprint(segunda_columna)\nprint(primeras_dos_filas)\nprint(columnas_invertidas)\nprint(forma_A)\n\n\nvalidar_resultado('td01e02', A, elemento_0_1, primera_fila, segunda_columna, primeras_dos_filas, columnas_invertidas, forma_A)\n\n ## Ejercicio 3\nCompletar la funcion generar_marco_2d(). La funcion debe devolver un arreglo de dimensiones (N, M) con unos en el borde y ceros en el interior.\n\ndef generar_marco_2d(N, M):\n    '''\n    Genera un arreglo 2D de dimensiones (N, M).\n\n    Los elementos del arreglo valen 0 salvo en los bordes, donde valen 1.\n    '''\n\n    ##########################################\n    ### EMPIEZA ESPACIO PARA COMPLETAR CODIGO\n    ##########################################\n\n    marco = ...\n\n    ##########################################\n    ### TERMINA ESPACIO PARA COMPLETAR CODIGO\n    ##########################################\n\n    return marco\n\n\nvalidar_resultado('td01e03', generar_marco_2d)\n\n ## Ejercicio 4\nLos siguientes arreglos representan respuestas binarias de dos procedimientos aplicados sobre los mismos 10 casos. Usando operaciones vectorizadas, calcular cuantas posiciones coinciden y que proporcion del total representan.\n\na = np.array([1, 0, 1, 1, 0, 1, 0, 0, 1, 1])\nb = np.array([1, 1, 1, 0, 0, 1, 0, 0, 1, 0])\n\n##########################################\n### EMPIEZA ESPACIO PARA COMPLETAR CODIGO\n##########################################\n\ncoincidencias = ...\nproporcion_coincidencias = ...\n\n##########################################\n### TERMINA ESPACIO PARA COMPLETAR CODIGO\n##########################################\n\nprint(a)\nprint(b)\nprint(coincidencias)\nprint(proporcion_coincidencias)\n\n\nvalidar_resultado('td01e04', coincidencias, proporcion_coincidencias)\n\n ## Ejercicio 5\nSe considera el siguiente bloque de codigo.\n\nd = 4\nunos = np.ones(d)\nX = np.arange(12).reshape(4, 3)\n\nprint(unos)\nprint(X)\nprint(unos.shape)\nprint(X.shape)\n\nParte a) Explicar que hacen las lineas que definen unos y X. Que forma tiene cada arreglo?\nRESPUESTA:\n…\nParte b) Construir una matriz X_ agregando una columna de unos antes de la primera columna de X. Luego calcular suma_filas, la suma de cada fila de X_.\n\n##########################################\n### EMPIEZA ESPACIO PARA COMPLETAR CODIGO\n##########################################\n\nX_ = ...\nsuma_filas = ...\n\n##########################################\n### TERMINA ESPACIO PARA COMPLETAR CODIGO\n##########################################\n\nprint(X_)\nprint(suma_filas)\n\n\nvalidar_resultado('td01e05b', X_, suma_filas)\n\nParte c) Explicar por que X + unos[:3] funciona, aunque X sea bidimensional y unos[:3] sea unidimensional.\nRESPUESTA:\n…\nParte d) Ejecutar la celda siguiente y explicar por que cambian los dos arreglos impresos. Luego indicar que habria que cambiar para evitar ese comportamiento.\n\nbase = np.array([10, 20, 30])\notro_nombre = base\notro_nombre[1] = 99\n\nprint(base)\nprint(otro_nombre)\n\nRESPUESTA:\n…\n ## Ejercicio 6\nCompletar la funcion distancia_euclidea() que para dos vectores de entrada \\(\\mathbf{a}\\) y \\(\\mathbf{b}\\) de dimension \\(d\\) tiene como salida\n\\[\nd(\\mathbf{a}, \\mathbf{b}) = \\sqrt{\\sum_{i=1}^{d}(a_i - b_i)^2}.\n\\]\nLa implementacion debe usar operaciones de NumPy.\n\ndef distancia_euclidea(a, b):\n    '''\n    Calcula la distancia euclidea entre los vectores a y b.\n\n    Entrada\n    -------\n    a, b : numpy arrays del mismo tamano\n\n    Salida\n    ------\n    dist : distancia euclidea entre a y b\n    '''\n\n    ##########################################\n    ### EMPIEZA ESPACIO PARA COMPLETAR CODIGO\n    ##########################################\n\n    dist = ...\n\n    ##########################################\n    ### TERMINA ESPACIO PARA COMPLETAR CODIGO\n    ##########################################\n\n    return dist\n\n\nvalidar_resultado('td01e06', distancia_euclidea)"
+  },
+  {
     "objectID": "semanas/semana-08.html",
     "href": "semanas/semana-08.html",
     "title": "Semana 8: Random Forests, evaluación de modelos y Streamlit",
@@ -339,331 +647,6 @@
     "crumbs": [
       "Semanas",
       "Semana 8: Random Forests, evaluación de modelos y Streamlit"
-    ]
-  },
-  {
-    "objectID": "semanas/semana-06.html",
-    "href": "semanas/semana-06.html",
-    "title": "Semana 6: Visualización de datos",
-    "section": "",
-    "text": "Visualización de datos con Matplotlib:\n\nCreación y optimización de gráficos estadísticos personalizados.\nAnatomía de una figura: ejes, etiquetas, leyendas y estilos.\n\n\n\n\n\nVisualización avanzada y gráficos estadísticos con Seaborn.",
-    "crumbs": [
-      "Semanas",
-      "Semana 6: Visualización de datos"
-    ]
-  },
-  {
-    "objectID": "semanas/semana-06.html#clases",
-    "href": "semanas/semana-06.html#clases",
-    "title": "Semana 6: Visualización de datos",
-    "section": "",
-    "text": "Visualización de datos con Matplotlib:\n\nCreación y optimización de gráficos estadísticos personalizados.\nAnatomía de una figura: ejes, etiquetas, leyendas y estilos.\n\n\n\n\n\nVisualización avanzada y gráficos estadísticos con Seaborn.",
-    "crumbs": [
-      "Semanas",
-      "Semana 6: Visualización de datos"
-    ]
-  },
-  {
-    "objectID": "semanas/semana-06.html#lecturas",
-    "href": "semanas/semana-06.html#lecturas",
-    "title": "Semana 6: Visualización de datos",
-    "section": "Lecturas",
-    "text": "Lecturas\n\nMcKinney, Python for Data Analysis: capítulo 9 (Plotting and visualization).\nVanderPlas, Python Data Science Handbook: capítulo 4 (Visualization with Matplotlib) y sección sobre Seaborn.",
-    "crumbs": [
-      "Semanas",
-      "Semana 6: Visualización de datos"
-    ]
-  },
-  {
-    "objectID": "semanas/semana-06.html#evaluaciones",
-    "href": "semanas/semana-06.html#evaluaciones",
-    "title": "Semana 6: Visualización de datos",
-    "section": "Evaluaciones",
-    "text": "Evaluaciones\n\n\n\n\n\n\nNota\n\n\n\nViernes 18 de septiembre — Se publica la Tarea Domiciliaria 3 (temas: agregación, GroupBy y visualización). Entrega al finalizar la semana 7.\n\n\n\n\n\n\n\n\nNota\n\n\n\nViernes 18 de septiembre — Se publican las pautas del Proyecto Integrador Final (análisis exploratorio, modelado y Streamlit).",
-    "crumbs": [
-      "Semanas",
-      "Semana 6: Visualización de datos"
-    ]
-  },
-  {
-    "objectID": "semanas/semana-06.html#materiales",
-    "href": "semanas/semana-06.html#materiales",
-    "title": "Semana 6: Visualización de datos",
-    "section": "Materiales",
-    "text": "Materiales\n\nDiapositivas: (disponibles próximamente)\nNotebook de la clase: (disponible próximamente)",
-    "crumbs": [
-      "Semanas",
-      "Semana 6: Visualización de datos"
-    ]
-  },
-  {
-    "objectID": "semanas/semana-04.html",
-    "href": "semanas/semana-04.html",
-    "title": "Semana 4: Carga de datos, almacenamiento y limpieza",
-    "section": "",
-    "text": "Carga de datos, almacenamiento y limpieza:\n\nLectura y escritura en diversos formatos: CSV, Excel, JSON.\n\n\n\n\n\nTratamiento de datos faltantes (missing data).\nEliminación de duplicados.\nTransformación de valores.",
-    "crumbs": [
-      "Semanas",
-      "Semana 4: Carga de datos, almacenamiento y limpieza"
-    ]
-  },
-  {
-    "objectID": "semanas/semana-04.html#clases",
-    "href": "semanas/semana-04.html#clases",
-    "title": "Semana 4: Carga de datos, almacenamiento y limpieza",
-    "section": "",
-    "text": "Carga de datos, almacenamiento y limpieza:\n\nLectura y escritura en diversos formatos: CSV, Excel, JSON.\n\n\n\n\n\nTratamiento de datos faltantes (missing data).\nEliminación de duplicados.\nTransformación de valores.",
-    "crumbs": [
-      "Semanas",
-      "Semana 4: Carga de datos, almacenamiento y limpieza"
-    ]
-  },
-  {
-    "objectID": "semanas/semana-04.html#lecturas",
-    "href": "semanas/semana-04.html#lecturas",
-    "title": "Semana 4: Carga de datos, almacenamiento y limpieza",
-    "section": "Lecturas",
-    "text": "Lecturas\n\nMcKinney, Python for Data Analysis: capítulos 6 (Data loading, storage, and file formats) y 7 (Data cleaning and preparation).\nVanderPlas, Python Data Science Handbook: capítulo 3, secciones sobre datos faltantes.",
-    "crumbs": [
-      "Semanas",
-      "Semana 4: Carga de datos, almacenamiento y limpieza"
-    ]
-  },
-  {
-    "objectID": "semanas/semana-04.html#evaluaciones",
-    "href": "semanas/semana-04.html#evaluaciones",
-    "title": "Semana 4: Carga de datos, almacenamiento y limpieza",
-    "section": "Evaluaciones",
-    "text": "Evaluaciones\n\n\n\n\n\n\nImportante\n\n\n\nViernes 4 de septiembre — Entrega de la Tarea Domiciliaria 2 (antes de la revisión).\n\n\n\n\n\n\n\n\nAdvertencia\n\n\n\nCon esta semana cierra la primera mitad del curso. La Revisión individual en computadora (40%) de la clase siguiente evalúa los contenidos de las semanas 1 a 4: carga, limpieza, manipulación y visualización de datos.",
-    "crumbs": [
-      "Semanas",
-      "Semana 4: Carga de datos, almacenamiento y limpieza"
-    ]
-  },
-  {
-    "objectID": "semanas/semana-04.html#materiales",
-    "href": "semanas/semana-04.html#materiales",
-    "title": "Semana 4: Carga de datos, almacenamiento y limpieza",
-    "section": "Materiales",
-    "text": "Materiales\n\nDiapositivas: (disponibles próximamente)\nNotebook de la clase: (disponible próximamente)",
-    "crumbs": [
-      "Semanas",
-      "Semana 4: Carga de datos, almacenamiento y limpieza"
-    ]
-  },
-  {
-    "objectID": "semanas/semana-02.html",
-    "href": "semanas/semana-02.html",
-    "title": "Semana 2: Computación numérica con NumPy",
-    "section": "",
-    "text": "Computación numérica con NumPy:\n\nManejo eficiente de arreglos multidimensionales (ndarray).\nCreación, indexación y slicing de arreglos.\n\n\n\n\n\nOperaciones vectorizadas y funciones universales (ufuncs).\nTransmisión (broadcasting) en NumPy.",
-    "crumbs": [
-      "Semanas",
-      "Semana 2: Computación numérica con NumPy"
-    ]
-  },
-  {
-    "objectID": "semanas/semana-02.html#clases",
-    "href": "semanas/semana-02.html#clases",
-    "title": "Semana 2: Computación numérica con NumPy",
-    "section": "",
-    "text": "Computación numérica con NumPy:\n\nManejo eficiente de arreglos multidimensionales (ndarray).\nCreación, indexación y slicing de arreglos.\n\n\n\n\n\nOperaciones vectorizadas y funciones universales (ufuncs).\nTransmisión (broadcasting) en NumPy.",
-    "crumbs": [
-      "Semanas",
-      "Semana 2: Computación numérica con NumPy"
-    ]
-  },
-  {
-    "objectID": "semanas/semana-02.html#lecturas",
-    "href": "semanas/semana-02.html#lecturas",
-    "title": "Semana 2: Computación numérica con NumPy",
-    "section": "Lecturas",
-    "text": "Lecturas\n\nMcKinney, Python for Data Analysis: capítulo 4 (NumPy basics) y apéndice A (NumPy avanzado).\nVanderPlas, Python Data Science Handbook: capítulo 2 (Introduction to NumPy).",
-    "crumbs": [
-      "Semanas",
-      "Semana 2: Computación numérica con NumPy"
-    ]
-  },
-  {
-    "objectID": "semanas/semana-02.html#evaluaciones",
-    "href": "semanas/semana-02.html#evaluaciones",
-    "title": "Semana 2: Computación numérica con NumPy",
-    "section": "Evaluaciones",
-    "text": "Evaluaciones\n\n\n\n\n\n\nImportante\n\n\n\nViernes 21 de agosto — Entrega de la Tarea Domiciliaria 1 (al finalizar la semana).",
-    "crumbs": [
-      "Semanas",
-      "Semana 2: Computación numérica con NumPy"
-    ]
-  },
-  {
-    "objectID": "semanas/semana-02.html#materiales",
-    "href": "semanas/semana-02.html#materiales",
-    "title": "Semana 2: Computación numérica con NumPy",
-    "section": "Materiales",
-    "text": "Materiales\n\nDiapositivas: (disponibles próximamente)\nNotebook de la clase: (disponible próximamente)",
-    "crumbs": [
-      "Semanas",
-      "Semana 2: Computación numérica con NumPy"
-    ]
-  },
-  {
-    "objectID": "recursos.html",
-    "href": "recursos.html",
-    "title": "Recursos",
-    "section": "",
-    "text": "McKinney, W. (2022). Python for Data Analysis (3.ª ed.). O’Reilly. — Disponible gratis en línea; referencia principal para NumPy, Pandas, limpieza y agregación de datos.\nVanderPlas, J. (2023). Python Data Science Handbook (2.ª ed.). O’Reilly. — Disponible gratis en línea; complemento para NumPy, Pandas, Matplotlib y Scikit-Learn.\nJames, G., Witten, D., Hastie, T., Tibshirani, R. y Taylor, J. (2023). An Introduction to Statistical Learning with Applications in Python (ISLP). Springer. — Referencia para la parte de modelado y machine learning.\nUnpingco, J. (2022). Python for Probability, Statistics, and Machine Learning (3.ª ed.). Springer."
-  },
-  {
-    "objectID": "recursos.html#bibliografía-principal",
-    "href": "recursos.html#bibliografía-principal",
-    "title": "Recursos",
-    "section": "",
-    "text": "McKinney, W. (2022). Python for Data Analysis (3.ª ed.). O’Reilly. — Disponible gratis en línea; referencia principal para NumPy, Pandas, limpieza y agregación de datos.\nVanderPlas, J. (2023). Python Data Science Handbook (2.ª ed.). O’Reilly. — Disponible gratis en línea; complemento para NumPy, Pandas, Matplotlib y Scikit-Learn.\nJames, G., Witten, D., Hastie, T., Tibshirani, R. y Taylor, J. (2023). An Introduction to Statistical Learning with Applications in Python (ISLP). Springer. — Referencia para la parte de modelado y machine learning.\nUnpingco, J. (2022). Python for Probability, Statistics, and Machine Learning (3.ª ed.). Springer."
-  },
-  {
-    "objectID": "recursos.html#software",
-    "href": "recursos.html#software",
-    "title": "Recursos",
-    "section": "Software",
-    "text": "Software\nEl curso utiliza Python 3 con el ecosistema científico:\n\n\n\nHerramienta\nUso en el curso\n\n\n\n\nPositron\nIDE recomendado (de los creadores de RStudio)\n\n\nJupyter / IPython\nNotebooks interactivos\n\n\nNumPy\nComputación numérica\n\n\nPandas\nManipulación de datos\n\n\nMatplotlib / Seaborn\nVisualización\n\n\nStatsmodels\nModelado estadístico\n\n\nScikit-Learn\nMachine learning\n\n\nStreamlit\nAplicaciones interactivas\n\n\n\n\nEntornos virtuales\nEn la primera clase se cubre la configuración del entorno de trabajo: creación de entornos virtuales con venv y conda:\n# Con venv\npython3 -m venv .venv\nsource .venv/bin/activate\npip install numpy pandas matplotlib seaborn statsmodels scikit-learn streamlit\n\n# Con conda\nconda create -n pcd python=3.12 numpy pandas matplotlib seaborn statsmodels scikit-learn streamlit\nconda activate pcd"
-  },
-  {
-    "objectID": "recursos.html#para-docentes",
-    "href": "recursos.html#para-docentes",
-    "title": "Recursos",
-    "section": "Para docentes",
-    "text": "Para docentes\n\nPlantilla de diapositivas del curso — formato reveal.js con la identidad visual del curso, listo para copiar y completar clase a clase."
-  },
-  {
-    "objectID": "recursos.html#de-r-a-python",
-    "href": "recursos.html#de-r-a-python",
-    "title": "Recursos",
-    "section": "De R a Python",
-    "text": "De R a Python\nComo el curso adopta un enfoque comparativo entre R y Python, estas referencias de equivalencias pueden resultar útiles:\n\nComparison with R / R libraries — documentación de Pandas\nreticulate: R Interface to Python\n\n\n\n\nEn R (tidyverse)\nEn Python (Pandas)\n\n\n\n\nfilter()\ndf.query() / indexación booleana\n\n\nselect()\ndf[[...]] / df.loc[:, ...]\n\n\nmutate()\ndf.assign()\n\n\ngroup_by() + summarise()\ndf.groupby().agg()\n\n\npivot_longer() / pivot_wider()\ndf.melt() / df.pivot()\n\n\nleft_join()\ndf.merge(how=\"left\")\n\n\nggplot2\nMatplotlib / Seaborn"
-  },
-  {
-    "objectID": "evaluacion.html",
-    "href": "evaluacion.html",
-    "title": "Evaluación",
-    "section": "",
-    "text": "Incluye la asistencia, la intervención activa en los talleres y la resolución de cuestionarios cortos de seguimiento.\n\n\n\nTres entregas con problemas prácticos para resolver en computadora. Pueden entregarse de manera individual o en equipos de hasta dos integrantes.\n\n\n\n\n\n\n\n\n\nTarea\nTemas\nPublicación\nEntrega\n\n\n\n\n1\nSintaxis básica y estructuras nativas\nViernes, semana 1\nDomingo, semana 2\n\n\n2\nNumPy y manipulación avanzada con Pandas\nViernes, semana 3\nDomingo, semana 4\n\n\n3\nAgregación, GroupBy y visualización\nViernes, semana 6\nDomingo, semana 7\n\n\n\n\n\n\nSe realiza en la semana 5 (lunes 7 de septiembre) y evalúa formalmente la primera mitad del curso. Es de carácter práctico y se centra en las etapas de:\n\ncarga de datos,\nlimpieza,\nmanipulación,\n\ncon foco en las herramientas vistas entre las semanas 1 y 4.\n\n\n\nIndividual o en parejas. Consiste en el análisis de un conjunto de datos reales aplicando de forma conjunta:\n\nAnálisis exploratorio de datos.\nModelado predictivo.\nDespliegue de una aplicación interactiva en Streamlit.\n\nLas pautas del proyecto se publican el viernes de la semana 6."
-  },
-  {
-    "objectID": "evaluacion.html#componentes",
-    "href": "evaluacion.html#componentes",
-    "title": "Evaluación",
-    "section": "",
-    "text": "Incluye la asistencia, la intervención activa en los talleres y la resolución de cuestionarios cortos de seguimiento.\n\n\n\nTres entregas con problemas prácticos para resolver en computadora. Pueden entregarse de manera individual o en equipos de hasta dos integrantes.\n\n\n\n\n\n\n\n\n\nTarea\nTemas\nPublicación\nEntrega\n\n\n\n\n1\nSintaxis básica y estructuras nativas\nViernes, semana 1\nDomingo, semana 2\n\n\n2\nNumPy y manipulación avanzada con Pandas\nViernes, semana 3\nDomingo, semana 4\n\n\n3\nAgregación, GroupBy y visualización\nViernes, semana 6\nDomingo, semana 7\n\n\n\n\n\n\nSe realiza en la semana 5 (lunes 7 de septiembre) y evalúa formalmente la primera mitad del curso. Es de carácter práctico y se centra en las etapas de:\n\ncarga de datos,\nlimpieza,\nmanipulación,\n\ncon foco en las herramientas vistas entre las semanas 1 y 4.\n\n\n\nIndividual o en parejas. Consiste en el análisis de un conjunto de datos reales aplicando de forma conjunta:\n\nAnálisis exploratorio de datos.\nModelado predictivo.\nDespliegue de una aplicación interactiva en Streamlit.\n\nLas pautas del proyecto se publican el viernes de la semana 6."
-  },
-  {
-    "objectID": "evaluacion.html#aprobación",
-    "href": "evaluacion.html#aprobación",
-    "title": "Evaluación",
-    "section": "Aprobación",
-    "text": "Aprobación\n\n\n\n\n\n\nImportante\n\n\n\nEl curso se aprueba con un mínimo del 50% en cada una de las evaluaciones y un 80% de asistencia obligatoria a las clases. No se admite la posibilidad de rendir examen final."
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Python Para Ciencia de Datos (PCD)",
-    "section": "",
-    "text": "¿Querés anotarte?\n\n\n\nLas inscripciones están abiertas. Completá el formulario con tus datos:\n→ Formulario de inscripción"
-  },
-  {
-    "objectID": "index.html#sobre-el-curso",
-    "href": "index.html#sobre-el-curso",
-    "title": "Python Para Ciencia de Datos (PCD)",
-    "section": "Sobre el curso",
-    "text": "Sobre el curso\nCurso de la Licenciatura en Estadística de la Universidad de la República (Udelar), dictado por el Instituto de Estadística, Departamento de Métodos Cuantitativos, Facultad de Ciencias Económicas y de Administración (FCEA).\nEl curso se dicta en modalidad presencial en el salón 25 de FCEA, durante ocho semanas (12 de agosto al 2 de octubre de 2026), con un total de 16 clases de laboratorio teórico-prácticas de una hora y media cada una, a razón de dos clases semanales. El curso se valida para la Licenciatura en Estadística con 6 créditos en el área instrumental (90 horas de dedicación del estudiante).\n\n\n\n\n\n\nFicha del curso\n\n\n\nLa ficha del curso es la siguiente:\n→ Curso Python Para Ciencia de Datos (PDF)"
-  },
-  {
-    "objectID": "index.html#información-general",
-    "href": "index.html#información-general",
-    "title": "Python Para Ciencia de Datos (PCD)",
-    "section": "Información general",
-    "text": "Información general\n\n\n\nModalidad\nPresencial\n\n\nDías\nMiércoles y viernes\n\n\nPeríodo\n12 de agosto al 2 de octubre de 2026\n\n\nHorario\n17:30 a 19:00\n\n\nLugar\nSalón 25, FCEA\n\n\nDuración\n8 semanas · 16 clases de 1 h 30\n\n\nCréditos\n6 (área instrumental)\n\n\nFicha\nCurso Python Para Ciencia de Datos (PDF)\n\n\nInscripción\nFormulario de inscripción\n\n\n\n\nObjetivo\nOfrecer un espacio en modalidad de taller que permita a los estudiantes trasladar y adaptar los conocimientos de programación, análisis y ciencia de datos ya adquiridos en el entorno de R hacia el ecosistema de Python. A través de un enfoque comparativo y práctico, se busca que el estudiante comprenda las analogías directas entre las funciones y paquetes de ambos lenguajes. Al finalizar el taller, los participantes serán capaces de replicar lo aprendido en R en Python: desde la preparación y limpieza de la información hasta el modelado y la comunicación de resultados de forma interactiva y reproducible.\n\n\nPrerrequisitos\nDirigido a estudiantes de nivel medio o avanzado de grado de la Licenciatura en Estadística o Licenciatura en Matemática. Se requiere tener aprobada alguna de las siguientes unidades curriculares:\n\nCiencia de Datos con R (FCEA)\nModelos Lineales (FCEA)\nComputación Intermedia (FCIEN)\n\n\n\nCupos\nEl cupo es de 30 estudiantes: 25 lugares reservados para la Licenciatura en Estadística y 5 para la Licenciatura en Matemática. Si la cantidad de inscriptos excede el cupo, la asignación será por sorteo."
-  },
-  {
-    "objectID": "index.html#equipo-docente",
-    "href": "index.html#equipo-docente",
-    "title": "Python Para Ciencia de Datos (PCD)",
-    "section": "Equipo docente",
-    "text": "Equipo docente\nDocente responsable: Daniel Ciganda (FCEA-DMC)\nDocentes de taller:\n\n\n\nDocente\nInstituto\nSemanas a cargo\n\n\n\n\nIgnacio Campon\nFCEA-DMC\nSemanas 1 y 2\n\n\nFacundo Morini\nFCEA-DMC\nSemanas 3 y 4\n\n\nLucca Frachelle\nFCEA-DMC\nSemanas 5 y 6\n\n\nMauro Loprete\nFCEA-DMC\nSemanas 7 y 8"
-  },
-  {
-    "objectID": "index.html#cronograma",
-    "href": "index.html#cronograma",
-    "title": "Python Para Ciencia de Datos (PCD)",
-    "section": "Cronograma",
-    "text": "Cronograma\nClases los días miércoles y viernes de 17:30 a 19:00 en el salón 25 de FCEA; publicaciones y entregas de tareas los viernes.\n\n\n\nSemana\nFechas\nTema\nEvaluaciones\nDocente\n\n\n\n\n1\n12 y 14 ago\nEntorno de trabajo, introducción a Python y estructuras nativas\nSe publica Tarea 1\nCampon\n\n\n2\n19 y 21 ago\nComputación numérica con NumPy\nEntrega Tarea 1\nCampon\n\n\n3\n26 y 28 ago\nManipulación de datos con Pandas\nSe publica Tarea 2\nMorini\n\n\n4\n2 y 4 sep\nCarga de datos, almacenamiento y limpieza\nEntrega Tarea 2\nMorini\n\n\n5\n9 y 11 sep\nRevisión individual (40%) y agregación con GroupBy\nRevisión Parcial (40%)\nFrachelle\n\n\n6\n16 y 18 sep\nVisualización con Matplotlib y Seaborn\nSe publica Tarea 3 Pautas Proyecto Final\nFrachelle\n\n\n7\n23 y 25 sep\nModelado estadístico: Statsmodels y Scikit-Learn\nEntrega Tarea 3\nLoprete\n\n\n8\n30 sep y 2 oct\nRandom Forests, evaluación de modelos y Streamlit\n\nLoprete"
-  },
-  {
-    "objectID": "index.html#evaluación",
-    "href": "index.html#evaluación",
-    "title": "Python Para Ciencia de Datos (PCD)",
-    "section": "Evaluación",
-    "text": "Evaluación\n\n\n\n\n\n\n\nComponente\nPonderación\n\n\n\n\nParticipación en clase (asistencia, intervención y cuestionarios cortos)\n10%\n\n\nTareas domiciliarias (3 entregas, individuales o en equipos de hasta 2)\n25%\n\n\nRevisión individual en computadora (semana 5)\n40%\n\n\nProyecto integrador final (individual o en parejas)\n25%\n\n\n\nEl curso se aprueba con un mínimo del 50% en cada una de las evaluaciones y un 80% de asistencia obligatoria. No admite examen final. Ver más detalles en Evaluación."
-  },
-  {
-    "objectID": "index.html#bibliografía",
-    "href": "index.html#bibliografía",
-    "title": "Python Para Ciencia de Datos (PCD)",
-    "section": "Bibliografía",
-    "text": "Bibliografía\nEl curso sigue principalmente los siguientes libros:\n\nMcKinney, W. (2022). Python for Data Analysis (3.ª ed.). O’Reilly.\nVanderPlas, J. (2023). Python Data Science Handbook (2.ª ed.). O’Reilly.\nJames, G., Witten, D., Hastie, T., Tibshirani, R. y Taylor, J. (2023). An Introduction to Statistical Learning with Applications in Python. Springer.\nUnpingco, J. (2022). Python for Probability, Statistics, and Machine Learning (3.ª ed.). Springer."
-  },
-  {
-    "objectID": "semanas/semana-01.html",
-    "href": "semanas/semana-01.html",
-    "title": "Semana 1: Entorno de trabajo e introducción a Python",
-    "section": "",
-    "text": "Presentación del curso. Entorno de trabajo e introducción a Python:\n\nConfiguración del ecosistema científico: Positron, IPython y Jupyter Notebooks.\nCreación y gestión de entornos virtuales (venv, conda).\nDiapositivas: abrir Clase 1\n\n\n\n\n\nEstructuras de datos nativas: listas, diccionarios y tuplas.\nControl de flujo: condicionales, bucles y comprensiones.",
-    "crumbs": [
-      "Semanas",
-      "Semana 1: Entorno de trabajo e introducción a Python"
-    ]
-  },
-  {
-    "objectID": "semanas/semana-01.html#clases",
-    "href": "semanas/semana-01.html#clases",
-    "title": "Semana 1: Entorno de trabajo e introducción a Python",
-    "section": "",
-    "text": "Presentación del curso. Entorno de trabajo e introducción a Python:\n\nConfiguración del ecosistema científico: Positron, IPython y Jupyter Notebooks.\nCreación y gestión de entornos virtuales (venv, conda).\nDiapositivas: abrir Clase 1\n\n\n\n\n\nEstructuras de datos nativas: listas, diccionarios y tuplas.\nControl de flujo: condicionales, bucles y comprensiones.",
-    "crumbs": [
-      "Semanas",
-      "Semana 1: Entorno de trabajo e introducción a Python"
-    ]
-  },
-  {
-    "objectID": "semanas/semana-01.html#lecturas",
-    "href": "semanas/semana-01.html#lecturas",
-    "title": "Semana 1: Entorno de trabajo e introducción a Python",
-    "section": "Lecturas",
-    "text": "Lecturas\n\nMcKinney, Python for Data Analysis: capítulos 1 a 3 (preliminares, fundamentos del lenguaje y estructuras nativas).\nVanderPlas, Python Data Science Handbook: capítulo 1 (IPython y Jupyter).",
-    "crumbs": [
-      "Semanas",
-      "Semana 1: Entorno de trabajo e introducción a Python"
-    ]
-  },
-  {
-    "objectID": "semanas/semana-01.html#evaluaciones",
-    "href": "semanas/semana-01.html#evaluaciones",
-    "title": "Semana 1: Entorno de trabajo e introducción a Python",
-    "section": "Evaluaciones",
-    "text": "Evaluaciones\n\n\n\n\n\n\nNota\n\n\n\nViernes 14 de agosto — Se publica la Tarea Domiciliaria 1 (temas: sintaxis básica y estructuras nativas). Entrega al finalizar la semana 2.",
-    "crumbs": [
-      "Semanas",
-      "Semana 1: Entorno de trabajo e introducción a Python"
-    ]
-  },
-  {
-    "objectID": "semanas/semana-01.html#materiales",
-    "href": "semanas/semana-01.html#materiales",
-    "title": "Semana 1: Entorno de trabajo e introducción a Python",
-    "section": "Materiales",
-    "text": "Materiales\n\nDiapositivas: Clase 1\nNotebook de la clase: (disponible próximamente)",
-    "crumbs": [
-      "Semanas",
-      "Semana 1: Entorno de trabajo e introducción a Python"
     ]
   },
   {
@@ -722,11 +705,191 @@
     ]
   },
   {
+    "objectID": "semanas/semana-06.html",
+    "href": "semanas/semana-06.html",
+    "title": "Semana 6: Visualización de datos",
+    "section": "",
+    "text": "Visualización de datos con Matplotlib:\n\nCreación y optimización de gráficos estadísticos personalizados.\nAnatomía de una figura: ejes, etiquetas, leyendas y estilos.\n\n\n\n\n\nVisualización avanzada y gráficos estadísticos con Seaborn.",
+    "crumbs": [
+      "Semanas",
+      "Semana 6: Visualización de datos"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-06.html#clases",
+    "href": "semanas/semana-06.html#clases",
+    "title": "Semana 6: Visualización de datos",
+    "section": "",
+    "text": "Visualización de datos con Matplotlib:\n\nCreación y optimización de gráficos estadísticos personalizados.\nAnatomía de una figura: ejes, etiquetas, leyendas y estilos.\n\n\n\n\n\nVisualización avanzada y gráficos estadísticos con Seaborn.",
+    "crumbs": [
+      "Semanas",
+      "Semana 6: Visualización de datos"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-06.html#lecturas",
+    "href": "semanas/semana-06.html#lecturas",
+    "title": "Semana 6: Visualización de datos",
+    "section": "Lecturas",
+    "text": "Lecturas\n\nMcKinney, Python for Data Analysis: capítulo 9 (Plotting and visualization).\nVanderPlas, Python Data Science Handbook: capítulo 4 (Visualization with Matplotlib) y sección sobre Seaborn.",
+    "crumbs": [
+      "Semanas",
+      "Semana 6: Visualización de datos"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-06.html#evaluaciones",
+    "href": "semanas/semana-06.html#evaluaciones",
+    "title": "Semana 6: Visualización de datos",
+    "section": "Evaluaciones",
+    "text": "Evaluaciones\n\n\n\n\n\n\nNota\n\n\n\nViernes 18 de septiembre — Se publica la Tarea Domiciliaria 3 (temas: agregación, GroupBy y visualización). Entrega al finalizar la semana 7.\n\n\n\n\n\n\n\n\nNota\n\n\n\nViernes 18 de septiembre — Se publican las pautas del Proyecto Integrador Final (análisis exploratorio, modelado y Streamlit).",
+    "crumbs": [
+      "Semanas",
+      "Semana 6: Visualización de datos"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-06.html#materiales",
+    "href": "semanas/semana-06.html#materiales",
+    "title": "Semana 6: Visualización de datos",
+    "section": "Materiales",
+    "text": "Materiales\n\nDiapositivas: (disponibles próximamente)\nNotebook de la clase: (disponible próximamente)",
+    "crumbs": [
+      "Semanas",
+      "Semana 6: Visualización de datos"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-02.html",
+    "href": "semanas/semana-02.html",
+    "title": "Semana 2: Computación numérica con NumPy",
+    "section": "",
+    "text": "Computación numérica con NumPy:\n\nManejo eficiente de arreglos multidimensionales (ndarray).\nCreación, indexación y slicing de arreglos.\n\n\n\n\n\nOperaciones vectorizadas y funciones universales (ufuncs).\nTransmisión (broadcasting) en NumPy.",
+    "crumbs": [
+      "Semanas",
+      "Semana 2: Computación numérica con NumPy"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-02.html#clases",
+    "href": "semanas/semana-02.html#clases",
+    "title": "Semana 2: Computación numérica con NumPy",
+    "section": "",
+    "text": "Computación numérica con NumPy:\n\nManejo eficiente de arreglos multidimensionales (ndarray).\nCreación, indexación y slicing de arreglos.\n\n\n\n\n\nOperaciones vectorizadas y funciones universales (ufuncs).\nTransmisión (broadcasting) en NumPy.",
+    "crumbs": [
+      "Semanas",
+      "Semana 2: Computación numérica con NumPy"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-02.html#lecturas",
+    "href": "semanas/semana-02.html#lecturas",
+    "title": "Semana 2: Computación numérica con NumPy",
+    "section": "Lecturas",
+    "text": "Lecturas\n\nMcKinney, Python for Data Analysis: capítulo 4 (NumPy basics) y apéndice A (NumPy avanzado).\nVanderPlas, Python Data Science Handbook: capítulo 2 (Introduction to NumPy).",
+    "crumbs": [
+      "Semanas",
+      "Semana 2: Computación numérica con NumPy"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-02.html#evaluaciones",
+    "href": "semanas/semana-02.html#evaluaciones",
+    "title": "Semana 2: Computación numérica con NumPy",
+    "section": "Evaluaciones",
+    "text": "Evaluaciones\n\n\n\n\n\n\nImportante\n\n\n\nViernes 21 de agosto — Entrega de la Tarea Domiciliaria 1 (al finalizar la semana).",
+    "crumbs": [
+      "Semanas",
+      "Semana 2: Computación numérica con NumPy"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-02.html#materiales",
+    "href": "semanas/semana-02.html#materiales",
+    "title": "Semana 2: Computación numérica con NumPy",
+    "section": "Materiales",
+    "text": "Materiales\n\nDiapositivas: (disponibles próximamente)\nNotebook de la clase: (disponible próximamente)",
+    "crumbs": [
+      "Semanas",
+      "Semana 2: Computación numérica con NumPy"
+    ]
+  },
+  {
+    "objectID": "evaluacion.html",
+    "href": "evaluacion.html",
+    "title": "Evaluación",
+    "section": "",
+    "text": "Incluye la asistencia, la intervención activa en los talleres y la resolución de cuestionarios cortos de seguimiento.\n\n\n\nTres entregas con problemas prácticos para resolver en computadora. Pueden entregarse de manera individual o en equipos de hasta dos integrantes.\n\n\n\n\n\n\n\n\n\nTarea\nTemas\nPublicación\nEntrega\n\n\n\n\n1\nSintaxis básica y estructuras nativas\nViernes, semana 1\nDomingo, semana 2\n\n\n2\nNumPy y manipulación avanzada con Pandas\nViernes, semana 3\nDomingo, semana 4\n\n\n3\nAgregación, GroupBy y visualización\nViernes, semana 6\nDomingo, semana 7\n\n\n\n\n\n\nSe realiza en la semana 5 (lunes 7 de septiembre) y evalúa formalmente la primera mitad del curso. Es de carácter práctico y se centra en las etapas de:\n\ncarga de datos,\nlimpieza,\nmanipulación,\n\ncon foco en las herramientas vistas entre las semanas 1 y 4.\n\n\n\nIndividual o en parejas. Consiste en el análisis de un conjunto de datos reales aplicando de forma conjunta:\n\nAnálisis exploratorio de datos.\nModelado predictivo.\nDespliegue de una aplicación interactiva en Streamlit.\n\nLas pautas del proyecto se publican el viernes de la semana 6."
+  },
+  {
+    "objectID": "evaluacion.html#componentes",
+    "href": "evaluacion.html#componentes",
+    "title": "Evaluación",
+    "section": "",
+    "text": "Incluye la asistencia, la intervención activa en los talleres y la resolución de cuestionarios cortos de seguimiento.\n\n\n\nTres entregas con problemas prácticos para resolver en computadora. Pueden entregarse de manera individual o en equipos de hasta dos integrantes.\n\n\n\n\n\n\n\n\n\nTarea\nTemas\nPublicación\nEntrega\n\n\n\n\n1\nSintaxis básica y estructuras nativas\nViernes, semana 1\nDomingo, semana 2\n\n\n2\nNumPy y manipulación avanzada con Pandas\nViernes, semana 3\nDomingo, semana 4\n\n\n3\nAgregación, GroupBy y visualización\nViernes, semana 6\nDomingo, semana 7\n\n\n\n\n\n\nSe realiza en la semana 5 (lunes 7 de septiembre) y evalúa formalmente la primera mitad del curso. Es de carácter práctico y se centra en las etapas de:\n\ncarga de datos,\nlimpieza,\nmanipulación,\n\ncon foco en las herramientas vistas entre las semanas 1 y 4.\n\n\n\nIndividual o en parejas. Consiste en el análisis de un conjunto de datos reales aplicando de forma conjunta:\n\nAnálisis exploratorio de datos.\nModelado predictivo.\nDespliegue de una aplicación interactiva en Streamlit.\n\nLas pautas del proyecto se publican el viernes de la semana 6."
+  },
+  {
+    "objectID": "evaluacion.html#aprobación",
+    "href": "evaluacion.html#aprobación",
+    "title": "Evaluación",
+    "section": "Aprobación",
+    "text": "Aprobación\n\n\n\n\n\n\nImportante\n\n\n\nEl curso se aprueba con un mínimo del 50% en cada una de las evaluaciones y un 80% de asistencia obligatoria a las clases. No se admite la posibilidad de rendir examen final."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Python Para Ciencia de Datos (PCD)",
+    "section": "",
+    "text": "Tip¿Querés anotarte?\n\n\n\nLas inscripciones están abiertas. Completá el formulario con tus datos:\n→ Formulario de inscripción"
+  },
+  {
+    "objectID": "index.html#sobre-el-curso",
+    "href": "index.html#sobre-el-curso",
+    "title": "Python Para Ciencia de Datos (PCD)",
+    "section": "Sobre el curso",
+    "text": "Sobre el curso\nCurso de la Licenciatura en Estadística de la Universidad de la República (Udelar), dictado por el Instituto de Estadística, Departamento de Métodos Cuantitativos, Facultad de Ciencias Económicas y de Administración (FCEA).\nEl curso se dicta en modalidad presencial en el salón 25 de FCEA, durante ocho semanas (12 de agosto al 2 de octubre de 2026), con un total de 16 clases de laboratorio teórico-prácticas de una hora y media cada una, a razón de dos clases semanales. El curso se valida para la Licenciatura en Estadística con 6 créditos en el área instrumental (90 horas de dedicación del estudiante).\n\n\n\n\n\n\nNotaFicha del curso\n\n\n\nLa ficha del curso es la siguiente:\n→ Curso Python Para Ciencia de Datos (PDF)"
+  },
+  {
+    "objectID": "index.html#información-general",
+    "href": "index.html#información-general",
+    "title": "Python Para Ciencia de Datos (PCD)",
+    "section": "Información general",
+    "text": "Información general\n\n\n\nModalidad\nPresencial\n\n\nDías\nMiércoles y viernes\n\n\nPeríodo\n12 de agosto al 2 de octubre de 2026\n\n\nHorario\n17:30 a 19:00\n\n\nLugar\nSalón 25, FCEA\n\n\nDuración\n8 semanas · 16 clases de 1 h 30\n\n\nCréditos\n6 (área instrumental)\n\n\nFicha\nCurso Python Para Ciencia de Datos (PDF)\n\n\nInscripción\nFormulario de inscripción\n\n\n\n\nObjetivo\nOfrecer un espacio en modalidad de taller que permita a los estudiantes trasladar y adaptar los conocimientos de programación, análisis y ciencia de datos ya adquiridos en el entorno de R hacia el ecosistema de Python. A través de un enfoque comparativo y práctico, se busca que el estudiante comprenda las analogías directas entre las funciones y paquetes de ambos lenguajes. Al finalizar el taller, los participantes serán capaces de replicar lo aprendido en R en Python: desde la preparación y limpieza de la información hasta el modelado y la comunicación de resultados de forma interactiva y reproducible.\n\n\nPrerrequisitos\nDirigido a estudiantes de nivel medio o avanzado de grado de la Licenciatura en Estadística o Licenciatura en Matemática. Se requiere tener aprobada alguna de las siguientes unidades curriculares:\n\nCiencia de Datos con R (FCEA)\nModelos Lineales (FCEA)\nComputación Intermedia (FCIEN)\n\n\n\nCupos\nEl cupo es de 30 estudiantes: 25 lugares reservados para la Licenciatura en Estadística y 5 para la Licenciatura en Matemática. Si la cantidad de inscriptos excede el cupo, la asignación será por sorteo."
+  },
+  {
+    "objectID": "index.html#equipo-docente",
+    "href": "index.html#equipo-docente",
+    "title": "Python Para Ciencia de Datos (PCD)",
+    "section": "Equipo docente",
+    "text": "Equipo docente\nDocente responsable: Daniel Ciganda (FCEA-DMC)\nDocentes de taller:\n\n\n\nDocente\nInstituto\nSemanas a cargo\n\n\n\n\nIgnacio Campon\nFCEA-DMC\nSemanas 1 y 2\n\n\nFacundo Morini\nFCEA-DMC\nSemanas 3 y 4\n\n\nLucca Frachelle\nFCEA-DMC\nSemanas 5 y 6\n\n\nMauro Loprete\nFCEA-DMC\nSemanas 7 y 8"
+  },
+  {
+    "objectID": "index.html#cronograma",
+    "href": "index.html#cronograma",
+    "title": "Python Para Ciencia de Datos (PCD)",
+    "section": "Cronograma",
+    "text": "Cronograma\nClases los días miércoles y viernes de 17:30 a 19:00 en el salón 25 de FCEA; publicaciones y entregas de tareas los viernes.\n\n\n\nSemana\nFechas\nTema\nEvaluaciones\nDocente\n\n\n\n\n1\n12 y 14 ago\nEntorno de trabajo, introducción a Python y estructuras nativas\nSe publica Tarea 1\nCampon\n\n\n2\n19 y 21 ago\nComputación numérica con NumPy\nEntrega Tarea 1\nCampon\n\n\n3\n26 y 28 ago\nManipulación de datos con Pandas\nSe publica Tarea 2\nMorini\n\n\n4\n2 y 4 sep\nCarga de datos, almacenamiento y limpieza\nEntrega Tarea 2\nMorini\n\n\n5\n9 y 11 sep\nRevisión individual (40%) y agregación con GroupBy\nRevisión Parcial (40%)\nFrachelle\n\n\n6\n16 y 18 sep\nVisualización con Matplotlib y Seaborn\nSe publica Tarea 3 Pautas Proyecto Final\nFrachelle\n\n\n7\n23 y 25 sep\nModelado estadístico: Statsmodels y Scikit-Learn\nEntrega Tarea 3\nLoprete\n\n\n8\n30 sep y 2 oct\nRandom Forests, evaluación de modelos y Streamlit\n\nLoprete"
+  },
+  {
+    "objectID": "index.html#evaluación",
+    "href": "index.html#evaluación",
+    "title": "Python Para Ciencia de Datos (PCD)",
+    "section": "Evaluación",
+    "text": "Evaluación\n\n\n\n\n\n\n\nComponente\nPonderación\n\n\n\n\nParticipación en clase (asistencia, intervención y cuestionarios cortos)\n10%\n\n\nTareas domiciliarias (3 entregas, individuales o en equipos de hasta 2)\n25%\n\n\nRevisión individual en computadora (semana 5)\n40%\n\n\nProyecto integrador final (individual o en parejas)\n25%\n\n\n\nEl curso se aprueba con un mínimo del 50% en cada una de las evaluaciones y un 80% de asistencia obligatoria. No admite examen final. Ver más detalles en Evaluación."
+  },
+  {
+    "objectID": "index.html#bibliografía",
+    "href": "index.html#bibliografía",
+    "title": "Python Para Ciencia de Datos (PCD)",
+    "section": "Bibliografía",
+    "text": "Bibliografía\nEl curso sigue principalmente los siguientes libros:\n\nMcKinney, W. (2022). Python for Data Analysis (3.ª ed.). O’Reilly.\nVanderPlas, J. (2023). Python Data Science Handbook (2.ª ed.). O’Reilly.\nJames, G., Witten, D., Hastie, T., Tibshirani, R. y Taylor, J. (2023). An Introduction to Statistical Learning with Applications in Python. Springer.\nUnpingco, J. (2022). Python for Probability, Statistics, and Machine Learning (3.ª ed.). Springer."
+  },
+  {
     "objectID": "semanas/semana-05.html",
     "href": "semanas/semana-05.html",
     "title": "Semana 5: Revisión individual y agregación de datos",
     "section": "",
-    "text": "Revisión individual en computadora (40%)\n\n\n\nEvaluación de carácter práctico centrada en: carga, limpieza, manipulación y visualización de datos, con foco en las herramientas de las semanas 1 a 4.\n\n\n\n\n\nAgregación de datos y operaciones de grupo:\n\nEl motor GroupBy bajo el enfoque dividir, aplicar y combinar (split-apply-combine).\nAnálisis descriptivos segmentados.",
+    "text": "ImportanteRevisión individual en computadora (40%)\n\n\n\nEvaluación de carácter práctico centrada en: carga, limpieza, manipulación y visualización de datos, con foco en las herramientas de las semanas 1 a 4.\n\n\n\n\n\nAgregación de datos y operaciones de grupo:\n\nEl motor GroupBy bajo el enfoque dividir, aplicar y combinar (split-apply-combine).\nAnálisis descriptivos segmentados.",
     "crumbs": [
       "Semanas",
       "Semana 5: Revisión individual y agregación de datos"
@@ -737,7 +900,7 @@
     "href": "semanas/semana-05.html#clases",
     "title": "Semana 5: Revisión individual y agregación de datos",
     "section": "",
-    "text": "Revisión individual en computadora (40%)\n\n\n\nEvaluación de carácter práctico centrada en: carga, limpieza, manipulación y visualización de datos, con foco en las herramientas de las semanas 1 a 4.\n\n\n\n\n\nAgregación de datos y operaciones de grupo:\n\nEl motor GroupBy bajo el enfoque dividir, aplicar y combinar (split-apply-combine).\nAnálisis descriptivos segmentados.",
+    "text": "ImportanteRevisión individual en computadora (40%)\n\n\n\nEvaluación de carácter práctico centrada en: carga, limpieza, manipulación y visualización de datos, con foco en las herramientas de las semanas 1 a 4.\n\n\n\n\n\nAgregación de datos y operaciones de grupo:\n\nEl motor GroupBy bajo el enfoque dividir, aplicar y combinar (split-apply-combine).\nAnálisis descriptivos segmentados.",
     "crumbs": [
       "Semanas",
       "Semana 5: Revisión individual y agregación de datos"
@@ -763,6 +926,116 @@
     "crumbs": [
       "Semanas",
       "Semana 5: Revisión individual y agregación de datos"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-04.html",
+    "href": "semanas/semana-04.html",
+    "title": "Semana 4: Carga de datos, almacenamiento y limpieza",
+    "section": "",
+    "text": "Carga de datos, almacenamiento y limpieza:\n\nLectura y escritura en diversos formatos: CSV, Excel, JSON.\n\n\n\n\n\nTratamiento de datos faltantes (missing data).\nEliminación de duplicados.\nTransformación de valores.",
+    "crumbs": [
+      "Semanas",
+      "Semana 4: Carga de datos, almacenamiento y limpieza"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-04.html#clases",
+    "href": "semanas/semana-04.html#clases",
+    "title": "Semana 4: Carga de datos, almacenamiento y limpieza",
+    "section": "",
+    "text": "Carga de datos, almacenamiento y limpieza:\n\nLectura y escritura en diversos formatos: CSV, Excel, JSON.\n\n\n\n\n\nTratamiento de datos faltantes (missing data).\nEliminación de duplicados.\nTransformación de valores.",
+    "crumbs": [
+      "Semanas",
+      "Semana 4: Carga de datos, almacenamiento y limpieza"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-04.html#lecturas",
+    "href": "semanas/semana-04.html#lecturas",
+    "title": "Semana 4: Carga de datos, almacenamiento y limpieza",
+    "section": "Lecturas",
+    "text": "Lecturas\n\nMcKinney, Python for Data Analysis: capítulos 6 (Data loading, storage, and file formats) y 7 (Data cleaning and preparation).\nVanderPlas, Python Data Science Handbook: capítulo 3, secciones sobre datos faltantes.",
+    "crumbs": [
+      "Semanas",
+      "Semana 4: Carga de datos, almacenamiento y limpieza"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-04.html#evaluaciones",
+    "href": "semanas/semana-04.html#evaluaciones",
+    "title": "Semana 4: Carga de datos, almacenamiento y limpieza",
+    "section": "Evaluaciones",
+    "text": "Evaluaciones\n\n\n\n\n\n\nImportante\n\n\n\nViernes 4 de septiembre — Entrega de la Tarea Domiciliaria 2 (antes de la revisión).\n\n\n\n\n\n\n\n\nAdvertencia\n\n\n\nCon esta semana cierra la primera mitad del curso. La Revisión individual en computadora (40%) de la clase siguiente evalúa los contenidos de las semanas 1 a 4: carga, limpieza, manipulación y visualización de datos.",
+    "crumbs": [
+      "Semanas",
+      "Semana 4: Carga de datos, almacenamiento y limpieza"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-04.html#materiales",
+    "href": "semanas/semana-04.html#materiales",
+    "title": "Semana 4: Carga de datos, almacenamiento y limpieza",
+    "section": "Materiales",
+    "text": "Materiales\n\nDiapositivas: (disponibles próximamente)\nNotebook de la clase: (disponible próximamente)",
+    "crumbs": [
+      "Semanas",
+      "Semana 4: Carga de datos, almacenamiento y limpieza"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-01.html",
+    "href": "semanas/semana-01.html",
+    "title": "Semana 1: Entorno de trabajo e introducción a Python",
+    "section": "",
+    "text": "Presentación del curso. Entorno de trabajo e introducción a Python:\n\nConfiguración del ecosistema científico: Positron, IPython y Jupyter Notebooks.\nCreación y gestión de entornos virtuales (venv, conda).\nDiapositivas: abrir Clase 1\n\n\n\n\n\nNumPy, objetos y mutabilidad en Python.\nPrimer trabajo con arrays, operaciones vectorizadas y copias.\nDiapositivas: abrir Clase 2",
+    "crumbs": [
+      "Semanas",
+      "Semana 1: Entorno de trabajo e introducción a Python"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-01.html#clases",
+    "href": "semanas/semana-01.html#clases",
+    "title": "Semana 1: Entorno de trabajo e introducción a Python",
+    "section": "",
+    "text": "Presentación del curso. Entorno de trabajo e introducción a Python:\n\nConfiguración del ecosistema científico: Positron, IPython y Jupyter Notebooks.\nCreación y gestión de entornos virtuales (venv, conda).\nDiapositivas: abrir Clase 1\n\n\n\n\n\nNumPy, objetos y mutabilidad en Python.\nPrimer trabajo con arrays, operaciones vectorizadas y copias.\nDiapositivas: abrir Clase 2",
+    "crumbs": [
+      "Semanas",
+      "Semana 1: Entorno de trabajo e introducción a Python"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-01.html#lecturas",
+    "href": "semanas/semana-01.html#lecturas",
+    "title": "Semana 1: Entorno de trabajo e introducción a Python",
+    "section": "Lecturas",
+    "text": "Lecturas\n\nMcKinney, Python for Data Analysis: capítulos 1 a 3 (preliminares, fundamentos del lenguaje y estructuras nativas).\nVanderPlas, Python Data Science Handbook: capítulo 1 (IPython y Jupyter).",
+    "crumbs": [
+      "Semanas",
+      "Semana 1: Entorno de trabajo e introducción a Python"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-01.html#evaluaciones",
+    "href": "semanas/semana-01.html#evaluaciones",
+    "title": "Semana 1: Entorno de trabajo e introducción a Python",
+    "section": "Evaluaciones",
+    "text": "Evaluaciones\n\n\n\n\n\n\nNota\n\n\n\nViernes 14 de agosto — Se publica la Tarea Domiciliaria 1 (temas: sintaxis básica y estructuras nativas). Entrega al finalizar la semana 2.",
+    "crumbs": [
+      "Semanas",
+      "Semana 1: Entorno de trabajo e introducción a Python"
+    ]
+  },
+  {
+    "objectID": "semanas/semana-01.html#materiales",
+    "href": "semanas/semana-01.html#materiales",
+    "title": "Semana 1: Entorno de trabajo e introducción a Python",
+    "section": "Materiales",
+    "text": "Materiales\n\nDiapositivas: Clase 1\nDiapositivas: Clase 2\nNotebook de la clase: (disponible próximamente)",
+    "crumbs": [
+      "Semanas",
+      "Semana 1: Entorno de trabajo e introducción a Python"
     ]
   },
   {
@@ -819,6 +1092,41 @@
       "Semanas",
       "Semana 7: Modelado estadístico y Machine Learning"
     ]
+  },
+  {
+    "objectID": "recursos.html",
+    "href": "recursos.html",
+    "title": "Recursos",
+    "section": "",
+    "text": "McKinney, W. (2022). Python for Data Analysis (3.ª ed.). O’Reilly. — Disponible gratis en línea; referencia principal para NumPy, Pandas, limpieza y agregación de datos.\nVanderPlas, J. (2023). Python Data Science Handbook (2.ª ed.). O’Reilly. — Disponible gratis en línea; complemento para NumPy, Pandas, Matplotlib y Scikit-Learn.\nJames, G., Witten, D., Hastie, T., Tibshirani, R. y Taylor, J. (2023). An Introduction to Statistical Learning with Applications in Python (ISLP). Springer. — Referencia para la parte de modelado y machine learning.\nUnpingco, J. (2022). Python for Probability, Statistics, and Machine Learning (3.ª ed.). Springer."
+  },
+  {
+    "objectID": "recursos.html#bibliografía-principal",
+    "href": "recursos.html#bibliografía-principal",
+    "title": "Recursos",
+    "section": "",
+    "text": "McKinney, W. (2022). Python for Data Analysis (3.ª ed.). O’Reilly. — Disponible gratis en línea; referencia principal para NumPy, Pandas, limpieza y agregación de datos.\nVanderPlas, J. (2023). Python Data Science Handbook (2.ª ed.). O’Reilly. — Disponible gratis en línea; complemento para NumPy, Pandas, Matplotlib y Scikit-Learn.\nJames, G., Witten, D., Hastie, T., Tibshirani, R. y Taylor, J. (2023). An Introduction to Statistical Learning with Applications in Python (ISLP). Springer. — Referencia para la parte de modelado y machine learning.\nUnpingco, J. (2022). Python for Probability, Statistics, and Machine Learning (3.ª ed.). Springer."
+  },
+  {
+    "objectID": "recursos.html#software",
+    "href": "recursos.html#software",
+    "title": "Recursos",
+    "section": "Software",
+    "text": "Software\nEl curso utiliza Python 3 con el ecosistema científico:\n\n\n\nHerramienta\nUso en el curso\n\n\n\n\nPositron\nIDE recomendado (de los creadores de RStudio)\n\n\nJupyter / IPython\nNotebooks interactivos\n\n\nNumPy\nComputación numérica\n\n\nPandas\nManipulación de datos\n\n\nMatplotlib / Seaborn\nVisualización\n\n\nStatsmodels\nModelado estadístico\n\n\nScikit-Learn\nMachine learning\n\n\nStreamlit\nAplicaciones interactivas\n\n\n\n\nEntornos virtuales\nEn la primera clase se cubre la configuración del entorno de trabajo: creación de entornos virtuales con venv y conda:\n# Con venv\npython3 -m venv .venv\nsource .venv/bin/activate\npip install numpy pandas matplotlib seaborn statsmodels scikit-learn streamlit\n\n# Con conda\nconda create -n pcd python=3.12 numpy pandas matplotlib seaborn statsmodels scikit-learn streamlit\nconda activate pcd"
+  },
+  {
+    "objectID": "recursos.html#para-docentes",
+    "href": "recursos.html#para-docentes",
+    "title": "Recursos",
+    "section": "Para docentes",
+    "text": "Para docentes\n\nPlantilla de diapositivas del curso — formato reveal.js con la identidad visual del curso, listo para copiar y completar clase a clase."
+  },
+  {
+    "objectID": "recursos.html#de-r-a-python",
+    "href": "recursos.html#de-r-a-python",
+    "title": "Recursos",
+    "section": "De R a Python",
+    "text": "De R a Python\nComo el curso adopta un enfoque comparativo entre R y Python, estas referencias de equivalencias pueden resultar útiles:\n\nComparison with R / R libraries — documentación de Pandas\nreticulate: R Interface to Python\n\n\n\n\nEn R (tidyverse)\nEn Python (Pandas)\n\n\n\n\nfilter()\ndf.query() / indexación booleana\n\n\nselect()\ndf[[...]] / df.loc[:, ...]\n\n\nmutate()\ndf.assign()\n\n\ngroup_by() + summarise()\ndf.groupby().agg()\n\n\npivot_longer() / pivot_wider()\ndf.melt() / df.pivot()\n\n\nleft_join()\ndf.merge(how=\"left\")\n\n\nggplot2\nMatplotlib / Seaborn"
   },
   {
     "objectID": "slides/clase_1/plantilla.html#hoja-de-ruta",

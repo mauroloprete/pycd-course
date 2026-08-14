@@ -1,55 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://mauroloprete.github.io/pycd-course/slides/clase_2/semana-01-clase-02.html</loc>
+    <lastmod>2026-08-14T19:19:56.886Z</lastmod>
+  </url>
+  <url>
     <loc>https://mauroloprete.github.io/pycd-course/slides/clase_1/semana-01-clase-01.html</loc>
-    <lastmod>2026-08-12T18:35:33.838Z</lastmod>
+    <lastmod>2026-08-12T19:12:00.741Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mauroloprete.github.io/pycd-course/homework/pcd2026_tarea_domiciliaria_01.html</loc>
+    <lastmod>2026-08-14T19:19:56.829Z</lastmod>
   </url>
   <url>
     <loc>https://mauroloprete.github.io/pycd-course/semanas/semana-08.html</loc>
-    <lastmod>2026-08-12T18:59:34.511Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mauroloprete.github.io/pycd-course/semanas/semana-06.html</loc>
-    <lastmod>2026-08-12T18:59:33.170Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mauroloprete.github.io/pycd-course/semanas/semana-04.html</loc>
-    <lastmod>2026-08-12T18:59:31.835Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mauroloprete.github.io/pycd-course/semanas/semana-02.html</loc>
-    <lastmod>2026-08-12T18:59:30.458Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mauroloprete.github.io/pycd-course/recursos.html</loc>
-    <lastmod>2026-08-12T18:49:36.034Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mauroloprete.github.io/pycd-course/evaluacion.html</loc>
-    <lastmod>2026-07-20T23:43:19.045Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mauroloprete.github.io/pycd-course/index.html</loc>
-    <lastmod>2026-08-12T18:59:29.066Z</lastmod>
-  </url>
-  <url>
-    <loc>https://mauroloprete.github.io/pycd-course/semanas/semana-01.html</loc>
-    <lastmod>2026-08-12T19:00:20.235Z</lastmod>
+    <lastmod>2026-08-12T19:12:00.735Z</lastmod>
   </url>
   <url>
     <loc>https://mauroloprete.github.io/pycd-course/semanas/semana-03.html</loc>
-    <lastmod>2026-08-12T18:59:31.163Z</lastmod>
+    <lastmod>2026-08-12T19:12:00.735Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mauroloprete.github.io/pycd-course/semanas/semana-06.html</loc>
+    <lastmod>2026-08-12T19:12:00.735Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mauroloprete.github.io/pycd-course/semanas/semana-02.html</loc>
+    <lastmod>2026-08-12T19:12:00.735Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mauroloprete.github.io/pycd-course/evaluacion.html</loc>
+    <lastmod>2026-07-21T13:11:37.404Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mauroloprete.github.io/pycd-course/index.html</loc>
+    <lastmod>2026-08-12T19:12:00.735Z</lastmod>
   </url>
   <url>
     <loc>https://mauroloprete.github.io/pycd-course/semanas/semana-05.html</loc>
-    <lastmod>2026-08-12T18:59:32.488Z</lastmod>
+    <lastmod>2026-08-12T19:12:00.735Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mauroloprete.github.io/pycd-course/semanas/semana-04.html</loc>
+    <lastmod>2026-08-12T19:12:00.735Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mauroloprete.github.io/pycd-course/semanas/semana-01.html</loc>
+    <lastmod>2026-08-13T16:42:19.671Z</lastmod>
   </url>
   <url>
     <loc>https://mauroloprete.github.io/pycd-course/semanas/semana-07.html</loc>
-    <lastmod>2026-08-12T18:59:33.858Z</lastmod>
+    <lastmod>2026-08-12T19:12:00.735Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mauroloprete.github.io/pycd-course/recursos.html</loc>
+    <lastmod>2026-08-12T19:12:00.735Z</lastmod>
   </url>
   <url>
     <loc>https://mauroloprete.github.io/pycd-course/slides/clase_1/plantilla.html</loc>
-    <lastmod>2026-07-20T23:43:19.059Z</lastmod>
+    <lastmod>2026-08-12T19:12:00.740Z</lastmod>
   </url>
 </urlset>
